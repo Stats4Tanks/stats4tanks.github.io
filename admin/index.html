@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin – TierStats</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0b0e14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261209051500">
+<link rel="stylesheet" href="admin/admin.css?v=20261209040500">
+<link rel="icon" type="image/svg+xml" href="/art/favicon.svg?v=20261208131000">
+</head>
+<body class="tadm-page">
+
+<header class="tadm-top">
+  <a class="tadm-brand" href="/" aria-label="TierStats home">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M4.2 16.1h15.6a3.15 3.15 0 0 1 0 6.3H4.2a3.15 3.15 0 0 1 0-6.3Zm2.4 1.35a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Zm5.4 0a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Zm5.4 0a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Z"/>
+      <path d="M3.1 15.9 5 12.2c.3-.7 1-1.1 1.8-1.1h10.4c.8 0 1.5.4 1.8 1.1l1.9 3.7H3.1Z"/>
+    </svg>
+    <b>TierStats</b><i>/</i><span>Admin</span>
+  </a>
+  <div class="tadm-actions">
+    <button type="button" class="tadm-btn ghost" id="tadm-refresh">Refresh data</button>
+    <button type="button" class="tadm-btn ghost" id="tadm-clear">Clear cache</button>
+    <button type="button" class="tadm-btn quit" id="tadm-out">Sign out</button>
+  </div>
+</header>
+
+<main class="tadm-main">
+  <p class="tadm-kick">Staff console</p>
+  <h1>Admin</h1>
+  <p class="tadm-lede">The published build, integrity checks, the feedback inbox and this browser's cache. Sheet edits and publishing stay in the Sheet and its sync Worker, so this page holds no sheet key and no publish right.</p>
+
+  <nav class="tadm-tabs" aria-label="Console sections">
+    <button type="button" class="tadm-tab on" data-tadm-tab="overview" aria-selected="true">Overview</button>
+    <button type="button" class="tadm-tab" data-tadm-tab="feedback" aria-selected="false">Feedback <span class="tadm-tab-n" id="tadm-fb-badge" hidden>0</span></button>
+  </nav>
+
+  <div data-tadm-pane="overview">
+    <section class="tadm-kpis" id="tadm-kpis" aria-label="Data status"></section>
+
+    <section class="tadm-panel" aria-labelledby="tadm-h-checks">
+      <div class="tadm-ph">
+        <h2 id="tadm-h-checks">Integrity</h2>
+        <span class="tadm-pill" id="tadm-check-sum">—</span>
+      </div>
+      <div id="tadm-checks"></div>
+    </section>
+
+    <section class="tadm-panel" aria-labelledby="tadm-h-tools">
+      <div class="tadm-ph"><h2 id="tadm-h-tools">Tools</h2></div>
+      <div class="tadm-tools">
+        <button type="button" class="tadm-btn" id="tadm-copy">Copy diagnostics</button>
+      </div>
+      <p class="tadm-hint" id="tadm-toolmsg" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="tadm-panel" aria-labelledby="tadm-h-links">
+      <div class="tadm-ph"><h2 id="tadm-h-links">Services</h2></div>
+      <ul class="tadm-links">
+        <li><a href="https://tierstats-publish.tierstats.workers.dev/sync-status" target="_blank" rel="noopener">Sheet sync status<span>worker JSON · last publish, matches, age</span></a></li>
+        <li><a href="https://tierstats-publish.tierstats.workers.dev/" target="_blank" rel="noopener">Worker diagnostics<span>connectivity check</span></a></li>
+        <li><a href="https://github.com/Stats4Tanks/stats4tanks.github.io" target="_blank" rel="noopener">Repository<span>site source and data builds</span></a></li>
+        <li><a href="/" target="_blank" rel="noopener">Live site<span>open the public build</span></a></li>
+      </ul>
+    </section>
+
+    <p class="tadm-note"><b>Access is a local lock.</b> The console keeps no session after eight hours and cannot publish. The same staff password opens the feedback inbox through a short-lived server token; the password itself is never stored.</p>
+  </div>
+
+  <div data-tadm-pane="feedback" hidden>
+    <section class="tadm-panel tadm-fb" aria-labelledby="tadm-h-fb">
+      <div class="tadm-ph">
+        <h2 id="tadm-h-fb">Feedback inbox</h2>
+        <span class="tadm-pill" id="tadm-fb-count">—</span>
+        <button type="button" class="tadm-btn ghost tadm-fb-refresh" id="tadm-fb-refresh">Refresh</button>
+      </div>
+
+      <div class="tadm-fb-gate" id="tadm-fb-notice" hidden>
+        <b id="tadm-fb-noticetitle">Connecting the inbox</b>
+        <p id="tadm-fb-noticemsg" role="status" aria-live="polite"></p>
+        <div class="tadm-fb-notice-actions">
+          <button type="button" class="tadm-btn" id="tadm-fb-retry">Try again</button>
+          <button type="button" class="tadm-btn ghost" id="tadm-fb-relock" hidden>Sign in again</button>
+        </div>
+      </div>
+
+      <div id="tadm-fb-shell">
+        <div class="tadm-fb-bar">
+          <div class="tadm-fb-filters" role="group" aria-label="Filter feedback">
+            <button type="button" class="tadm-fb-filter on" data-fb-filter="open">Needs reply <span id="tadm-fb-n-open">0</span></button>
+            <button type="button" class="tadm-fb-filter" data-fb-filter="answered">Answered <span id="tadm-fb-n-answered">0</span></button>
+            <button type="button" class="tadm-fb-filter" data-fb-filter="resolved">Resolved <span id="tadm-fb-n-resolved">0</span></button>
+            <button type="button" class="tadm-fb-filter" data-fb-filter="all">All <span id="tadm-fb-n-all">0</span></button>
+          </div>
+          <input type="search" class="tadm-fb-search" id="tadm-fb-search" placeholder="Ticket, name or text…" aria-label="Search feedback">
+        </div>
+
+        <div class="tadm-fb-grid">
+          <div class="tadm-fb-list" id="tadm-fb-list" aria-label="Feedback tickets"></div>
+          <div class="tadm-fb-detail" id="tadm-fb-detail" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="tadm-hint" id="tadm-fb-status" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+
+<script>
+/* data.js is rewritten by the sync worker between site deploys, so it is always
+   requested fresh - same trick as the public pages. */
+document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');
+</script>
+<script src="community.js?v=20261209031000"></script>
+<script src="console-admin.js?v=20261209040500"></script>
+<script src="admin/admin.js?v=20261209014000"></script>
+</body>
+</html>
