@@ -25,7 +25,6 @@ re-added from the older snapshot. See [docs/RECOVERY-INVENTORY.md](docs/RECOVERY
 - **Roster** — `#/roster` provisional players climbing toward qualification
 - **Analytics** — `#/analytics` win rates, activity, biggest upsets, rivalries
 - **Find 1v1** — `#/find` availability board + verification
-- **Tournaments** — `#/tournaments`
 - **Method** — `#/method` how the rating system works
 - **Rules** — `#/rules`, **FAQ** — `#/faq`
 - **Player** — `#/player/<name>` profiles, rating-history graphs, rank movement
@@ -95,7 +94,7 @@ for the manual test checklist.
   with the accessory skipped — never a broken tank. See
   [docs/ASSET-GAPS.md](docs/ASSET-GAPS.md).
 - Only 4 country flags (`gb`, `in`, `nl`, `ru`) were recovered; other
-  tournament flags fall back to the country code text.
+  country flags fall back to the country code text.
 - Original static SEO route copies were not in the cache; route folders are
   reconstructed SPA shells (see inventory doc).
 
