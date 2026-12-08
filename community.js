@@ -306,7 +306,10 @@
         } catch (e) { /* private mode */ }
         return true;
       })
-      .catch(function (e) { return e && e.status === 401 ? false : null; });
+      .catch(function (e) {
+        if (e && e.status === 401) return false;
+        throw e;
+      });
   }
 
   function adminLogout() {

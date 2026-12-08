@@ -373,6 +373,10 @@
   var fbNoticeMsg = document.getElementById("tadm-fb-noticemsg");
   var fbRetry = document.getElementById("tadm-fb-retry");
   var fbRelock = document.getElementById("tadm-fb-relock");
+  var fbKeyRow = document.getElementById("tadm-fb-keyrow");
+  var fbKeyInput = document.getElementById("tadm-fb-key");
+  var fbKeyConnect = document.getElementById("tadm-fb-keyconnect");
+  var fbKeyMsg = document.getElementById("tadm-fb-keymsg");
 
   function fbSay(text, kind) {
     fbStatus.textContent = text || "";
@@ -415,7 +419,7 @@
     return s === "resolved" ? "Resolved" : s === "answered" ? "Answered" : "Needs reply";
   }
 
-  function showNotice(title, reason, canRetry, canRelock) {
+  function showNotice(title, reason, canRetry, canRelock, canKey) {
     if (!fbGate) return;
     fbGate.hidden = false;
     if (fbShell) fbShell.hidden = true;
@@ -423,11 +427,51 @@
     if (fbNoticeMsg) fbNoticeMsg.textContent = reason || "";
     if (fbRetry) fbRetry.hidden = !canRetry;
     if (fbRelock) fbRelock.hidden = typeof canRelock === "boolean" ? !canRelock : !canRetry;
+    showKeyRow(!!canKey);
   }
 
   function hideNotice() {
     if (fbGate) fbGate.hidden = true;
     if (fbShell) fbShell.hidden = false;
+    showKeyRow(false);
+  }
+
+  function showKeyRow(show) {
+    if (!fbKeyRow) return;
+    fbKeyRow.hidden = !show;
+    if (!show) {
+      if (fbKeyInput) fbKeyInput.value = "";
+      if (fbKeyMsg) fbKeyMsg.textContent = "";
+    }
+  }
+
+  function connectWithKey() {
+    if (!C || !fbKeyInput) return;
+    var key = fbKeyInput.value.trim();
+    if (!key) {
+      if (fbKeyMsg) fbKeyMsg.textContent = "Enter the feedback key first.";
+      fbKeyInput.focus();
+      return;
+    }
+    if (fbKeyConnect) fbKeyConnect.disabled = true;
+    if (fbKeyMsg) fbKeyMsg.textContent = "Checking\u2026";
+    C.adminLogin(key, 14000).then(function (ok) {
+      if (ok) {
+        fbKeyInput.value = "";
+        hideNotice();
+        loadFeedback();
+        return;
+      }
+      if (fbKeyMsg) fbKeyMsg.textContent = "That key was rejected. Use the Cloudflare WORKER_SECRET or COMMUNITY_ADMIN_KEY.";
+    }).catch(function (e) {
+      if (fbKeyMsg) {
+        fbKeyMsg.textContent = e && e.status === 503
+          ? "The Worker has no feedback key. Add COMMUNITY_ADMIN_KEY or WORKER_SECRET in Cloudflare and deploy."
+          : "Could not reach the feedback service. Check the connection and try again.";
+      }
+    }).finally(function () {
+      if (fbKeyConnect) fbKeyConnect.disabled = false;
+    });
   }
 
   function setCounts(c) {
@@ -465,7 +509,7 @@
       if (action !== "list") fbSay("The inbox session refreshed. Try that again.", "bad");
       setTimeout(loadFeedback, 0);
     } else {
-      showNotice("Session expired", "The feedback session has ended. Sign in again to reconnect the inbox.", false, true);
+              showNotice("Session expired", "The feedback session has ended. Sign in again with the staff password, or enter the Cloudflare feedback key below.", false, true, true);
     }
     return true;
   }
@@ -482,7 +526,7 @@
     ready.then(function (ok) {
       if (gen !== fb.loadGen) return;
       if (!ok) {
-        showNotice("Inbox not connected", "This console is unlocked, but the feedback service did not accept it. Its backend key must match the console password. Try again, or sign in again.", true);
+        showNotice("Inbox not connected", "The console is unlocked, but the feedback service did not issue a token. Sign in again with the staff password, or enter the Cloudflare feedback key below.", true, true, true);
         return;
       }
       hideNotice();
@@ -507,11 +551,11 @@
         if (gen !== fb.loadGen) return;
         if (handle401(e, "list")) return;
         if (e && e.status === 503) {
-          showNotice("Inbox unavailable", "The feedback service is not configured. Set COMMUNITY_ADMIN_KEY or WORKER_SECRET to the console password, then deploy.", false);
+          showNotice("Inbox unavailable", "The feedback Worker has no key configured. Add COMMUNITY_ADMIN_KEY or WORKER_SECRET in Cloudflare, then enter that key below.", false, false, true);
         } else if (!e || !e.status) {
           showNotice("Inbox offline", "Could not reach the feedback service. Check the connection, then try again.", true);
         } else {
-          showNotice("Inbox error", "Could not load feedback (" + (e.message || "error") + "). Try again.", true);
+          showNotice("Inbox error", "Could not load feedback (" + (e.message || "error") + "). Try again.", true, false, true);
         }
       });
     }).catch(function (e) {
@@ -727,6 +771,17 @@
       fb.loading = false;
       admin.revoke();
       admin.open();
+    });
+  }
+  if (fbKeyConnect) {
+    fbKeyConnect.addEventListener("click", connectWithKey);
+  }
+  if (fbKeyInput) {
+    fbKeyInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        connectWithKey();
+      }
     });
   }
 
