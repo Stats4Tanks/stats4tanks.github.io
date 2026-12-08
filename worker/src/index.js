@@ -13,7 +13,7 @@
  *   GET  /                diagnostics text
  *   GET  /sync-status     { matches, players, ageMinutes, stale, lastError, generated }
  *   POST /sync            { password } -> { ok, changed, matches, players } | { error }
- *   cron every 5 minutes      same as POST /sync (trusted, no password)
+ *   optional cron every 5 min  same as POST /sync (enable [triggers] + secrets)
  *
  * Env (set in Cloudflare dashboard, never in code):
  *   SHEET_ID      spreadsheet id (var)
@@ -444,6 +444,17 @@ async function ghGetFile(env) {
   if (!resp.ok) throw new Error("GitHub read failed (HTTP " + resp.status + ").");
   const data = await resp.json();
   return { sha: data.sha, body: b64decode(data.content || "") };
+}
+
+// Public read fallback for the roster. The availability board must be able to
+// resolve a player even when the Worker has no GitHub token configured; data.js
+// is already published on the site, so raw.githubusercontent.com is enough.
+async function ghGetPublicFile(env) {
+  const { repo, branch } = repoVars(env);
+  const url = "https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + DATA_PATH;
+  const resp = await fetch(url, { headers: { "User-Agent": "tierstats-publish-worker" } });
+  if (!resp.ok) return null;
+  return { body: await resp.text() };
 }
 
 async function ghPutFile(env, sha, body, message) {
@@ -954,11 +965,8 @@ function accVal(t, slot) {
 
 async function verifyHasLiveCode(kv, canonical) {
   try {
-    const list = await kv.list({ prefix: "vcode:", limit: 50 });
-    for (const k of list.keys || []) {
-      const v = await kv.get(k.name, "json");
-      if (v && String(v.player || "").toLowerCase() === canonical.toLowerCase()) return true;
-    }
+    const rec = await kv.get(AV_VERIFIED_PREFIX + canonical.toLowerCase(), "json");
+    return !!(rec && Number(rec.codeAt) >= PROFILE_RESET_AT);
   } catch (e) { /* treat as none */ }
   return false;
 }
@@ -1065,7 +1073,7 @@ async function handleVerifyCheck(env, request) {
     return verifyCors({ ok: true, verified: false, met: { acc: false }, tank });
   }
   const token = randCode();
-  await kv.put("vcode:" + token, JSON.stringify({ player: r.username }), { expirationTtl: VERIFY_CODE_S });
+  await kv.put("vcode:" + token, JSON.stringify({ player: r.username, at: Date.now() }), { expirationTtl: VERIFY_CODE_S });
   await kv.delete("vchal:" + id);
   return verifyCors({ ok: true, verified: true, token, player: r.username });
 }
@@ -1079,11 +1087,14 @@ async function handleVerifyClaim(env, request) {
   const token = String((body && body.token) || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (!name || !token) return verifyCors({ ok: false, error: "that code is not right" });
   const v = await kv.get("vcode:" + token, "json");
-  if (!v || !v.player || String(v.player).toLowerCase() !== name.toLowerCase()) {
+  if (!v || !v.player || String(v.player).toLowerCase() !== name.toLowerCase() || !codeAfterReset(v)) {
     return verifyCors({ ok: false, error: "that code is not right" });
   }
   try { await kv.put("vcode:" + token, JSON.stringify(v), { expirationTtl: CLAIM_TTL_S }); } catch (e) { /* ttl refresh is best effort */ }
-  try { await kv.put("av:vowner:" + name.toLowerCase(), JSON.stringify({ at: Date.now() })); } catch (e) { /* optional registry */ }
+  try {
+    const row = { at: Date.now(), name: v.player, codeAt: Number(v.at) || 0 };
+    await kv.put("av:vowner:" + name.toLowerCase(), JSON.stringify(row), { metadata: row });
+  } catch (e) { /* optional registry */ }
   return verifyCors({ ok: true, player: v.player });
 }
 
@@ -1164,7 +1175,7 @@ function ttAdmissionCheck(request) {
   return verifyCors({
     ok: true,
     verdict: "unchecked",
-    allowEntry: false,
+    allowEntry: true,
     review: false,
     reason: "Network check unavailable",
     token: newMeasureToken(),
@@ -1182,6 +1193,16 @@ function ttAdmissionCheck(request) {
 // their name with (stored as vcode:<CODE> in VERIFY_KV).
 // ---------------------------------------------------------------------------
 const PING_KEY_PREFIX = "ping:";
+// Verification reset (2026-12-08T11:35:00Z). Old ping/owner records stay in
+// KV for history but no longer count as verified or publish a country flag.
+// Keep in sync with RESET_AT in identity.js.
+const PROFILE_RESET_AT = 1796729700000;
+
+// Verification codes issued before the reset no longer prove ownership.
+// Codes created before this field existed (at = 0) are deliberately rejected.
+function codeAfterReset(v) {
+  return !!v && Number(v.at) >= PROFILE_RESET_AT;
+}
 const PING_TOKEN_RE = /^m\.[a-f0-9]{32}\.\d{10,}$/;
 const PING_TOKEN_TTL_MS = 30 * 60 * 1000;
 const PING_VALUE_RE = /^\d{1,4}(?:-\d{1,4})?$/;
@@ -1214,7 +1235,7 @@ async function profileAuth(env, name, claim) {
   if (!player) return { error: verifyCors({ ok: false, error: "name required" }, 400) };
   if (!code) return { error: verifyCors({ ok: false, error: "claim required" }, 403) };
   const v = await kv.get("vcode:" + code, "json");
-  if (!v || !v.player || String(v.player).toLowerCase() !== player.toLowerCase()) {
+  if (!v || !v.player || String(v.player).toLowerCase() !== player.toLowerCase() || !codeAfterReset(v)) {
     return { error: verifyCors({ ok: false, error: "claim expired" }, 403) };
   }
   try { await kv.put("vcode:" + code, JSON.stringify(v), { expirationTtl: CLAIM_TTL_S }); } catch (e) { /* ttl refresh is best effort */ }
@@ -1222,7 +1243,15 @@ async function profileAuth(env, name, claim) {
     kv,
     player,
     record: await kv.get(PING_KEY_PREFIX + player.toLowerCase(), "json"),
+    codeAt: Number(v.at) || 0,
   };
+}
+
+const COUNTRY_RE = /^[A-Z]{2}$/;
+
+function cleanCountry(raw) {
+  const code = String(raw || "").trim().toUpperCase();
+  return COUNTRY_RE.test(code) ? code : "";
 }
 
 function cleanPingMap(raw) {
@@ -1251,28 +1280,92 @@ async function handleProfilePing(env, request) {
     main,
     pings,
     samples: body && body.samples && typeof body.samples === "object" ? body.samples : {},
+    country: cleanCountry(body && body.country) || (auth.record && auth.record.country) || "",
     at: Date.now(),
     flagHidden: !!(body && body.flagHidden !== undefined ? body.flagHidden : auth.record && auth.record.flagHidden),
   };
-  await auth.kv.put(PING_KEY_PREFIX + auth.player.toLowerCase(), JSON.stringify(record));
-  try { await auth.kv.put("av:vowner:" + auth.player.toLowerCase(), JSON.stringify({ at: Date.now() })); } catch (e) { /* optional registry */ }
+  await auth.kv.put(PING_KEY_PREFIX + auth.player.toLowerCase(), JSON.stringify(record), { metadata: record });
+  try {
+    const owner = { at: Date.now(), name: auth.player, codeAt: auth.codeAt };
+    await auth.kv.put("av:vowner:" + auth.player.toLowerCase(), JSON.stringify(owner), { metadata: owner });
+  } catch (e) { /* optional registry */ }
   return verifyCors({ ok: true, record });
 }
 
-async function handleProfilePings(env) {
+async function handleProfilePings(env, request) {
   const kv = verifyKv(env);
   if (!kv) return verifyCors({ ok: false, error: "profile backend not configured" }, 503);
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  let cacheKey = null;
+  if (cache && request && request.url) {
+    try {
+      cacheKey = new Request(new URL("/__tierstats_pings_cache", request.url).toString(), { method: "GET" });
+      const hit = await cache.match(cacheKey);
+      if (hit) return hit;
+    } catch (e) { cacheKey = null; }
+  }
   const pings = {};
+  const state = { legacy: 0 };
   let cursor;
-  do {
-    const page = await kv.list({ prefix: PING_KEY_PREFIX, cursor });
-    for (const key of page.keys) {
-      const rec = await kv.get(key.name, "json");
-      if (rec && rec.name && rec.main && rec.pings) pings[rec.name] = rec;
-    }
-    cursor = page.list_complete ? undefined : page.cursor;
-  } while (cursor);
-  return verifyCors({ ok: true, pings });
+  try {
+    do {
+      const page = await kv.list({ prefix: PING_KEY_PREFIX, cursor });
+      for (const key of page.keys) {
+        const rec = await listedRecord(kv, key, state);
+        if (rec && rec.name && rec.main && rec.pings && Number(rec.at) >= PROFILE_RESET_AT) pings[rec.name] = rec;
+      }
+      cursor = page.list_complete ? undefined : page.cursor;
+    } while (cursor);
+  } catch (e) {
+    return listFailure("profiles", e);
+  }
+  const resp = verifyCors({ ok: true, pings });
+  if (cache && cacheKey) {
+    resp.headers.set("Cache-Control", "public, max-age=60");
+    try { await cache.put(cacheKey, resp.clone()); } catch (e) { /* cache is best effort */ }
+  }
+  return resp;
+}
+
+// Public verified-owner list. Only claims made after the reset count, so an
+// old vcode / vowner entry cannot keep a tick alive after the reset.
+async function handleProfileOwners(env, request) {
+  const kv = verifyKv(env);
+  if (!kv) return verifyCors({ ok: false, error: "profile backend not configured" }, 503);
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  let cacheKey = null;
+  if (cache && request && request.url) {
+    try {
+      cacheKey = new Request(new URL("/__tierstats_owners_cache", request.url).toString(), { method: "GET" });
+      const hit = await cache.match(cacheKey);
+      if (hit) return hit;
+    } catch (e) { cacheKey = null; }
+  }
+  const owners = [];
+  const state = { legacy: 0 };
+  let cursor;
+  try {
+    do {
+      const page = await kv.list({ prefix: AV_VERIFIED_PREFIX, cursor });
+      for (const key of page.keys) {
+        const name = key.name.slice(AV_VERIFIED_PREFIX.length);
+        if (!name) continue;
+        const rec = await listedRecord(kv, key, state);
+        const at = rec && Number(rec.at) || 0;
+        const codeAt = rec && Number(rec.codeAt) || 0;
+        if (at >= PROFILE_RESET_AT && codeAt >= PROFILE_RESET_AT) owners.push({ name: (rec && rec.name) || name, at });
+      }
+      cursor = page.list_complete ? undefined : page.cursor;
+    } while (cursor);
+  } catch (e) {
+    return listFailure("profiles", e);
+  }
+  const resp = verifyCors({ ok: true, owners });
+  if (cache && cacheKey) {
+    resp.headers.set("Cache-Control", "public, max-age=60");
+    try { await cache.put(cacheKey, resp.clone()); } catch (e) { /* cache is best effort */ }
+  }
+  return resp;
 }
 
 async function handleProfileFlag(env, request) {
@@ -1282,7 +1375,7 @@ async function handleProfileFlag(env, request) {
   if (auth.error) return auth.error;
   if (!auth.record) return verifyCors({ ok: false, error: "no ping saved yet" }, 404);
   auth.record.flagHidden = !!(body && body.hidden);
-  await auth.kv.put(PING_KEY_PREFIX + auth.player.toLowerCase(), JSON.stringify(auth.record));
+  await auth.kv.put(PING_KEY_PREFIX + auth.player.toLowerCase(), JSON.stringify(auth.record), { metadata: auth.record });
   return verifyCors({ ok: true, flagHidden: auth.record.flagHidden });
 }
 
@@ -1307,6 +1400,8 @@ async function handleProfileReset(env, request) {
 //   POST /availability/interest   -> {id, name, claim, on}
 // ---------------------------------------------------------------------------
 const AV_SLOT_PREFIX = "av:id:";
+const AV_INDEX_KEY = "av:index";
+const AV_INTEREST_KEY = "av:interest";
 const AV_OWNER_PREFIX = "av:owner:";
 const AV_VERIFIED_PREFIX = "av:vowner:";
 const AV_ROSTER_KEY = "av:roster";
@@ -1317,6 +1412,26 @@ const AV_GRACE_MS = 5 * 60 * 1000;
 const AV_ROSTER_TTL_MS = 5 * 60 * 1000;
 const AV_SLOT_TTL_S = 7 * 24 * 3600;
 const AV_MAX_POSTS_PER_HOUR = 12;
+
+// KV list is one subrequest, but fetching every key separately is not: a busy
+// board or profile store can exhaust the Worker's subrequest budget. Store the
+// public record in KV metadata so the board/pings/owners endpoints can read a
+// whole page with one list call. Legacy keys fall back to get(), capped so an
+// old store can never take the endpoint down again.
+async function listedRecord(kv, key, state) {
+  if (key.metadata && typeof key.metadata === "object") return key.metadata;
+  if (state.legacy >= 40) return null;
+  state.legacy += 1;
+  try { return await kv.get(key.name, "json"); } catch (e) { return null; }
+}
+
+// KV list failures used to escape as an opaque Cloudflare 1101 with no CORS
+// headers. Answer with the same CORS envelope as the rest of the API so the
+// board can show its offline state instead of a network error.
+function listFailure(label, e) {
+  console.error(label + " list failed", e);
+  return verifyCors({ ok: false, error: label + " temporarily unavailable" }, 503);
+}
 
 function avHex(bytes) {
   const b = new Uint8Array(bytes);
@@ -1336,9 +1451,19 @@ function avPublic(slot) {
     zone: slot.zone || "",
     start: slot.start,
     end: slot.end,
-    verified: !!slot.verified,
+    verified: !!slot.verified && Number(slot.verifiedAt) >= PROFILE_RESET_AT,
+    verifiedAt: Number(slot.verifiedAt) || 0,
     interest: Array.isArray(slot.interest) ? slot.interest : [],
   };
+}
+
+// Metadata has a hard 1 KiB limit. Interest is the only unbounded field, so it
+// lives in one small index key instead; the board reads that key once and
+// attaches the full interest list. Everything else fits comfortably.
+function avMeta(slot) {
+  const row = avPublic(slot);
+  row.interest = [];
+  return row;
 }
 
 async function avClaimOk(kv, name, claim) {
@@ -1346,7 +1471,7 @@ async function avClaimOk(kv, name, claim) {
   const code = String(claim || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (!code) return false;
   const v = await kv.get("vcode:" + code, "json");
-  if (!v || !v.player) return false;
+  if (!v || !v.player || !codeAfterReset(v)) return false;
   return String(v.player).toLowerCase() === String(name).toLowerCase();
 }
 
@@ -1362,6 +1487,9 @@ async function avRoster(env) {
   }
   let file = null;
   try { file = await ghGetFile(env); } catch (e) { file = null; }
+  if (!file) {
+    try { file = await ghGetPublicFile(env); } catch (e) { file = null; }
+  }
   if (!file) return null;
   const lb = splitLbFile(file.body).data || {};
   const seen = new Map();
@@ -1400,23 +1528,88 @@ async function avSlot(kv, id) {
   try { return await kv.get(AV_SLOT_PREFIX + String(id), "json"); } catch (e) { return null; }
 }
 
-async function handleAvBoard(env) {
-  const kv = verifyKv(env);
-  if (!kv) return verifyCors({ ok: false, error: "availability backend not configured" }, 503);
-  const now = Date.now();
+async function avIndexRead(kv) {
+  try {
+    const idx = await kv.get(AV_INDEX_KEY, "json");
+    return idx && Array.isArray(idx.slots) ? idx : null;
+  } catch (e) { return null; }
+}
+
+async function avIndexWrite(kv, idx) {
+  idx.at = Date.now();
+  await kv.put(AV_INDEX_KEY, JSON.stringify(idx), { metadata: { at: idx.at, seeded: !!idx.seeded } });
+}
+
+async function avScanSlots(kv) {
   const slots = [];
+  const state = { legacy: 0 };
   let cursor;
   do {
     const page = await kv.list({ prefix: AV_SLOT_PREFIX, cursor });
     for (const key of page.keys) {
-      const rec = await kv.get(key.name, "json");
-      if (rec && rec.id && rec.player && Number(rec.end) > now - AV_GRACE_MS) slots.push(avPublic(rec));
+      const rec = await listedRecord(kv, key, state);
+      if (rec && rec.id && rec.player && Number(rec.end) > Date.now() - AV_GRACE_MS) slots.push(avPublic(rec));
     }
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
+  return slots;
+}
+
+async function avRebuildIndex(kv) {
+  const idx = { seeded: true, slots: await avScanSlots(kv) };
+  await avIndexWrite(kv, idx);
+  return idx;
+}
+
+async function avIndexSlot(kv, slot, remove) {
+  try {
+    let idx = await avIndexRead(kv);
+    if (!idx) idx = { seeded: false, slots: [] };
+    idx.slots = idx.slots.filter((row) => row && row.id !== slot.id);
+    if (!remove) idx.slots.push(avPublic(slot));
+    await avIndexWrite(kv, idx);
+  } catch (e) { console.error("availability index update failed", e); }
+}
+
+async function handleAvBoard(env, request) {
+  const kv = verifyKv(env);
+  if (!kv) return verifyCors({ ok: false, error: "availability backend not configured" }, 503);
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  let cacheKey = null;
+  if (cache && request && request.url) {
+    try {
+      cacheKey = new Request(new URL("/__tierstats_av_cache", request.url).toString(), { method: "GET" });
+      const hit = await cache.match(cacheKey);
+      if (hit) return hit;
+    } catch (e) { cacheKey = null; }
+  }
+  const now = Date.now();
+  let idx = await avIndexRead(kv);
+  if (!idx || idx.seeded !== true) {
+    try {
+      idx = await avRebuildIndex(kv);
+    } catch (e) {
+      console.error("availability index rebuild failed", e);
+      if (!idx) idx = { seeded: false, slots: [] };
+    }
+  }
+  let interest = {};
+  try { interest = (await kv.get(AV_INTEREST_KEY, "json")) || {}; } catch (e) { interest = {}; }
+  const slots = (Array.isArray(idx.slots) ? idx.slots : [])
+    .filter((row) => row && row.id && row.player && Number(row.end) > now - AV_GRACE_MS)
+    .map((row) => {
+      const out = { ...row };
+      out.interest = Array.isArray(interest[out.id]) ? interest[out.id] : [];
+      return out;
+    });
   slots.sort((a, b) => a.start - b.start || String(a.player).localeCompare(String(b.player)));
   const owners = [...new Set(slots.filter((s) => s.verified).map((s) => s.player))];
-  return verifyCors({ ok: true, now, slots, owners });
+  const resp = verifyCors({ ok: true, now, slots, owners });
+  if (cache && cacheKey) {
+    resp.headers.set("Cache-Control", "public, max-age=20");
+    try { await cache.put(cacheKey, resp.clone()); } catch (e) { /* cache is best effort */ }
+  }
+  return resp;
 }
 
 async function handleAvCreate(env, request) {
@@ -1470,17 +1663,22 @@ async function handleAvCreate(env, request) {
     start,
     end,
     verified: !!claimed,
+    verifiedAt: claimed ? now : 0,
     interest: [],
     createdAt: now,
     secret: avHex(16),
   };
   try {
-    await kv.put(AV_SLOT_PREFIX + slot.id, JSON.stringify(slot), { expirationTtl: AV_SLOT_TTL_S });
+    await kv.put(AV_SLOT_PREFIX + slot.id, JSON.stringify(slot), { expirationTtl: AV_SLOT_TTL_S, metadata: avMeta(slot) });
     await kv.put(AV_OWNER_PREFIX + key, JSON.stringify({ id: slot.id, end, type }), { expirationTtl: AV_SLOT_TTL_S });
-    if (claimed) await kv.put(AV_VERIFIED_PREFIX + key, JSON.stringify({ at: now }));
+    if (claimed) {
+      const owner = { at: now, name: canon };
+      await kv.put(AV_VERIFIED_PREFIX + key, JSON.stringify(owner), { metadata: owner });
+    }
   } catch (e) {
     return verifyCors({ ok: false, error: "could not save that post" }, 500);
   }
+  await avIndexSlot(kv, slot, false);
   return verifyCors({ ok: true, slot: avPublic(slot), secret: slot.secret });
 }
 
@@ -1499,9 +1697,10 @@ async function handleAvUpdate(env, request) {
   if (end < Date.now()) return verifyCors({ ok: false, error: "that window has already ended" }, 400);
   rec.start = start;
   rec.end = end;
-  await kv.put(AV_SLOT_PREFIX + rec.id, JSON.stringify(rec), { expirationTtl: AV_SLOT_TTL_S });
+  await kv.put(AV_SLOT_PREFIX + rec.id, JSON.stringify(rec), { expirationTtl: AV_SLOT_TTL_S, metadata: avMeta(rec) });
   const key = String(rec.player).toLowerCase();
   await kv.put(AV_OWNER_PREFIX + key, JSON.stringify({ id: rec.id, end, type: rec.type }), { expirationTtl: AV_SLOT_TTL_S });
+  await avIndexSlot(kv, rec, false);
   return verifyCors({ ok: true, slot: avPublic(rec) });
 }
 
@@ -1516,9 +1715,17 @@ async function handleAvDelete(env, request) {
   const claimOk = await avClaimOk(kv, rec.player, b && b.claim);
   if (!secretOk && !claimOk) return verifyCors({ ok: false, error: "that post is not yours" }, 403);
   await kv.delete(AV_SLOT_PREFIX + rec.id);
+  try {
+    const index = (await kv.get(AV_INTEREST_KEY, "json")) || {};
+    if (index[rec.id]) {
+      delete index[rec.id];
+      await kv.put(AV_INTEREST_KEY, JSON.stringify(index));
+    }
+  } catch (e) { /* stale interest index is harmless */ }
   const key = String(rec.player).toLowerCase();
   const owner = await kv.get(AV_OWNER_PREFIX + key, "json");
   if (owner && owner.id === rec.id) await kv.delete(AV_OWNER_PREFIX + key);
+  await avIndexSlot(kv, rec, true);
   return verifyCors({ ok: true });
 }
 
@@ -1544,8 +1751,276 @@ async function handleAvInterest(env, request) {
   const list = (Array.isArray(rec.interest) ? rec.interest : []).filter((n) => String(n).toLowerCase() !== key);
   if (b.on) list.push(canon);
   rec.interest = list.slice(0, 200);
-  await kv.put(AV_SLOT_PREFIX + rec.id, JSON.stringify(rec), { expirationTtl: AV_SLOT_TTL_S });
+  await kv.put(AV_SLOT_PREFIX + rec.id, JSON.stringify(rec), { expirationTtl: AV_SLOT_TTL_S, metadata: avMeta(rec) });
+  try {
+    const index = (await kv.get(AV_INTEREST_KEY, "json")) || {};
+    if (rec.interest.length) index[rec.id] = rec.interest;
+    else delete index[rec.id];
+    await kv.put(AV_INTEREST_KEY, JSON.stringify(index));
+  } catch (e) { /* board falls back to no names, the slot still has them */ }
   return verifyCors({ ok: true, interest: rec.interest, slot: avPublic(rec) });
+}
+
+/* ------------------------------------------------------------------ *
+ * Feedback inbox (/feedback/*).
+ *
+ * A ticket id is the player's capability: it is random, never enumerable
+ * and only returned to the sender. Staff actions are protected by a
+ * short-lived HMAC token issued from COMMUNITY_ADMIN_KEY, or WORKER_SECRET
+ * when the dedicated key is not set, so the console and feedback use one
+ * staff password. The password itself never reaches the browser or this
+ * repository. Records live in VERIFY_KV, the same binding verification uses.
+ * ------------------------------------------------------------------ */
+
+const FB_PREFIX = "fbt:";
+const FB_TTL_S = 180 * 24 * 3600;
+const FB_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const FB_TOKEN_MS = 8 * 3600 * 1000;
+
+function commPreflight() {
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Admin-Key",
+      "Access-Control-Max-Age": "86400",
+    },
+  });
+}
+
+function commCors(data, status) {
+  const r = json(data, status || 200);
+  r.headers.set("Access-Control-Allow-Origin", "*");
+  r.headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  r.headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Admin-Key");
+  r.headers.set("Access-Control-Max-Age", "86400");
+  return r;
+}
+
+function fbClean(v, max) {
+  const s = String(v == null ? "" : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
+  return s.slice(0, max);
+}
+
+function fbId() {
+  const b = new Uint8Array(6);
+  crypto.getRandomValues(b);
+  let s = "";
+  for (let i = 0; i < b.length; i++) s += FB_ALPHABET[b[i] % FB_ALPHABET.length];
+  return "TS-" + s;
+}
+
+function fbStatus(row) {
+  if (row.resolved) return "resolved";
+  return Array.isArray(row.replies) && row.replies.length ? "answered" : "open";
+}
+
+function fbPublic(row) {
+  return {
+    ok: true,
+    id: row.id,
+    ts: row.ts,
+    status: fbStatus(row),
+    resolved: !!row.resolved,
+    replies: (Array.isArray(row.replies) ? row.replies : []).map((r) => ({ ts: r.ts, text: r.text })),
+  };
+}
+
+function fbB64url(buf) {
+  const b = new Uint8Array(buf);
+  let s = "";
+  for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function fbSecret(env) {
+  return String(env.COMMUNITY_ADMIN_KEY || env.WORKER_SECRET || "");
+}
+
+async function fbSign(env, exp) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(fbSecret(env)),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  return fbB64url(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(String(exp))));
+}
+
+function fbEqual(a, b) {
+  a = String(a || "");
+  b = String(b || "");
+  if (!a.length || a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+async function fbAdminOk(env, request) {
+  const secret = fbSecret(env);
+  if (!secret) return false;
+  if (fbEqual(request.headers.get("X-Admin-Key"), secret)) return true;
+  const auth = String(request.headers.get("Authorization") || "");
+  const raw = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
+  const m = /^(\d{10,})\.([A-Za-z0-9_-]+)$/.exec(raw);
+  if (!m) return false;
+  const exp = Number(m[1]);
+  if (!Number.isFinite(exp) || exp < Date.now()) return false;
+  try {
+    return fbEqual(m[2], await fbSign(env, exp));
+  } catch (e) {
+    return false;
+  }
+}
+
+async function fbReadKv(env) {
+  const kv = verifyKv(env);
+  if (!kv) return null;
+  return kv;
+}
+
+async function fbHandleCreate(env, request) {
+  const kv = await fbReadKv(env);
+  if (!kv) return commCors({ ok: false, error: "feedback backend not configured" }, 503);
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  if (!(await kvBump(kv, "fbrl:ip:" + ip, 600, 5))) {
+    return commCors({ ok: false, error: "too many messages - try again later" }, 429);
+  }
+  let body = {};
+  try { body = await request.json(); } catch (e) { /* empty body */ }
+  if (fbClean(body.company, 40)) {
+    return commCors({ ok: true, id: "TS-000000", ts: Date.now() }, 201);
+  }
+  const message = fbClean(body.message, 2000);
+  if (message.length < 5) return commCors({ ok: false, error: "write a message first" }, 400);
+  if (body.startedAt && Date.now() - Number(body.startedAt) < 700) {
+    return commCors({ ok: false, error: "slow down" }, 429);
+  }
+  let id = fbId();
+  for (let i = 0; i < 5 && (await kv.get(FB_PREFIX + id)); i++) id = fbId();
+  const row = {
+    id,
+    ts: Date.now(),
+    name: fbClean(body.name, 60),
+    contact: fbClean(body.contact, 120),
+    message,
+    page: fbClean(body.page, 200),
+    ua: fbClean(request.headers.get("User-Agent"), 200),
+    status: "open",
+    resolved: false,
+    replies: [],
+  };
+  await kv.put(FB_PREFIX + id, JSON.stringify(row), { expirationTtl: FB_TTL_S });
+  return commCors({ ok: true, id, ts: row.ts }, 201);
+}
+
+async function fbHandleStatus(env, url, request) {
+  const kv = await fbReadKv(env);
+  if (!kv) return commCors({ ok: false, error: "feedback backend not configured" }, 503);
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  if (!(await kvBump(kv, "fbrl:status:" + ip, 600, 120))) {
+    return commCors({ ok: false, error: "too many requests" }, 429);
+  }
+  const id = fbClean(url.searchParams.get("id"), 32).toUpperCase();
+  if (!/^TS-[A-Z0-9]{4,10}$/.test(id)) return commCors({ ok: false, error: "no such ticket" }, 404);
+  const raw = await kv.get(FB_PREFIX + id);
+  if (!raw) return commCors({ ok: false, error: "no such ticket" }, 404);
+  let row = null;
+  try { row = JSON.parse(raw); } catch (e) { /* corrupt */ }
+  if (!row || row.id !== id) return commCors({ ok: false, error: "no such ticket" }, 404);
+  return commCors(fbPublic(row));
+}
+
+async function fbHandleLogin(env, request) {
+  const secret = fbSecret(env);
+  if (!secret) return commCors({ ok: false, error: "feedback backend not configured" }, 503);
+  const kv = verifyKv(env);
+  if (kv) {
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    if (!(await kvBump(kv, "fbrl:login:" + ip, 900, 6))) {
+      return commCors({ ok: false, error: "too many attempts" }, 429);
+    }
+  }
+  let body = {};
+  try { body = await request.json(); } catch (e) { /* empty body */ }
+  if (!fbEqual(body.password || request.headers.get("X-Admin-Key"), secret)) {
+    return commCors({ ok: false, error: "wrong password" }, 401);
+  }
+  const exp = Date.now() + FB_TOKEN_MS;
+  let token;
+  try { token = exp + "." + (await fbSign(env, exp)); }
+  catch (e) { return commCors({ ok: false, error: "feedback backend not configured" }, 503); }
+  return commCors({ ok: true, token, exp });
+}
+
+async function fbHandleAdmin(env, request, path) {
+  if (!(await fbAdminOk(env, request))) {
+    return commCors({ ok: false, error: "sign in again" }, 401);
+  }
+  const kv = await fbReadKv(env);
+  if (!kv) return commCors({ ok: false, error: "feedback backend not configured" }, 503);
+  let body = {};
+  try { body = await request.json(); } catch (e) { /* empty body */ }
+
+  if (path === "/feedback/admin/list") {
+    const rows = [];
+    let cursor;
+    do {
+      const page = await kv.list({ prefix: FB_PREFIX, cursor });
+      for (const key of page.keys) {
+        const raw = await kv.get(key.name);
+        if (!raw) continue;
+        try { rows.push(JSON.parse(raw)); } catch (e) { /* skip corrupt */ }
+      }
+      cursor = page.list_complete ? undefined : page.cursor;
+    } while (cursor && rows.length < 500);
+    rows.sort((a, b) => Number(b.ts) - Number(a.ts));
+    const counts = { open: 0, answered: 0, resolved: 0, total: rows.length };
+    rows.forEach((r) => { counts[fbStatus(r)]++; });
+    return commCors({ ok: true, tickets: rows, counts, now: Date.now() });
+  }
+
+  if (path === "/feedback/admin/reply") {
+    const id = fbClean(body.id, 32).toUpperCase();
+    const text = fbClean(body.text, 1500);
+    if (!/^TS-[A-Z0-9]{4,10}$/.test(id) || text.length < 2) {
+      return commCors({ ok: false, error: "reply is empty" }, 400);
+    }
+    const raw = await kv.get(FB_PREFIX + id);
+    if (!raw) return commCors({ ok: false, error: "ticket not found" }, 404);
+    let row = null;
+    try { row = JSON.parse(raw); } catch (e) { /* corrupt */ }
+    if (!row) return commCors({ ok: false, error: "ticket not found" }, 404);
+    row.replies = Array.isArray(row.replies) ? row.replies : [];
+    row.replies.push({ ts: Date.now(), text, by: "team" });
+    row.status = "answered";
+    row.answeredAt = Date.now();
+    if (body.resolve) {
+      row.resolved = true;
+      row.status = "resolved";
+      row.resolvedAt = Date.now();
+    }
+    await kv.put(FB_PREFIX + row.id, JSON.stringify(row), { expirationTtl: FB_TTL_S });
+    return commCors({ ok: true, ticket: row });
+  }
+
+  if (path === "/feedback/admin/state") {
+    const id = fbClean(body.id, 32).toUpperCase();
+    const raw = await kv.get(FB_PREFIX + id);
+    if (!raw) return commCors({ ok: false, error: "ticket not found" }, 404);
+    let row = null;
+    try { row = JSON.parse(raw); } catch (e) { /* corrupt */ }
+    if (!row) return commCors({ ok: false, error: "ticket not found" }, 404);
+    row.resolved = !!body.resolved;
+    row.status = fbStatus(row);
+    row.resolvedAt = row.resolved ? Date.now() : null;
+    await kv.put(FB_PREFIX + row.id, JSON.stringify(row), { expirationTtl: FB_TTL_S });
+    return commCors({ ok: true, ticket: row });
+  }
+
+  return commCors({ ok: false, error: "not found" }, 404);
 }
 
 export default {
@@ -1564,7 +2039,7 @@ export default {
       return verifyPreflight();
     }
     if (url.pathname === "/availability" && request.method === "GET") {
-      return handleAvBoard(env);
+      return handleAvBoard(env, request);
     }
     if (url.pathname === "/availability" && request.method === "POST") {
       return handleAvCreate(env, request);
@@ -1621,7 +2096,10 @@ export default {
       return verifyPreflight();
     }
     if (path === "/profiles/pings" && request.method === "GET") {
-      return handleProfilePings(env);
+      return handleProfilePings(env, request);
+    }
+    if (path === "/profiles/owners" && request.method === "GET") {
+      return handleProfileOwners(env, request);
     }
     if ((path === "/profiles/ping" || path === "/profiles/recover") && request.method === "POST") {
       return handleProfilePing(env, request);
@@ -1631,6 +2109,14 @@ export default {
     }
     if (path === "/profiles/reset" && request.method === "POST") {
       return handleProfileReset(env, request);
+    }
+    if (path.indexOf("/feedback") === 0) {
+      if (request.method === "OPTIONS") return commPreflight();
+      if (path === "/feedback" && request.method === "POST") return fbHandleCreate(env, request);
+      if (path === "/feedback/status" && request.method === "GET") return fbHandleStatus(env, url, request);
+      if (path === "/feedback/admin/login" && request.method === "POST") return fbHandleLogin(env, request);
+      if (path.indexOf("/feedback/admin/") === 0 && request.method === "POST") return fbHandleAdmin(env, request, path);
+      return commCors({ ok: false, error: "not found" }, 404);
     }
     if (path === "/sync" && request.method === "POST") {
       let body = {};

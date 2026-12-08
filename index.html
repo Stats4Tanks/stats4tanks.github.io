@@ -28,13 +28,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261121010000">
-<link rel="stylesheet" href="cards.css?v=20261121010000">
-<link rel="stylesheet" href="rankmove.css?v=20261121010000">
-<link rel="icon" type="image/svg+xml" href="/art/favicon.svg?v=20261121010000">
-<link rel="apple-touch-icon" href="/art/icon-192.png?v=20261121010000">
+<link rel="stylesheet" href="styles.css?v=20261209051500">
+<link rel="stylesheet" href="cards.css?v=20261209025500">
+<link rel="stylesheet" href="rankmove.css?v=20261208131000">
+<link rel="icon" type="image/svg+xml" href="/art/favicon.svg?v=20261208131000">
+<link rel="apple-touch-icon" href="/art/icon-192.png?v=20261208131000">
 <!-- installable: the same plate, the same colours, no separate icon work -->
-<link rel="manifest" href="/manifest.webmanifest?v=20261121010000">
+<link rel="manifest" href="/manifest.webmanifest?v=20261208131000">
+<link rel="stylesheet" href="community.css?v=20261209040500">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -73,6 +74,7 @@
         <div class="nav-more-menu" id="nav-info-menu" role="menu">
           <a href="#/rules" role="menuitem" data-i18n="nav.rules">Rules</a>
             <a href="#/faq" role="menuitem" data-i18n="nav.faq">FAQ</a>
+          <button type="button" class="nav-more-item" role="menuitem" data-feedback-open data-i18n="nav.feedback">Feedback</button>
         </div>
       </div>
     </nav>
@@ -84,6 +86,7 @@
       <div id="search-drop" class="search-drop"></div>
     </div>
     <div class="top-controls">
+      <span id="tt-bell"></span>
       <div class="lang-switch" id="lang-switch">
         <button class="icon-btn lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language" title="Language" data-i18n-attr="aria-label:top.language;title:top.language">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
@@ -92,6 +95,7 @@
         <div class="lang-menu" id="lang-menu" role="menu">
           <button data-lang="en" role="menuitemradio" aria-checked="true"><span class="ck">✓</span><span class="ln">English</span><span class="lc">EN</span></button>
           <button data-lang="zh" role="menuitemradio" aria-checked="false"><span class="ck">✓</span><span class="ln">简体中文</span><span class="lc">中</span></button>
+          <button data-lang="ja" role="menuitemradio" aria-checked="false"><span class="ck">✓</span><span class="ln">日本語</span><span class="lc">日</span></button>
           <button data-lang="ru" role="menuitemradio" aria-checked="false"><span class="ck">✓</span><span class="ln">Русский</span><span class="lc">РУ</span></button>
         </div>
       </div>
@@ -113,10 +117,12 @@
   <a href="#/method" data-i18n="nav.method">Method</a>
   <a href="#/rules" data-i18n="nav.rules">Rules</a>
   <a href="#/faq" data-i18n="nav.faq">FAQ</a>
+  <button type="button" class="mnav-feedback" data-feedback-open data-i18n="nav.feedback">Feedback</button>
 </nav>
 
 <!-- ======================= HOME ======================= -->
 <div id="main" tabindex="-1">
+<div id="boot-skel" aria-hidden="true"><div class="wrap"><div class="bs-row bs-brand"></div><div class="bs-hero"></div><div class="bs-grid"><i></i><i></i><i></i></div><div class="bs-rows"><i></i><i></i><i></i><i></i><i></i></div></div></div>
 <main id="page-home" class="page">
   <div class="wrap">
     <section class="hero anim">
@@ -616,73 +622,292 @@
 <main id="page-rules" class="page">
   <div class="wrap">
     <section class="hero anim" style="padding-top:10px">
-      <h1 style="font-size:clamp(36px,5vw,58px)">Rules</h1>
-      <p class="sub">Play your match your way. Report it cleanly.</p>
-      <div class="ru-hero-cta">
-        <a class="btn btn-primary" href="https://tanktrouble.com/forum?threadId=475409" target="_blank" rel="noopener noreferrer">Open the thread</a>
-        <a class="btn btn-ghost" href="#/find">Find a 1v1</a>
+      <div class="kicker" data-i18n="rules.kicker"></div>
+      <h1 style="font-size:clamp(36px,5vw,58px)" data-i18n-html="rules.h1"></h1>
+      <p class="sub" data-i18n="rules.sub"></p>
+      <div class="ru-facts-row">
+        <div class="ru-facts" role="list">
+        <span class="ru-fact" role="listitem" data-i18n-html="rules.f1"></span>
+        <span class="ru-fact" role="listitem" data-i18n-html="rules.f2"></span>
+        <span class="ru-fact" role="listitem" data-i18n-html="rules.f3"></span>
+        <span class="ru-fact" role="listitem" data-i18n-html="rules.f4"></span>
+        </div>
+        <div class="ru-hero-cta">
+          <a class="btn btn-primary" href="https://tanktrouble.com/forum?threadId=475409" target="_blank" rel="noopener noreferrer" data-i18n="rules.openThread"></a>
+          <a class="btn btn-ghost" href="#/find" data-i18n="rules.findDuel"></a>
+        </div>
+      </div>
+      <p class="ru-legend">
+        <span class="ru-legend-item"><span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span><span data-i18n="rules.legReq"></span></span>
+        <span class="ru-legend-item"><span class="ru-tag ru-tag-rec" data-i18n="rules.tagRec"></span><span data-i18n="rules.legRec"></span></span>
+        <span class="ru-legend-item"><span class="ru-tag ru-tag-enf" data-i18n="rules.tagEnf"></span><span data-i18n="rules.legEnf"></span></span>
+        <span class="ru-legend-item"><span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span><span data-i18n="rules.legAut"></span></span>
+      </p>
+    </section>
+
+    <section class="ru-flow">
+      <div class="ru-band-head" data-i18n="rules.flowTitle"></div>
+      <div class="ru-steps">
+        <article class="ru-step"><span class="ru-step-n">01</span><b data-i18n="rules.st1t"></b><span class="ru-step-p" data-i18n="rules.st1p"></span></article>
+        <article class="ru-step"><span class="ru-step-n">02</span><b data-i18n="rules.st2t"></b><span class="ru-step-p" data-i18n="rules.st2p"></span></article>
+        <article class="ru-step"><span class="ru-step-n">03</span><b data-i18n="rules.st3t"></b><span class="ru-step-p" data-i18n="rules.st3p"></span></article>
+        <article class="ru-step"><span class="ru-step-n">04</span><b data-i18n="rules.st4t"></b><span class="ru-step-p" data-i18n="rules.st4p"></span></article>
       </div>
     </section>
 
+    <nav class="ru-toc" data-i18n-attr="aria-label:rules.tocAria">
+        <button type="button" class="ru-toc-btn" data-jump="r-01"><span class="ru-toc-n">01</span><span class="ru-toc-label" data-i18n="rules.s1t"></span></button>
+        <button type="button" class="ru-toc-btn" data-jump="r-02"><span class="ru-toc-n">02</span><span class="ru-toc-label" data-i18n="rules.s2t"></span></button>
+        <button type="button" class="ru-toc-btn" data-jump="r-03"><span class="ru-toc-n">03</span><span class="ru-toc-label" data-i18n="rules.s3t"></span></button>
+        <button type="button" class="ru-toc-btn" data-jump="r-04"><span class="ru-toc-n">04</span><span class="ru-toc-label" data-i18n="rules.s4t"></span></button>
+        <button type="button" class="ru-toc-btn" data-jump="r-05"><span class="ru-toc-n">05</span><span class="ru-toc-label" data-i18n="rules.s5t"></span></button>
+        <button type="button" class="ru-toc-btn" data-jump="r-06"><span class="ru-toc-n">06</span><span class="ru-toc-label" data-i18n="rules.s6t"></span></button>
+        <button type="button" class="ru-toc-btn" data-jump="r-07"><span class="ru-toc-n">07</span><span class="ru-toc-label" data-i18n="rules.s7t"></span></button>
+      <span class="ru-toc-rail" aria-hidden="true"></span>
+    </nav>
+
     <div class="ru-grid">
-      <section class="panel ru-card reveal" id="r-01">
-        <div class="ru-head"><span class="ru-n">01</span><h2>Your match, your rules</h2></div>
-        <p class="ru-sec-lead">You and your opponent decide how the game itself is played: maps, settings, and how long the match lasts. Play first to 15, 30, 50, or any other total you both prefer.</p>
-        <p class="ru-sec-lead">If you cannot agree, the Standard Rules (below) apply.</p>
+      <section class="panel ru-card" id="r-01">
+        <div class="ru-head"><span class="ru-n">01</span><h2 data-i18n="rules.s1t"></h2></div>
+        <p class="ru-sec-lead" data-i18n="rules.s1i"></p>
+        <div class="ru-rules">
+            <div class="ru-row">
+              <span class="ru-id">1.1</span>
+              <p data-i18n-html="rules.r11"></p>
+              <span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">1.2</span>
+              <p data-i18n-html="rules.r12"></p>
+              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">1.3</span>
+              <p data-i18n-html="rules.r13"></p>
+              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">1.4</span>
+              <p data-i18n-html="rules.r14"></p>
+              
+            </div>
+        </div>
       </section>
-
-      <section class="panel ru-card reveal" id="r-02">
-        <div class="ru-head"><span class="ru-n">02</span><h2>A valid result needs</h2></div>
+      <section class="panel ru-card" id="r-02">
+        <div class="ru-head"><span class="ru-n">02</span><h2 data-i18n="rules.s2t"></h2></div>
+        <p class="ru-sec-lead" data-i18n="rules.s2i"></p>
         <ul class="ru-check">
-          <li><span class="ru-tick" aria-hidden="true">&#10003;</span><span class="ru-check-t">Both usernames, exactly as they appear in the game.</span></li>
-          <li><span class="ru-tick" aria-hidden="true">&#10003;</span><span class="ru-check-t">The final score.</span></li>
-          <li><span class="ru-tick" aria-hidden="true">&#10003;</span><span class="ru-check-t">The server(s) played on.</span></li>
-          <li><span class="ru-tick" aria-hidden="true">&#10003;</span><span class="ru-check-t">Sufficient proof or confirmation.</span></li>
-          <li><span class="ru-tick" aria-hidden="true">&#10003;</span><span class="ru-check-t">Both players must have agreed before the match that it was being played for Stats4Tanks.</span></li>
+          <li><span class="ru-tick" aria-hidden="true">✓</span><span class="ru-check-t" data-i18n="rules.chk1"></span><span class="ru-tag ru-tag-rec" data-i18n="rules.tagRec"></span></li>
+          <li><span class="ru-tick" aria-hidden="true">✓</span><span class="ru-check-t" data-i18n="rules.chk2"></span><span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span></li>
+          <li><span class="ru-tick" aria-hidden="true">✓</span><span class="ru-check-t" data-i18n="rules.chk3"></span><span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span></li>
+          <li><span class="ru-tick" aria-hidden="true">✓</span><span class="ru-check-t" data-i18n="rules.chk4"></span><span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span></li>
         </ul>
-        <p class="ru-check-note">You do not need to type the date separately. If you are reporting a match played earlier, state the actual date in the post.</p>
+        <p class="ru-check-note" data-i18n="rules.chkNote"></p>
       </section>
-
-      <section class="panel ru-card reveal" id="r-03">
-        <div class="ru-head"><span class="ru-n">03</span><h2>Where you played</h2></div>
-        <p class="ru-sec-lead">Mention the server. If the whole match was on one server, name it once.</p>
-        <p class="ru-sec-lead">If you changed servers, report each server separately &ndash; for example: London 15&ndash;10, Newark 12&ndash;15, final 27&ndash;25.</p>
-        <p class="ru-sec-lead">Matches played across multiple servers can count either as one combined ranked match or as separate ranked matches.</p>
-        <p class="ru-sec-lead">If both players agree beforehand that the games on each server will count separately, they are registered as separate matches.</p>
-        <p class="ru-sec-lead">If this is not specified or agreed beforehand, the default is that the scores from all servers are added together and registered as one match using the total final score.</p>
+      <section class="panel ru-card" id="r-03">
+        <div class="ru-head"><span class="ru-n">03</span><h2 data-i18n="rules.s3t"></h2></div>
+        <p class="ru-sec-lead" data-i18n="rules.s3i"></p>
+        <div class="ru-rules">
+            <div class="ru-row">
+              <span class="ru-id">3.1</span>
+              <p data-i18n-html="rules.r31"></p>
+              <span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">3.2</span>
+              <p data-i18n-html="rules.r32"></p>
+              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">3.3</span>
+              <p data-i18n-html="rules.r33"></p>
+              <span class="ru-tag ru-tag-rec" data-i18n="rules.tagRec"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">3.4</span>
+              <p data-i18n-html="rules.r34"></p>
+              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
+            </div>
+        </div>
       </section>
-
-      <section class="panel ru-card reveal" id="r-04">
-        <div class="ru-head"><span class="ru-n">04</span><h2>Post a clean match</h2></div>
-        <ul class="ru-check">
-          <li><span class="ru-tick" aria-hidden="true">&#10003;</span><span class="ru-check-t">Check both usernames letter for letter.</span></li>
-          <li><span class="ru-tick" aria-hidden="true">&#10003;</span><span class="ru-check-t">Make the final score clear.</span></li>
-          <li><span class="ru-tick" aria-hidden="true">&#10003;</span><span class="ru-check-t">Name the server once, or split the score when multiple servers were used.</span></li>
-          <li><span class="ru-tick" aria-hidden="true">&#10003;</span><span class="ru-check-t">Attach a screenshot or replay.</span></li>
-          <li><span class="ru-tick" aria-hidden="true">&#10003;</span><span class="ru-check-t">If there is no screenshot or replay, have your opponent confirm the final score in the thread.</span></li>
-          <li><span class="ru-tick" aria-hidden="true">&#10003;</span><span class="ru-check-t">Leave ping, tank, settings, and other details out.</span></li>
-        </ul>
-        <p class="ru-check-note">A complete post is normally registered. It is not registered if the proof is not sufficient, the result is disputed, or both players did not agree beforehand that the match was for stats.</p>
+      <section class="panel ru-card" id="r-04">
+        <div class="ru-head"><span class="ru-n">04</span><h2 data-i18n="rules.s4t"></h2></div>
+        <p class="ru-sec-lead" data-i18n="rules.s4i"></p>
+        <div class="ru-rules">
+            <div class="ru-row">
+              <span class="ru-id">4.1</span>
+              <p data-i18n-html="rules.r41"></p>
+              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">4.2</span>
+              <p data-i18n-html="rules.r42"></p>
+              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">4.3</span>
+              <p data-i18n-html="rules.r43"></p>
+              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">4.4</span>
+              <p data-i18n-html="rules.r44"></p>
+              
+            </div>
+        </div>
       </section>
-
-      <section class="panel ru-card reveal" id="r-05">
-        <div class="ru-head"><span class="ru-n">05</span><h2>Proof</h2></div>
-        <p class="ru-sec-lead">Confirmation from both players is the clearest and strongest proof of a result. Screenshots or replays are also accepted as strong evidence.</p>
-        <p class="ru-sec-lead">If only one player submits a result and the other disputes it, the burden of proof is on the player(s) submitting it. Only the accepted forms of proof listed here count, so disputed cases do not turn into guesswork.</p>
+      <section class="panel ru-card" id="r-05">
+        <div class="ru-head"><span class="ru-n">05</span><h2 data-i18n="rules.s5t"></h2></div>
+        <p class="ru-sec-lead" data-i18n="rules.s5i"></p>
+        <div class="ru-rules">
+            <div class="ru-row">
+              <span class="ru-id">5.1</span>
+              <p data-i18n-html="rules.r51"></p>
+              <span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">5.2</span>
+              <p data-i18n-html="rules.r52"></p>
+              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">5.3</span>
+              <p data-i18n-html="rules.r53"></p>
+              <span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span>
+            </div>
+        </div>
       </section>
-
-      <section class="panel ru-card reveal" id="r-06">
-        <div class="ru-head"><span class="ru-n">06</span><h2>Disputed results</h2></div>
-        <p class="ru-sec-lead">If the evidence is not sufficient and one player denies the result, it is not registered. We do not try to guess who is telling the truth &ndash; make sure you have proper proof or confirmation next time.</p>
-        <p class="ru-sec-lead">A casual 1v1 cannot be turned into a ranked result afterwards unless both players agreed beforehand that the match was for stats.</p>
-        <p class="ru-sec-lead">One benefit of playing reliable players: you normally never have to argue over a result you both agreed to. If someone repeatedly refuses to confirm results they clearly agreed to, or otherwise tries to manipulate reporting, let us know.</p>
+      <section class="panel ru-card" id="r-06">
+        <div class="ru-head"><span class="ru-n">06</span><h2 data-i18n="rules.s6t"></h2></div>
+        <p class="ru-sec-lead" data-i18n="rules.s6i"></p>
+        <div class="ru-rules">
+            <div class="ru-row">
+              <span class="ru-id">6.1</span>
+              <p data-i18n-html="rules.r61"></p>
+              <span class="ru-tag ru-tag-enf" data-i18n="rules.tagEnf"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">6.2</span>
+              <p data-i18n-html="rules.r62"></p>
+              
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">6.3</span>
+              <p data-i18n-html="rules.r63"></p>
+              <span class="ru-tag ru-tag-enf" data-i18n="rules.tagEnf"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">6.4</span>
+              <p data-i18n-html="rules.r64"></p>
+              <span class="ru-tag ru-tag-enf" data-i18n="rules.tagEnf"></span>
+            </div>
+        </div>
       </section>
-
-      <section class="panel ru-card reveal" id="r-07">
-        <div class="ru-head"><span class="ru-n">07</span><h2>Standard Rules</h2></div>
-        <p class="ru-sec-lead">The Standard Rules exist as the fallback when players cannot agree on match length, settings, or other conditions.</p>
+      <section class="panel ru-card" id="r-07">
+        <div class="ru-head"><span class="ru-n">07</span><h2 data-i18n="rules.s7t"></h2></div>
+        <p class="ru-sec-lead" data-i18n="rules.s7i"></p>
+        <div class="ru-rules">
+            <div class="ru-row">
+              <span class="ru-id">7.1</span>
+              <p data-i18n-html="rules.r71"></p>
+              
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">7.2</span>
+              <p data-i18n-html="rules.r72"></p>
+              
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">7.3</span>
+              <p data-i18n-html="rules.r73"></p>
+              
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">7.4</span>
+              <p data-i18n-html="rules.r74"></p>
+              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">7.5</span>
+              <p data-i18n-html="rules.r75"></p>
+              <span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">7.6</span>
+              <p data-i18n-html="rules.r76"></p>
+              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
+            </div>
+            <div class="ru-row">
+              <span class="ru-id">7.7</span>
+              <p data-i18n-html="rules.r77"></p>
+              
+            </div>
+        </div>
       </section>
     </div>
+
+    <nav class="ru-next" data-i18n-attr="aria-label:rules.nextAria">
+      <span class="ru-band-head" data-i18n="rules.nextTitle"></span>
+      <div class="ru-next-row">
+        <a class="ru-next-link" href="#/method"><span class="ru-next-txt" data-i18n="rules.next1"></span><span data-i18n="rules.next1tag"></span><i aria-hidden="true">→</i></a>
+        <a class="ru-next-link" href="#/find"><span class="ru-next-txt" data-i18n="rules.next2"></span><span data-i18n="rules.next2tag"></span><i aria-hidden="true">→</i></a>
+      </div>
+    </nav>
+
+    <section class="ru-spec-panel">
+      <div class="ru-spec-col">
+        <div class="ru-band-head" data-i18n="rules.spec1Title"></div>
+        <p class="ru-spec-lead" data-i18n="rules.spec1Lead"></p>
+        <div class="ru-spec">
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldDate"></span><span class="ru-spec-v" >2026-11-04</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldP1"></span><span class="ru-spec-v" >Slayer</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldP2"></span><span class="ru-spec-v" >No_Ammo</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldScore"></span><span class="ru-spec-v" >15 - 9</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldServer"></span><span class="ru-spec-v" >London</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldProof"></span><span class="ru-spec-v" data-i18n="rules.valProof"></span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row alt"><span class="ru-spec-k" data-i18n="rules.fldProofAlt"></span><span class="ru-spec-v" data-i18n="rules.valProofAlt"></span><span class="ru-spec-req"></span></div>
+        </div>
+        <p class="ru-spec-note" data-i18n="rules.spec1Note"></p>
+      </div>
+      <div class="ru-spec-col">
+        <div class="ru-band-head" data-i18n="rules.spec2Title"></div>
+        <p class="ru-spec-lead" data-i18n="rules.spec2Lead"></p>
+        <div class="ru-spec">
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldDate"></span><span class="ru-spec-v" >2026-11-04</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldP1"></span><span class="ru-spec-v" >Slayer</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldP2"></span><span class="ru-spec-v" >No_Ammo</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldScore"></span><span class="ru-spec-v" >15 - 9</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldS1"></span><span class="ru-spec-v" >London</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldS2"></span><span class="ru-spec-v" >Newark</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldProof"></span><span class="ru-spec-v" data-i18n="rules.valProof"></span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row alt"><span class="ru-spec-k" data-i18n="rules.fldProofAlt"></span><span class="ru-spec-v" data-i18n="rules.valProofAlt"></span><span class="ru-spec-req"></span></div>
+        </div>
+        <p class="ru-spec-note" data-i18n="rules.spec2Note"></p>
+      </div>
+      <div class="ru-spec-col is-rej">
+        <div class="ru-band-head" data-i18n="rules.spec3Title"></div>
+        <p class="ru-spec-lead" data-i18n="rules.spec3Lead"></p>
+        <span class="ru-spec-rej-tag" data-i18n="rules.rejTag"></span>
+        <div class="ru-spec">
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldDate"></span><span class="ru-spec-v" >2026-11-06</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldP1"></span><span class="ru-spec-v" >Slayer</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldP2"></span><span class="ru-spec-v" >No_Ammo</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldScore"></span><span class="ru-spec-v" >15 - 4</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldServer"></span><span class="ru-spec-v" >London</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
+            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldProof"></span><span class="ru-spec-v" data-i18n="rules.valNoProof"></span><span class="ru-spec-req miss" aria-hidden="true">✕</span></div>
+            <div class="ru-spec-row alt"><span class="ru-spec-k" data-i18n="rules.fldProofAlt"></span><span class="ru-spec-v" data-i18n="rules.valNoProofAlt"></span><span class="ru-spec-req"></span></div>
+        </div>
+        <p class="ru-spec-note" data-i18n="rules.spec3Note"></p>
+      </div>
+    </section>
+
+    <section class="ru-close">
+      <div class="ru-close-txt">
+        <h2 data-i18n="rules.closeTitle"></h2>
+        <p data-i18n="rules.closeText"></p>
+      </div>
+      <a class="btn btn-primary ru-close-btn" href="https://tanktrouble.com/forum?threadId=475409" target="_blank" rel="noopener noreferrer" data-i18n="rules.openThread"></a>
+    </section>
   </div>
 </main>
 
@@ -711,6 +936,7 @@
         <a href="#/method" data-i18n="nav.method">Method</a>
         <a href="#/rules" data-i18n="nav.rules">Rules</a>
         <a href="#/faq" data-i18n="nav.faq">FAQ</a>
+        <button type="button" class="foot-feedback" data-feedback-open data-i18n="nav.feedback">Feedback</button>
       </nav>
     </div>
     <div class="foot-bottom">
@@ -843,10 +1069,10 @@
     </div>
 
 <div class="scroll-progress" id="scroll-progress"></div>
-<button class="to-top" id="to-top" aria-label="Back to top" title="Back to top" data-i18n-attr="aria-label:misc.toTop;title:misc.toTop">
+<button class="to-top" id="to-top" aria-label="Back to top" data-tip="Back to top" data-i18n-attr="aria-label:misc.toTop;data-tip:misc.toTop">
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 12.5l6-6 6 6M6 18.5l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
-<script src="i18n.js?v=20261121010000"></script>
+<script src="i18n.js?v=20261208212000" defer></script>
 <script>
   /* data.js is rewritten by the sheet sync worker outside of site deploys -
      load it with a per-request cache-buster so every refresh shows the
@@ -854,13 +1080,13 @@
      Uses ?t= (a per-request cache-buster), so release stamps never touch it. */
   document.write('<script src="data.js?t=' + Date.now() + '\"><\/script>');
 </script>
-<script src="log.js?v=1794225931899"></script>
-<script src="tanks.js?v=20261121010000"></script>
-<script src="tankrender.js?v=20261121010000"></script>
-<script src="cards.js?v=20261121010000"></script>
-<script src="tourneys.js?v=20261121010000"></script>
-<script src="app.js?v=20261121010000"></script>
-<script src="rankmove.js?v=20261121010000"></script>
+<script src="log.js?v=20261208131000" defer></script>
+<script src="tanks.js?v=20261208131000" defer></script>
+<script src="tankrender.js?v=20261208131000" defer></script>
+<script src="cards.js?v=20261208131000" defer></script>
+<script src="tourneys.js?v=20261208175500" defer></script>
+<script src="app.js?v=20261209043500" defer></script>
+<script src="rankmove.js?v=20261208131000" defer></script>
 <script>
 /* Offline board + fast repeat visits.
    The version number is this page's own asset stamp, so every publish is a new
@@ -889,5 +1115,13 @@
   });
 })();
 </script>
+<script>
+/* Retire the boot skeleton only when a real page exists, so a stalled script
+   can never leave the visitor on an empty screen. */
+(function(){var n=0;function ok(){var s=document.getElementById('boot-skel');if(document.querySelector('.page.active')){document.documentElement.classList.add('ts-ready');if(s&&s.parentNode)s.parentNode.removeChild(s);return}if(++n<600)setTimeout(ok,100)}window.addEventListener('load',ok);if(document.readyState==='complete')ok()})();
+</script>
+<script src="identity.js?v=20261208180500"></script>
+<script src="community.js?v=20261209031000"></script>
+<script src="console-admin.js?v=20261209040500"></script>
 </body>
 </html>
