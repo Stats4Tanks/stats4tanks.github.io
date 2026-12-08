@@ -8,10 +8,9 @@ html.fb-lock, html.fb-lock body { overflow: hidden; }
 /* Verified players + latency                                          */
 /* ------------------------------------------------------------------ */
 
-.vcheck-lg { width: 20px; height: 20px; }
-.vcheck-lg svg { width: 11px; height: 11px; }
-.pv-name-row .vcheck-lg { margin-left: -3px; align-self: center; }
 .lb-row .vcheck, .pcard-name-row .vcheck, .fl-card .vcheck { vertical-align: middle; }
+.lb-row .vslot { transform: translateY(1.5px); }
+.pcard-name-row .vslot, .fl-card .vslot { transform: translateY(.5px); }
 .trn-pings-meta { grid-column: 1 / -1; }
 .trn-pings-meta .v { display: block; text-align: left; white-space: normal; }
 .trn-ping-main {
