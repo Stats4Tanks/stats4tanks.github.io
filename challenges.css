@@ -16,7 +16,7 @@
   pointer-events:none;
 }
 .trn-challenge .trn-x{
-  top:15px;right:15px;width:30px;height:30px;border-radius:8px;border-color:var(--line);
+  z-index:3;top:15px;right:15px;width:30px;height:30px;border-radius:8px;border-color:var(--line);
   background:#ffffff04;color:var(--dim);font-size:12px;
   transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease),transform .25s var(--ease);
 }
