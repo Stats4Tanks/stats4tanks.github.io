@@ -2023,6 +2023,508 @@ async function fbHandleAdmin(env, request, path) {
   return commCors({ ok: false, error: "not found" }, 404);
 }
 
+/* ------------------------------------------------------------------ *
+ * 1v1 challenges, duels, invites and proofs. The browser client that
+ * shipped before 2026-11-15 expects these exact routes under /challenges.
+ * Records live in one small KV document so no list() calls are needed.
+ * ------------------------------------------------------------------ */
+
+const CHAL_STATE_KEY = "challenges:state:v1";
+const CHAL_MAX_INVITES = 120;
+const CHAL_MAX_DUELS = 160;
+const CHAL_MAX_PROOFS = 60;
+const CHAL_MAX_PROOF_BYTES = 8 * 1024 * 1024;
+const CHAL_PROOF_TTL_S = 45 * 24 * 3600;
+const CHAL_DAY_MS = 24 * 3600 * 1000;
+
+function chEmptyState() {
+  return { invites: {}, duels: {}, proofs: {}, notices: [] };
+}
+
+async function chLoad(kv, strict) {
+  let state = null;
+  let failed = false;
+  try { state = await kv.get(CHAL_STATE_KEY, "json"); } catch (e) { failed = true; }
+  // A mutation must never overwrite the shared state with an empty one just
+  // because a single KV read failed.
+  if (failed && strict) throw new Error("challenge state unavailable");
+  if (!state || typeof state !== "object" || Array.isArray(state)) return chEmptyState();
+  for (const key of ["invites", "duels", "proofs"]) {
+    if (!state[key] || typeof state[key] !== "object" || Array.isArray(state[key])) state[key] = {};
+  }
+  if (!Array.isArray(state.notices)) state.notices = [];
+  return state;
+}
+
+async function chPrune(kv, state) {
+  const now = Date.now();
+  const keep = (map, max, maxAge) => {
+    const rows = Object.values(map)
+      .filter((row) => row && typeof row === "object" && now - (Number(row.at) || 0) <= maxAge)
+      .sort((a, b) => (Number(b.at) || 0) - (Number(a.at) || 0))
+      .slice(0, max);
+    const out = {};
+    for (const row of rows) if (row.id) out[row.id] = row;
+    return out;
+  };
+  state.invites = keep(state.invites, CHAL_MAX_INVITES, 30 * CHAL_DAY_MS);
+  state.duels = keep(state.duels, CHAL_MAX_DUELS, 75 * CHAL_DAY_MS);
+  const liveProofs = keep(state.proofs, CHAL_MAX_PROOFS, 45 * CHAL_DAY_MS);
+  for (const id of Object.keys(state.proofs)) {
+    if (liveProofs[id]) continue;
+    try { await kv.delete("chproof:" + id); } catch (e) { /* best effort */ }
+    try { await kv.delete("chproofmeta:" + id); } catch (e) { /* best effort */ }
+  }
+  state.proofs = liveProofs;
+  state.notices = state.notices
+    .filter((n) => n && typeof n === "object" && now - (Number(n.at) || 0) <= 30 * CHAL_DAY_MS)
+    .sort((a, b) => (Number(b.at) || 0) - (Number(a.at) || 0))
+    .slice(0, 140);
+  return state;
+}
+
+async function chSave(kv, state) {
+  await chPrune(kv, state);
+  await kv.put(CHAL_STATE_KEY, JSON.stringify(state));
+}
+
+function chId() {
+  return Date.now().toString(36) + randHex(4);
+}
+
+function chProofId() {
+  return "p" + randHex(10);
+}
+
+function chSame(a, b) {
+  return String(a || "").toLowerCase() === String(b || "").toLowerCase();
+}
+
+function chServers(body) {
+  const raw = Array.isArray(body && body.servers) ? body.servers : [body && body.server];
+  const out = [];
+  for (const item of raw) {
+    const server = String(item || "");
+    if (SERVERS.indexOf(server) >= 0 && out.indexOf(server) < 0) out.push(server);
+  }
+  return out;
+}
+
+function chValidScore(a, b) {
+  if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0 || a === b) return false;
+  const hi = Math.max(a, b), lo = Math.min(a, b);
+  if (hi > 21) return false;
+  return hi >= 21 || (hi >= 15 && hi - lo >= 2);
+}
+
+function chViewer(auth) {
+  return auth && auth.player ? auth.player : "";
+}
+
+async function chProofMeta(kv, id) {
+  try { return await kv.get("chproofmeta:" + id, "json"); } catch (e) { return null; }
+}
+
+// Read-only claim check for the 12-second challenge poll: unlike
+// profileAuth it does not refresh the claim TTL, so polling never writes KV.
+async function chClaimRead(env, name, claim) {
+  const kv = verifyKv(env);
+  const player = cleanName(name);
+  const code = String(claim || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!kv || !player || !code) return "";
+  let v = null;
+  try { v = await kv.get("vcode:" + code, "json"); } catch (e) { return ""; }
+  if (!v || !v.player || !chSame(v.player, player) || !codeAfterReset(v)) return "";
+  return v.player;
+}
+
+function chPublicProof(proof) {
+  if (!proof) return null;
+  const out = Object.assign({}, proof);
+  if (out.file) out.file = Object.assign({}, out.file);
+  return out;
+}
+
+function chPublicDuel(duel) {
+  return duel ? Object.assign({}, duel) : null;
+}
+
+function chB64Encode(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let text = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    text += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(text);
+}
+
+function chB64Decode(text) {
+  const raw = atob(String(text || ""));
+  const out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+
+async function chProofFile(kv, url) {
+  const id = String(url.searchParams.get("id") || "");
+  if (!/^p[0-9a-f]{20}$/.test(id)) return verifyCors({ ok: false, error: "no such proof" }, 404);
+  let raw = null;
+  try { raw = await kv.get("chproof:" + id); } catch (e) { /* unavailable */ }
+  if (!raw) return verifyCors({ ok: false, error: "no such proof" }, 404);
+  const meta = await chProofMeta(kv, id);
+  let bytes;
+  try { bytes = chB64Decode(raw); } catch (e) { return verifyCors({ ok: false, error: "no such proof" }, 404); }
+  const type = meta && /^(image|video)\//.test(String(meta.type || "")) ? String(meta.type) : "application/octet-stream";
+  const name = String((meta && meta.name) || "proof").replace(/[^a-zA-Z0-9._ -]/g, "_").slice(0, 100);
+  return new Response(bytes, {
+    status: 200,
+    headers: {
+      "Content-Type": type,
+      "Content-Length": String(bytes.length),
+      "Content-Disposition": "inline; filename=\"" + name + "\"",
+      "Cache-Control": "private, max-age=3600",
+      "Access-Control-Allow-Origin": "*",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+async function chProofUpload(env, request, kv) {
+  let form = null;
+  try { form = await request.formData(); } catch (e) { return verifyCors({ ok: false, error: "proof upload failed" }, 400); }
+  const auth = await profileAuth(env, form.get("name"), form.get("claim"));
+  if (auth.error) return auth.error;
+  const duelId = String(form.get("id") || "");
+  const file = form.get("file");
+  if (!duelId || !file || typeof file.arrayBuffer !== "function") {
+    return verifyCors({ ok: false, error: "proof file required" }, 400);
+  }
+  if (Number(file.size) > CHAL_MAX_PROOF_BYTES) {
+    return verifyCors({ ok: false, error: "Each file must be 8 MB or less" }, 413);
+  }
+  const type = String(file.type || "");
+  if (!/^(image|video)\//.test(type)) return verifyCors({ ok: false, error: "Only images and video are accepted" }, 400);
+  const state = await chLoad(kv, true);
+  const duel = state.duels[duelId];
+  if (!duel || (!chSame(duel.a, auth.player) && !chSame(duel.b, auth.player))) {
+    return verifyCors({ ok: false, error: "challenge not found" }, 404);
+  }
+  const existing = Object.values(state.proofs).filter((p) => p && p.duelId === duelId);
+  if (existing.length >= 6) return verifyCors({ ok: false, error: "6 proofs per challenge at most" }, 400);
+  const id = chProofId();
+  let body;
+  try { body = await file.arrayBuffer(); } catch (e) { return verifyCors({ ok: false, error: "proof upload failed" }, 400); }
+  const name = fbClean(file.name || "proof", 120) || "proof";
+  try {
+    await kv.put("chproof:" + id, chB64Encode(body), { expirationTtl: CHAL_PROOF_TTL_S });
+    await kv.put("chproofmeta:" + id, JSON.stringify({ type, name }), { expirationTtl: CHAL_PROOF_TTL_S });
+  } catch (e) {
+    return verifyCors({ ok: false, error: "proof storage is full" }, 507);
+  }
+  const proof = {
+    id,
+    kind: "duel",
+    duelId,
+    challengeId: duelId,
+    from: auth.player,
+    note: "",
+    file: {
+      name,
+      type,
+      size: Number(file.size) || body.byteLength,
+      url: new URL(request.url).origin + "/challenges/proof-file?id=" + id,
+    },
+    at: Date.now(),
+    resolved: false,
+  };
+  state.proofs[id] = proof;
+  await chSave(kv, state);
+  return verifyCors({ ok: true, proof: chPublicProof(proof) });
+}
+
+async function chList(env, body, kv) {
+  const name = cleanName(body && body.name);
+  let viewer = "";
+  if (name && body && body.claim) {
+    viewer = await chClaimRead(env, name, body.claim);
+  }
+  const state = await chLoad(kv);
+  const pending = Object.values(state.invites)
+    .filter((inv) => inv && inv.status === "pending" && !chSame(inv.from, inv.to))
+    .sort((a, b) => (Number(b.at) || 0) - (Number(a.at) || 0))
+    .slice(0, 80);
+  let duels = [];
+  let proofs = [];
+  let notices = [];
+  if (viewer) {
+    duels = Object.values(state.duels)
+      .filter((duel) => duel && (chSame(duel.a, viewer) || chSame(duel.b, viewer)))
+      .sort((a, b) => (Number(b.at) || 0) - (Number(a.at) || 0))
+      .slice(0, 60);
+    const ids = new Set(duels.map((duel) => duel.id));
+    proofs = Object.values(state.proofs)
+      .filter((proof) => proof && ids.has(proof.duelId))
+      .sort((a, b) => (Number(b.at) || 0) - (Number(a.at) || 0))
+      .slice(0, 80)
+      .map(chPublicProof);
+    notices = state.notices
+      .filter((notice) => notice && (chSame(notice.a, viewer) || chSame(notice.b, viewer)))
+      .slice(0, 40);
+  }
+  return verifyCors({
+    ok: true,
+    pending,
+    active: duels.filter((duel) => !duel.winner),
+    recent: duels.filter((duel) => !!duel.winner),
+    proofs,
+    notices,
+    viewer: viewer ? { name: viewer } : null,
+  });
+}
+
+async function chCreate(env, body, kv) {
+  const auth = await profileAuth(env, body && body.name, body && body.claim);
+  if (auth.error) return auth.error;
+  if (!(await kvBump(kv, "chrl:create:" + auth.player.toLowerCase(), 60, 8))) {
+    return verifyCors({ ok: false, error: "too many challenges - slow down" }, 429);
+  }
+  const targets = [];
+  for (const raw of (Array.isArray(body && body.targets) ? body.targets : [])) {
+    const target = cleanName(raw);
+    if (!target || chSame(target, auth.player)) continue;
+    if (targets.some((existing) => chSame(existing, target))) continue;
+    targets.push(target);
+  }
+  if (!targets.length) return verifyCors({ ok: false, error: "Pick at least one player" }, 400);
+  if (targets.length > 3) return verifyCors({ ok: false, error: "Up to 3 opponents per challenge." }, 400);
+  const servers = chServers(body);
+  if (!servers.length) return verifyCors({ ok: false, error: "Pick a server" }, 400);
+  const start = Number(body && body.start) || 0;
+  const end = Number(body && body.end) || 0;
+  if (start && end && end <= start) return verifyCors({ ok: false, error: "The end time must be after the start." }, 400);
+  const message = fbClean(body && body.message, 128);
+  const state = await chLoad(kv, true);
+  const at = Date.now();
+  const rows = [];
+  for (const target of targets) {
+    const duplicate = Object.values(state.invites).some(
+      (inv) => inv && inv.status === "pending" &&
+        ((chSame(inv.from, auth.player) && chSame(inv.to, target)) ||
+          (chSame(inv.from, target) && chSame(inv.to, auth.player))),
+    );
+    if (duplicate) continue;
+    const row = {
+      id: chId(),
+      from: auth.player,
+      to: target,
+      server: servers[0],
+      servers,
+      start,
+      end,
+      message,
+      status: "pending",
+      at,
+    };
+    state.invites[row.id] = row;
+    rows.push(row);
+  }
+  if (!rows.length) return verifyCors({ ok: false, error: "You already have a pending challenge with that player." }, 409);
+  await chSave(kv, state);
+  return verifyCors({ ok: true, invites: rows });
+}
+
+async function chAccept(env, body, kv) {
+  const auth = await profileAuth(env, body && body.name, body && body.claim);
+  if (auth.error) return auth.error;
+  const id = String(body && body.id || "");
+  const state = await chLoad(kv, true);
+  const invite = state.invites[id];
+  if (!invite || invite.status !== "pending" || !chSame(invite.to, auth.player)) {
+    return verifyCors({ ok: false, error: "challenge not found" }, 404);
+  }
+  const servers = Array.isArray(invite.servers) && invite.servers.length ? invite.servers : [invite.server];
+  const duel = {
+    id: invite.id,
+    a: invite.from,
+    b: invite.to,
+    servers,
+    plan: { legs: [{ server: servers[0], home: null }], tieServer: null },
+    reports: {},
+    winner: "",
+    at: Date.now(),
+    acceptedAt: Date.now(),
+  };
+  invite.status = "accepted";
+  state.duels[duel.id] = duel;
+  await chSave(kv, state);
+  return verifyCors({ ok: true, challenge: chPublicDuel(duel) });
+}
+
+async function chDecline(env, body, kv) {
+  const auth = await profileAuth(env, body && body.name, body && body.claim);
+  if (auth.error) return auth.error;
+  const state = await chLoad(kv, true);
+  const invite = state.invites[String(body && body.id || "")];
+  if (!invite || invite.status !== "pending" || !chSame(invite.to, auth.player)) {
+    return verifyCors({ ok: false, error: "challenge not found" }, 404);
+  }
+  invite.status = "declined";
+  invite.resolvedAt = Date.now();
+  invite.resolvedBy = auth.player;
+  await chSave(kv, state);
+  return verifyCors({ ok: true });
+}
+
+async function chCancel(env, body, kv) {
+  const auth = await profileAuth(env, body && body.name, body && body.claim);
+  if (auth.error) return auth.error;
+  const id = String(body && body.id || "");
+  const state = await chLoad(kv, true);
+  const invite = state.invites[id];
+  if (invite && invite.status === "pending" && (chSame(invite.from, auth.player) || chSame(invite.to, auth.player))) {
+    invite.status = "cancelled";
+    invite.resolvedAt = Date.now();
+    state.notices.push({ id: "cancel:" + id, type: "cancelled", at: Date.now(), by: auth.player, a: invite.from, b: invite.to });
+    await chSave(kv, state);
+    return verifyCors({ ok: true });
+  }
+  const duel = state.duels[id];
+  if (duel && (chSame(duel.a, auth.player) || chSame(duel.b, auth.player))) {
+    if (duel.winner) return verifyCors({ ok: false, error: "that challenge is already finished" }, 400);
+    delete state.duels[id];
+    state.notices.push({ id: "cancel:" + id, type: "cancelled", at: Date.now(), by: auth.player, a: duel.a, b: duel.b });
+    await chSave(kv, state);
+    return verifyCors({ ok: true });
+  }
+  return verifyCors({ ok: false, error: "challenge not found" }, 404);
+}
+
+async function chReport(env, body, kv) {
+  const auth = await profileAuth(env, body && body.name, body && body.claim);
+  if (auth.error) return auth.error;
+  const id = String(body && body.id || "");
+  const state = await chLoad(kv, true);
+  const duel = state.duels[id];
+  if (!duel || (!chSame(duel.a, auth.player) && !chSame(duel.b, auth.player))) {
+    return verifyCors({ ok: false, error: "challenge not found" }, 404);
+  }
+  if (duel.winner) return verifyCors({ ok: false, error: "that challenge is already finished" }, 400);
+  const scoreA = Number(body && body.a), scoreB = Number(body && body.b);
+  if (!chValidScore(scoreA, scoreB)) return verifyCors({ ok: false, error: "Enter a valid final score." }, 400);
+  const server = SERVERS.indexOf(String(body && body.server || "")) >= 0 ? String(body.server) : "";
+  duel.reports = duel.reports && typeof duel.reports === "object" ? duel.reports : {};
+  duel.reports[auth.player] = { legs: [{ a: scoreA, b: scoreB }], server, at: Date.now() };
+  const first = duel.reports[duel.a], second = duel.reports[duel.b];
+  if (first && second) {
+    const same = JSON.stringify(first.legs) === JSON.stringify(second.legs);
+    if (same) {
+      const winner = first.legs[0].a > first.legs[0].b ? duel.a : duel.b;
+      const at = Date.now();
+      duel.winner = winner;
+      duel.review = { status: "confirmed", at, by: "auto", winner };
+      duel.reviewNotice = { type: "confirmed", at, by: "auto", winner };
+      duel.reviewSeen = [];
+    } else {
+      const at = Date.now();
+      duel.review = { status: "pending", at };
+      duel.reviewNotice = { type: "pending", at };
+      duel.reviewSeen = [];
+    }
+  }
+  await chSave(kv, state);
+  return verifyCors({
+    ok: true,
+    challenge: chPublicDuel(duel),
+    sentForReview: !!(duel.review && duel.review.status === "pending"),
+  });
+}
+
+function chAdminOk(env, body) {
+  return !!env.WORKER_SECRET && secretsEqual(body && body.password, env.WORKER_SECRET);
+}
+
+async function chAdminList(env, body, kv) {
+  if (!env.WORKER_SECRET) return verifyCors({ ok: false, error: "admin backend not configured" }, 503);
+  if (!chAdminOk(env, body)) return verifyCors({ ok: false, error: "wrong password" }, 401);
+  const state = await chLoad(kv);
+  const challenges = Object.values(state.duels)
+    .filter((duel) => duel && duel.reports && duel.reports[duel.a] && duel.reports[duel.b])
+    .sort((a, b) => (Number(b.at) || 0) - (Number(a.at) || 0))
+    .slice(0, 120);
+  const proofs = Object.values(state.proofs)
+    .sort((a, b) => (Number(b.at) || 0) - (Number(a.at) || 0))
+    .slice(0, 120)
+    .map(chPublicProof);
+  return verifyCors({ ok: true, challenges, proofs });
+}
+
+async function chAdminReview(env, body, kv) {
+  if (!env.WORKER_SECRET) return verifyCors({ ok: false, error: "admin backend not configured" }, 503);
+  if (!chAdminOk(env, body)) return verifyCors({ ok: false, error: "wrong password" }, 401);
+  const id = String(body && body.id || "");
+  const action = String(body && body.action || "");
+  const state = await chLoad(kv, true);
+  const duel = state.duels[id];
+  if (!duel) return verifyCors({ ok: false, error: "challenge not found" }, 404);
+  const at = Date.now();
+  if (action === "confirm") {
+    const winner = String(body && body.winner || "");
+    if (!chSame(winner, duel.a) && !chSame(winner, duel.b)) return verifyCors({ ok: false, error: "winner must be one of the players" }, 400);
+    duel.winner = chSame(winner, duel.a) ? duel.a : duel.b;
+    duel.review = { status: "confirmed", at, by: "admin", winner: duel.winner };
+    duel.reviewNotice = { type: "confirmed", at, by: "admin", winner: duel.winner };
+    duel.reviewSeen = [];
+  } else if (action === "decline") {
+    duel.winner = "";
+    duel.reports = {};
+    duel.review = { status: "declined", at, by: "admin" };
+    duel.reviewNotice = { type: "declined", at, by: "admin" };
+    duel.reviewSeen = [];
+  } else {
+    return verifyCors({ ok: false, error: "unknown action" }, 400);
+  }
+  await chSave(kv, state);
+  return verifyCors({ ok: true, challenge: chPublicDuel(duel) });
+}
+
+async function chAdminProofDelete(env, body, kv) {
+  if (!env.WORKER_SECRET) return verifyCors({ ok: false, error: "admin backend not configured" }, 503);
+  if (!chAdminOk(env, body)) return verifyCors({ ok: false, error: "wrong password" }, 401);
+  const id = String(body && body.id || "");
+  const state = await chLoad(kv, true);
+  if (!state.proofs[id]) return verifyCors({ ok: false, error: "proof not found" }, 404);
+  delete state.proofs[id];
+  await chSave(kv, state);
+  try { await kv.delete("chproof:" + id); } catch (e) { /* best effort */ }
+  try { await kv.delete("chproofmeta:" + id); } catch (e) { /* best effort */ }
+  return verifyCors({ ok: true });
+}
+
+async function handleChallenges(env, request, path, url) {
+  try {
+  const kv = verifyKv(env);
+  if (!kv) return verifyCors({ ok: false, error: "challenge backend not configured" }, 503);
+  if (path === "/challenges/proof-file" && request.method === "GET") return chProofFile(kv, url);
+  if (path === "/challenges/proof" && request.method === "POST") return chProofUpload(env, request, kv);
+  if (request.method !== "POST") return verifyCors({ ok: false, error: "not found" }, 404);
+  let body = {};
+  try { body = await request.json(); } catch (e) { /* empty body */ }
+  if (path === "/challenges/list") return chList(env, body, kv);
+  if (path === "/challenges/create") return chCreate(env, body, kv);
+  if (path === "/challenges/accept") return chAccept(env, body, kv);
+  if (path === "/challenges/decline") return chDecline(env, body, kv);
+  if (path === "/challenges/cancel") return chCancel(env, body, kv);
+  if (path === "/challenges/report") return chReport(env, body, kv);
+  if (path === "/challenges/admin/list") return chAdminList(env, body, kv);
+  if (path === "/challenges/admin/review") return chAdminReview(env, body, kv);
+  if (path === "/challenges/admin/proof-delete") return chAdminProofDelete(env, body, kv);
+  return verifyCors({ ok: false, error: "not found" }, 404);
+  } catch (e) {
+    return verifyCors({ ok: false, error: "challenge backend unavailable" }, 503);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -2094,6 +2596,10 @@ export default {
     }
     if (url.pathname.indexOf("/profiles/") === 0 && request.method === "OPTIONS") {
       return verifyPreflight();
+    }
+    if (path.indexOf("/challenges") === 0) {
+      if (request.method === "OPTIONS") return verifyPreflight();
+      return handleChallenges(env, request, path, url);
     }
     if (path === "/profiles/pings" && request.method === "GET") {
       return handleProfilePings(env, request);
