@@ -1,40 +1,49 @@
 # TierStats
 
-The Tank Trouble 1v1 leaderboard. Every recorded duel, one transparent rating.
+TierStats is an independent Tank Trouble 1v1 leaderboard. Every recorded duel
+gets one transparent rating, and every rating can be checked against the match
+archive.
 
-**Live site:** https://stats4tanks.github.io/
+**Live site:** https://stats4tanks.github.io/<br>
+**How ratings work:** https://stats4tanks.github.io/method/<br>
+**Rules:** https://stats4tanks.github.io/rules/<br>
+**Find a 1v1:** https://stats4tanks.github.io/find/
 
-## What is TierStats?
+## What you can do
 
-TierStats is a competitive leaderboard for Tank Trouble 1v1 players. Each match
-is recorded, rated and published in one place.
+- See the ranked 1v1 leaderboard and current form
+- Open a player profile with full rating history and head-to-head records
+- Compare players, browse cards and explore the match archive
+- Find an available opponent and post your own play times
+- Check exactly how every rating and rank was produced
 
-- Dynamic Glicko ratings, recalculated after every recorded match
-- Complete match archive with head-to-head records
-- Player profiles, rating history and rank movement
-- Cards, player comparison and analytics
-- 1v1 availability, challenges and tournament tools
-- Public method and rules pages that explain every ranking decision
+## How the ranking works
 
-## Ratings
+TierStats uses dynamic Glicko ratings. Every recorded match moves both players.
+Beating a stronger opponent gains more. Losing to a weaker opponent costs more.
 
-The visible rating is the Glicko rating minus an uncertainty adjustment:
+The leaderboard shows a player's visible rating:
 
-`visible rating = Glicko - 0.5 x RD`
+`visible rating = Glicko rating - 0.5 x RD`
 
-RD is the rating deviation, a measure of how uncertain a rating is. A player's
-RD falls as they play and grows after a full 30-day break. The leaderboard uses
-the visible rating. Read the full explanation at
-https://stats4tanks.github.io/method/.
+RD is the rating deviation. It measures how uncertain a rating is. It falls as
+a player plays and grows after a full 30-day break. The method page explains the
+full calculation, the qualification rules and the inactivity adjustment.
 
-## Project
+## For players
+
+1. Open **Find a 1v1** to see who is available.
+2. Verify your player name in-game to show the verified badge.
+3. Record each duel. The result enters the archive and both ratings update.
+4. Use the public profile and match pages to check every change.
+
+The public rules page covers fair play, disputes and the match record.
+
+## Technical summary
 
 TierStats is a static site served by GitHub Pages. The published rating data is
-in `data.js`. A Cloudflare Worker handles profile verification, 1v1
+in `data.js`. A Cloudflare Worker handles optional profile verification, 1v1
 availability and challenge data.
-
-The source in this repository is maintained for the official TierStats site.
-It is not a template or a starter project.
 
 ## Ownership and licence
 

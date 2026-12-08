@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="challenges.css?v=20261209370000">
-<link rel="stylesheet" href="styles.css?v=20261209370000">
-<link rel="stylesheet" href="admin/admin.css?v=20261209370000">
-<link rel="icon" type="image/svg+xml" href="/art/favicon.svg?v=20261209370000">
+<link rel="stylesheet" href="challenges.css?v=20261209380000">
+<link rel="stylesheet" href="styles.css?v=20261209380000">
+<link rel="stylesheet" href="admin/admin.css?v=20261209380000">
+<link rel="icon" type="image/svg+xml" href="/art/favicon.svg?v=20261209380000">
 </head>
 <body class="tadm-page">
 
@@ -71,7 +71,7 @@
       </ul>
     </section>
 
-    <p class="tadm-note"><b>Access is a local lock.</b> The console keeps no session after eight hours and cannot publish. The same staff password opens the feedback inbox through a short-lived server token; the password itself is never stored.</p>
+    <p class="tadm-note"><b>Access is a local lock.</b> The console keeps no session after eight hours and cannot publish. The staff password, or the feedback backend key, opens the inbox through a short-lived server token; neither secret is stored.</p>
   </div>
 
   <div data-tadm-pane="feedback" hidden>
@@ -88,6 +88,14 @@
         <div class="tadm-fb-notice-actions">
           <button type="button" class="tadm-btn" id="tadm-fb-retry">Try again</button>
           <button type="button" class="tadm-btn ghost" id="tadm-fb-relock" hidden>Sign in again</button>
+        </div>
+        <div class="tadm-fb-key" id="tadm-fb-keyrow" hidden>
+          <label for="tadm-fb-key">Feedback backend key</label>
+          <div class="tadm-fb-key-row">
+            <input id="tadm-fb-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cloudflare WORKER_SECRET or COMMUNITY_ADMIN_KEY">
+            <button type="button" class="tadm-btn" id="tadm-fb-keyconnect">Connect</button>
+          </div>
+          <p class="tadm-hint" id="tadm-fb-keymsg" role="status" aria-live="polite"></p>
         </div>
       </div>
 
@@ -118,8 +126,8 @@
    requested fresh - same trick as the public pages. */
 document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');
 </script>
-<script src="community.js?v=20261209370000"></script>
-<script src="console-admin.js?v=20261209370000"></script>
-<script src="admin/admin.js?v=20261209370000"></script>
+<script src="community.js?v=20261209380000"></script>
+<script src="console-admin.js?v=20261209380000"></script>
+<script src="admin/admin.js?v=20261209380000"></script>
 </body>
 </html>
