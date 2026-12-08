@@ -17,6 +17,7 @@
   var API = "https://tierstats-publish.tierstats.workers.dev";
   var CACHE_KEY = "tt1v1_ping_cache_v2";
   var LEGACY_CACHE_KEY = "tt1v1_ping_cache_v1";
+  var RETRY_KEY = "tt1v1_profile_retry_until";
   var NET_KEY = "tt1v1_net_v1";
   var CACHE_TTL = 5 * 60 * 1000;
   var CLAIMS_KEY = "tt1v1_av_claims";
@@ -42,6 +43,7 @@
   var timer = 0;
   var fetchedAt = 0;
   var inflight = false;
+  var tried = false;
   var claimsSig = "";
   var baseVerified = null;
 
@@ -52,6 +54,12 @@
 
   function txt(key) {
     return (L[lang] && L[lang][key]) || L.en[key];
+  }
+
+  function needsProfiles() {
+    var page = document.querySelector(".page.active");
+    var id = page && page.id;
+    return id === "page-find" || id === "page-player" || id === "page-cards";
   }
 
   function lower(s) {
@@ -394,6 +402,7 @@
       }
       decorateSlots(document);
       decorateProfile();
+      maybeSync();
     } catch (e) { /* decoration must never break a page */ }
   }
 
@@ -413,8 +422,22 @@
     refreshTourneys();
   }
 
+  function maybeSync() {
+    if (!needsProfiles() || inflight) return;
+    if (!tried) { sync(false); return; }
+    try {
+      if (Number(localStorage.getItem(RETRY_KEY) || 0) > Date.now()) return;
+    } catch (e) { /* storage can be blocked */ }
+    if (fetchedAt && Date.now() - fetchedAt < CACHE_TTL) return;
+    sync(false);
+  }
+
   function sync(force) {
     if (inflight) return;
+    tried = true;
+    try {
+      if (Number(localStorage.getItem(RETRY_KEY) || 0) > Date.now()) return;
+    } catch (e) { /* storage can be blocked */ }
     var cached = readCache();
     if (!force && cached && Date.now() - cached.at < CACHE_TTL) {
       apply(cached.pings, cached.owners);
@@ -426,8 +449,15 @@
     var opts = { cache: "no-store", signal: ctrl ? ctrl.signal : undefined };
     var get = function (path) {
       return fetch(API + path + (path.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now(), opts).then(function (r) {
+        if (r.status === 503) {
+          try { localStorage.setItem(RETRY_KEY, String(Date.now() + 5 * 60 * 1000)); } catch (e) { /* ignore */ }
+          return null;
+        }
         return r.ok ? r.json() : null;
-      }).catch(function () { return null; });
+      }).catch(function () {
+        try { localStorage.setItem(RETRY_KEY, String(Date.now() + 5 * 60 * 1000)); } catch (e) { /* ignore */ }
+        return null;
+      });
     };
     Promise.all([get("/profiles/pings"), get("/profiles/owners")]).then(function (res) {
       var pj = res[0], oj = res[1];
@@ -436,6 +466,9 @@
       if (!livePings && !liveOwners) {
         if (!pings) apply({}, []);
         return;
+      }
+      if (livePings && liveOwners) {
+        try { localStorage.removeItem(RETRY_KEY); } catch (e) { /* ignore */ }
       }
       var map = livePings || pings || {};
       var list = liveOwners || ownerList || [];
@@ -460,7 +493,7 @@
     var cached = readCache();
     apply(cached ? cached.pings : {}, cached ? cached.owners : []);
     startObserver();
-    sync(false);
+    if (needsProfiles()) sync(false);
     window.addEventListener("lb-lang", function () {
       lang = pickLang();
       document.querySelectorAll('[data-vcheck="1"]').forEach(function (b) {
@@ -474,7 +507,7 @@
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState !== "visible") return;
       decorate();
-      if (Date.now() - fetchedAt > CACHE_TTL) sync(true);
+      if (needsProfiles() && Date.now() - fetchedAt > CACHE_TTL) sync(false);
     });
   }
 
