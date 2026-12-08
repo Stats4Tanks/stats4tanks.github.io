@@ -43,6 +43,7 @@
   var fetchedAt = 0;
   var inflight = false;
   var claimsSig = "";
+  var baseVerified = null;
 
   function pickLang() {
     var l = String((document.documentElement && document.documentElement.lang) || "en").toLowerCase();
@@ -156,7 +157,15 @@
   }
 
   function isVerified(name) {
-    return !!verified[lower(name)];
+    if (verified[lower(name)]) return true;
+    /* app.js owns the live availability owner list. Keep using it when the
+       KV registry is unavailable, otherwise one fetched 503 would remove a
+       tick the leaderboard is still showing. */
+    try {
+      return !!(baseVerified && baseVerified(name));
+    } catch (e) {
+      return false;
+    }
   }
 
   function recordFor(name) {
@@ -171,8 +180,8 @@
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
   }
 
-  function badge(size) {
-    return '<span class="vcheck' + (size ? " vcheck-lg" : "") + '" data-vcheck="1" role="img" title="' +
+  function badge() {
+    return '<span class="vcheck" data-vcheck="1" role="img" title="' +
       esc(txt("verified")) + '" aria-label="' + esc(txt("verified")) + '">' + checkSvg() + "</span>";
   }
 
@@ -183,7 +192,7 @@
       var slot = list[i];
       if (slot.firstChild) continue;
       if (!isVerified(slot.getAttribute("data-vname"))) continue;
-      slot.innerHTML = badge(false);
+      slot.innerHTML = badge();
       added++;
     }
     if (added && typeof window.fitCardNames === "function") {
@@ -290,7 +299,7 @@
        name slots still get their own badge below. */
     var claimed = page.querySelector(".pv-claimed");
     var slot = claimed && claimed.querySelector("[data-vname]");
-    if (slot && !slot.firstChild && isVerified(name)) slot.innerHTML = badge(false);
+    if (slot && !slot.firstChild && isVerified(name)) slot.innerHTML = badge();
     if (!isVerified(name) && claimed) {
       var stale = claimed.querySelector(".vcheck");
       if (stale) stale.remove();
@@ -367,10 +376,8 @@
   }
 
   function syncAppFlag() {
-    var base = window.lbIsVerified;
-    if (typeof base !== "function" || base.__lbRegistry) return;
-    /* The registry reset is authoritative for the public tick: an active
-       availability post alone must not resurrect a pre-reset claim. */
+    if (typeof window.lbIsVerified !== "function" || window.lbIsVerified.__lbRegistry) return;
+    baseVerified = window.lbIsVerified;
     var fn = function (name) { return isVerified(name); };
     fn.__lbRegistry = true;
     window.lbIsVerified = fn;
