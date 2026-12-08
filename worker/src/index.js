@@ -1834,8 +1834,21 @@ function fbB64url(buf) {
   return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
+function fbSecrets(env) {
+  const out = [];
+  for (const value of [env.COMMUNITY_ADMIN_KEY, env.WORKER_SECRET]) {
+    const secret = String(value || "");
+    if (secret && out.indexOf(secret) < 0) out.push(secret);
+  }
+  return out;
+}
+
 function fbSecret(env) {
-  return String(env.COMMUNITY_ADMIN_KEY || env.WORKER_SECRET || "");
+  return fbSecrets(env)[0] || "";
+}
+
+function fbSecretMatch(value, secrets) {
+  return secrets.some((secret) => fbEqual(value, secret));
 }
 
 async function fbSign(env, exp) {
@@ -1859,9 +1872,9 @@ function fbEqual(a, b) {
 }
 
 async function fbAdminOk(env, request) {
-  const secret = fbSecret(env);
-  if (!secret) return false;
-  if (fbEqual(request.headers.get("X-Admin-Key"), secret)) return true;
+  const secrets = fbSecrets(env);
+  if (!secrets.length) return false;
+  if (fbSecretMatch(request.headers.get("X-Admin-Key"), secrets)) return true;
   const auth = String(request.headers.get("Authorization") || "");
   const raw = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
   const m = /^(\d{10,})\.([A-Za-z0-9_-]+)$/.exec(raw);
@@ -1934,8 +1947,8 @@ async function fbHandleStatus(env, url, request) {
 }
 
 async function fbHandleLogin(env, request) {
-  const secret = fbSecret(env);
-  if (!secret) return commCors({ ok: false, error: "feedback backend not configured" }, 503);
+  const secrets = fbSecrets(env);
+  if (!secrets.length) return commCors({ ok: false, error: "feedback backend not configured" }, 503);
   const kv = verifyKv(env);
   if (kv) {
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
@@ -1945,7 +1958,7 @@ async function fbHandleLogin(env, request) {
   }
   let body = {};
   try { body = await request.json(); } catch (e) { /* empty body */ }
-  if (!fbEqual(body.password || request.headers.get("X-Admin-Key"), secret)) {
+  if (!fbSecretMatch(body.password || request.headers.get("X-Admin-Key"), secrets)) {
     return commCors({ ok: false, error: "wrong password" }, 401);
   }
   const exp = Date.now() + FB_TOKEN_MS;
