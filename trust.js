@@ -114,7 +114,7 @@ function placeMoreGlide() {
   var br = btn.getBoundingClientRect();
   if (!br.width) return;
   glide.style.width = br.width + 'px';
-  glide.style.transform = 'translateX(' + Math.round(br.left - nr.left) + 'px)';
+  glide.style.transform = 'translate(' + Math.round(br.left - nr.left) + 'px,' + (br.bottom - nr.top - 1) + 'px)';
   glide.style.opacity = '1';
 }
 function tryPlaceMoreGlide() {
