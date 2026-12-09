@@ -218,6 +218,8 @@ body.trust-page::before {
 .article .cta-row .btn { width: auto; margin-top: 0; flex: 0 0 auto; }
 .article .cta-row .btn-primary { color: #241a02; }
 .nav-more-menu a[aria-current="page"] { color: var(--gold); background: var(--gold-soft); }
+.nav-more.has-current .nav-more-btn,
+.nav-more:has(.nav-more-menu [aria-current="page"]) .nav-more-btn { color: var(--gold); }
 .mnav a[aria-current="page"] { color: var(--gold); }
 .foot-legal a[aria-current="page"] { color: var(--gold); }
 
