@@ -90,11 +90,12 @@
           <button type="button" class="tadm-btn ghost" id="tadm-fb-relock" hidden>Sign in again</button>
         </div>
         <div class="tadm-fb-key" id="tadm-fb-keyrow" hidden>
-          <label for="tadm-fb-key">Feedback backend key</label>
+          <label for="tadm-fb-key">Feedback inbox key</label>
           <div class="tadm-fb-key-row">
-            <input id="tadm-fb-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cloudflare WORKER_SECRET or COMMUNITY_ADMIN_KEY">
+            <input id="tadm-fb-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Private inbox key">
             <button type="button" class="tadm-btn" id="tadm-fb-keyconnect">Connect</button>
           </div>
+          <p class="tadm-hint">This key only unlocks reading. Sending feedback does not need it.</p>
           <p class="tadm-hint" id="tadm-fb-keymsg" role="status" aria-live="polite"></p>
         </div>
       </div>
@@ -102,10 +103,10 @@
       <div id="tadm-fb-shell">
         <div class="tadm-fb-bar">
           <div class="tadm-fb-filters" role="group" aria-label="Filter feedback">
-            <button type="button" class="tadm-fb-filter on" data-fb-filter="open">Needs reply <span id="tadm-fb-n-open">0</span></button>
+            <button type="button" class="tadm-fb-filter on" data-fb-filter="all">All <span id="tadm-fb-n-all">0</span></button>
+            <button type="button" class="tadm-fb-filter" data-fb-filter="open">Needs reply <span id="tadm-fb-n-open">0</span></button>
             <button type="button" class="tadm-fb-filter" data-fb-filter="answered">Answered <span id="tadm-fb-n-answered">0</span></button>
             <button type="button" class="tadm-fb-filter" data-fb-filter="resolved">Resolved <span id="tadm-fb-n-resolved">0</span></button>
-            <button type="button" class="tadm-fb-filter" data-fb-filter="all">All <span id="tadm-fb-n-all">0</span></button>
           </div>
           <input type="search" class="tadm-fb-search" id="tadm-fb-search" placeholder="Ticket, name or text…" aria-label="Search feedback">
         </div>
@@ -128,6 +129,6 @@ document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');
 </script>
 <script src="community.js?v=20261209390000"></script>
 <script src="console-admin.js?v=20261209390000"></script>
-<script src="admin/admin.js?v=20261209390000"></script>
+<script src="admin/admin.js?v=20261209400000"></script>
 </body>
 </html>
