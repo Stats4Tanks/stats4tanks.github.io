@@ -801,18 +801,25 @@
       renderFbList();
     });
   }
+  function syncFilters() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-fb-filter]"), function (x) {
+      var on = x.getAttribute("data-fb-filter") === fb.filter;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
   Array.prototype.forEach.call(document.querySelectorAll("[data-fb-filter]"), function (b) {
     b.addEventListener("click", function () {
       fb.filter = b.getAttribute("data-fb-filter");
-      Array.prototype.forEach.call(document.querySelectorAll("[data-fb-filter]"), function (x) {
-        x.classList.toggle("on", x === b);
-      });
+      syncFilters();
       var first = filtered()[0];
       fb.selected = first || null;
       renderFbList();
       renderFbDetail();
     });
   });
+  syncFilters();
 
   if (/^#feedback$/.test(location.hash)) showTab("feedback");
   window.addEventListener("hashchange", function () {
