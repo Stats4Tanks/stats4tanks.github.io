@@ -354,7 +354,7 @@
   var fb = {
     tickets: [],
     counts: { open: 0, answered: 0, resolved: 0, total: 0 },
-    filter: "open",
+    filter: "all",
     selected: null,
     search: "",
     loading: false,
