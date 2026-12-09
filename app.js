@@ -792,3 +792,17 @@ async function ua(e){try{let n="cb="+Date.now(),[a,s]=await Promise.all([Ks([zs+
   if ('requestIdleCallback' in window) requestIdleCallback(prefetchAbout, { timeout: 4000 });
   else setTimeout(prefetchAbout, 3000);
 })();
+
+/* Let the More menu finish closing before the separate About page opens. */
+document.addEventListener('click', function (e) {
+  var a = e.target instanceof Element ? e.target.closest('.nav-more-menu a[href="/about/"]') : null;
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  var root = a.closest('.nav-more');
+  if (root) {
+    root.classList.remove('open');
+    var btn = root.querySelector('.nav-more-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  setTimeout(function () { location.href = a.href; }, 180);
+}, true);

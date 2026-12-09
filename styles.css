@@ -194,3 +194,5 @@ img,canvas{-webkit-user-drag:none;user-select:none}
 .brand-tank-img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:auto;display:block;user-select:none}
 .brand-lock{position:relative}
 .brand-lock:before{content:"";position:absolute;left:-11px;top:50%;transform:translateY(-50%);width:1px;height:20px;background:var(--line-strong);pointer-events:none}
+.nav-more-menu a{transition:color .2s var(--ease),background .2s var(--ease)}
+.nav-more-menu a.active:hover{color:var(--gold);background:var(--gold-soft)}

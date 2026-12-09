@@ -89,3 +89,41 @@
   setTimeout(keepTitle, 0);
   setTimeout(keepTitle, 500);
 })();
+
+/* Let the More menu finish closing before the separate About page opens. */
+document.addEventListener("click", function (e) {
+  var a = e.target instanceof Element ? e.target.closest('.nav-more-menu a[href="/about/"]') : null;
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  var root = a.closest('.nav-more');
+  if (root) {
+    root.classList.remove('open');
+    var btn = root.querySelector('.nav-more-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+  setTimeout(function () { location.href = a.href; }, 180);
+}, true);
+
+/* Put the topbar underline under More on the trust pages. */
+function placeMoreGlide() {
+  var glide = document.querySelector('#nav-glide');
+  var nav = glide ? (glide.closest('.nav') || glide.parentElement) : null;
+  var btn = document.querySelector('.nav-more-btn');
+  if (!nav || !glide || !btn) return;
+  var nr = nav.getBoundingClientRect();
+  var br = btn.getBoundingClientRect();
+  if (!br.width) return;
+  glide.style.width = br.width + 'px';
+  glide.style.transform = 'translateX(' + Math.round(br.left - nr.left) + 'px)';
+  glide.style.opacity = '1';
+}
+function tryPlaceMoreGlide() {
+  placeMoreGlide();
+  var g = document.querySelector('#nav-glide');
+  if (g && (!g.style.width || g.style.width === '0px') && (tryPlaceMoreGlide.n = (tryPlaceMoreGlide.n || 0) + 1) < 40) requestAnimationFrame(tryPlaceMoreGlide);
+}
+window.addEventListener('resize', placeMoreGlide);
+window.addEventListener('load', tryPlaceMoreGlide);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(tryPlaceMoreGlide);
+requestAnimationFrame(tryPlaceMoreGlide);
+setTimeout(tryPlaceMoreGlide, 60);
