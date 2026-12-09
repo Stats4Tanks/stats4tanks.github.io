@@ -4,27 +4,27 @@
 <base href="/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TierStats – Tank Trouble 1v1 Leaderboard</title>
-<meta name="description" content="Every recorded duel, one transparent Glicko rating. Player cards, the match archive, head-to-head stats and 1v1 availability.">
+<title>Method – TierStats</title>
+<meta name="description" content="How TierStats calculates Glicko ratings, handles inactivity and ranks players.">
 <!-- Open Graph: the DEFAULT embed - shown only for home/default links.
      work/gen_share_pages.js rewrites these per player & route into static
      share pages, so shared profile links carry exclusive text + tank art. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TierStats">
-<meta property="og:title" content="TierStats – Tank Trouble 1v1 Leaderboard">
-<meta property="og:description" content="Every recorded duel, one transparent Glicko rating. Player cards, the match archive, head-to-head stats and 1v1 availability.">
-<meta property="og:url" content="https://stats4tanks.github.io/">
+<meta property="og:title" content="Method – TierStats">
+<meta property="og:description" content="How TierStats calculates Glicko ratings, handles inactivity and ranks players.">
+<meta property="og:url" content="https://stats4tanks.github.io/method/">
 <meta property="og:image" content="https://stats4tanks.github.io/share/tierstats-og-v2.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TierStats social card with the top three players and Glicko ratings.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TierStats – Tank Trouble 1v1 Leaderboard">
-<meta name="twitter:description" content="Every recorded duel, one transparent Glicko rating. Player cards, the match archive, head-to-head stats and 1v1 availability.">
+<meta name="twitter:title" content="Method – TierStats">
+<meta name="twitter:description" content="How TierStats calculates Glicko ratings, handles inactivity and ranks players.">
 <meta name="twitter:image" content="https://stats4tanks.github.io/share/tierstats-og-v2.png">
 <meta name="twitter:image:alt" content="TierStats social card with the top three players and Glicko ratings.">
-<link rel="canonical" href="https://stats4tanks.github.io/">
+<link rel="canonical" href="https://stats4tanks.github.io/method/">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"TierStats","alternateName":"TierStats","url":"https://stats4tanks.github.io/","description":"TankTrouble 1v1 leaderboard with Glicko ratings, player cards, the full match archive and head-to-head stats."}
@@ -32,17 +32,17 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="challenges.css?v=20261209390000">
-<link rel="stylesheet" href="styles.css?v=20261209390000">
-<link rel="stylesheet" href="cards.css?v=20261209390000">
-<link rel="stylesheet" href="rankmove.css?v=20261209390000">
-<link rel="icon" type="image/svg+xml" href="/art/favicon.svg?v=20261209390000">
-<link rel="apple-touch-icon" href="/art/icon-192.png?v=20261209390000">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="challenges.css?v=20261210003000">
+<link rel="stylesheet" href="styles.css?v=20261210003000">
+<link rel="stylesheet" href="cards.css?v=20261210003000">
+<link rel="stylesheet" href="rankmove.css?v=20261210003000">
+<link rel="icon" type="image/svg+xml" href="/art/favicon.svg?v=20261210003000">
+<link rel="apple-touch-icon" href="/art/icon-192.png?v=20261210003000">
 <!-- installable: the same plate, the same colours, no separate icon work -->
-<link rel="manifest" href="/manifest.webmanifest?v=20261209390000">
-<link rel="stylesheet" href="community.css?v=20261209390000">
-</head>
+<link rel="manifest" href="/manifest.webmanifest?v=20261210003000">
+<link rel="stylesheet" href="community.css?v=20261210003000">
+<noscript id="ts-noscript"><style>#boot-skel{display:none}html:not(.ts-ready) body{overflow:auto}html:not(.ts-ready) #main,html:not(.ts-ready) .footer{visibility:visible}html:not(.ts-ready) #page-home{display:block}</style></noscript></head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
@@ -51,13 +51,7 @@
   <div class="topbar-in">
     <a class="brand" href="#/" aria-label="Leaderboard – TierStats">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor">
-          <path fill-rule="evenodd" d="M4.2 16.1h15.6a3.15 3.15 0 0 1 0 6.3H4.2a3.15 3.15 0 0 1 0-6.3Zm2.4 1.35a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Zm5.4 0a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Zm5.4 0a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Z"/>
-          <path d="M3.1 15.9 5 12.2c.3-.7 1-1.1 1.8-1.1h10.4c.8 0 1.5.4 1.8 1.1l1.9 3.7H3.1Z"/>
-          <path fill-rule="evenodd" d="M9.2 11.4V8.6c0-.75.6-1.35 1.35-1.35h2.9c.75 0 1.35.6 1.35 1.35v2.8H9.2Zm2.8-1.5a1.05 1.05 0 1 0 0 2.1 1.05 1.05 0 0 0 0-2.1Z"/>
-          <path d="M14.4 8.15h8.38c.52 0 .94.42.94.94v.42c0 .52-.42.94-.94.94H14.4V8.15Z"/>
-        </svg>
-        <img class="brand-tank-img" src="/art/brand-tank.png?v=20261209390000" width="395" height="282" alt="" draggable="false">
+        <img class="brand-tank-img" src="/art/brand-tank.png?v=20261210003000" width="395" height="282" alt="" draggable="false">
       </span>
       <span class="brand-lock" aria-hidden="true"><b>TierStats</b></span>
     </a>
@@ -80,14 +74,19 @@
         <div class="nav-more-menu" id="nav-info-menu" role="menu">
           <a href="#/rules" role="menuitem" data-i18n="nav.rules">Rules</a>
             <a href="#/faq" role="menuitem" data-i18n="nav.faq">FAQ</a>
-          <button type="button" class="nav-more-item" role="menuitem" data-feedback-open data-i18n="nav.feedback">Feedback</button>
+          <a href="/about/" role="menuitem" data-i18n="nav.about">About</a>
+          <a href="/contact/" class="more-secondary" role="menuitem" data-i18n="nav.contact">Contact</a>
+          <button type="button" class="nav-more-item more-secondary" role="menuitem" data-feedback-open data-i18n="nav.feedback">Feedback</button>
+          <a href="/privacy/" class="more-secondary" role="menuitem" data-i18n="foot.privacy">Privacy</a>
+          <a href="/terms/" class="more-secondary" role="menuitem" data-i18n="foot.terms">Terms</a>
+          <a href="/corrections/" class="more-secondary" role="menuitem" data-i18n="foot.corrections">Corrections</a>
         </div>
       </div>
     </nav>
     <div class="spacer"></div>
     <div class="search-box">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg>
-      <input id="search" type="text" placeholder="Find a player…" data-i18n-attr="placeholder:top.searchPh" autocomplete="off" aria-keyshortcuts="/">
+      <input id="search" type="text" placeholder="Find a player…" aria-label="Find a player" title="Find a player" data-i18n-attr="placeholder:top.searchPh;aria-label:top.searchPh;title:top.searchPh" autocomplete="off" aria-keyshortcuts="/">
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
       <div id="search-drop" class="search-drop"></div>
     </div>
@@ -123,12 +122,17 @@
   <a href="#/method" data-i18n="nav.method">Method</a>
   <a href="#/rules" data-i18n="nav.rules">Rules</a>
   <a href="#/faq" data-i18n="nav.faq">FAQ</a>
+  <a href="/about/" data-i18n="nav.about">About</a>
+  <a href="/contact/" data-i18n="nav.contact">Contact</a>
   <button type="button" class="mnav-feedback" data-feedback-open data-i18n="nav.feedback">Feedback</button>
+  <a href="/privacy/" data-i18n="foot.privacy">Privacy</a>
+  <a href="/terms/" data-i18n="foot.terms">Terms</a>
+  <a href="/corrections/" data-i18n="foot.corrections">Corrections</a>
 </nav>
 
 <!-- ======================= HOME ======================= -->
-<div id="main" tabindex="-1">
 <div id="boot-skel" aria-hidden="true"><div class="wrap"><div class="bs-row bs-brand"></div><div class="bs-hero"></div><div class="bs-grid"><i></i><i></i><i></i></div><div class="bs-rows"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="main" tabindex="-1">
 <main id="page-home" class="page">
   <div class="wrap">
     <section class="hero anim">
@@ -519,33 +523,41 @@
 
 <!-- ======================= FAQ ======================= -->
 <main id="page-faq" class="page">
-  <div class="wrap">
-    <section class="hero anim" style="padding-top:10px">
-      <div class="kicker" data-i18n="faq.kicker">Questions, answered</div>
-      <h1 style="font-size:clamp(36px,5vw,58px)" data-i18n-html="faq.h1">The <span class="gold">Q &amp; A</span></h1>
-      <p class="sub" data-i18n="faq.sub">Everything players ask about ratings, rankings and the circuit - answered plainly. Search a question or browse by topic.</p>
-      <div class="hero-row" id="fq-meta"></div>
-    </section>
-    <div class="fq-layout anim">
-      <div class="fq-main">
-        <div class="fq-sheet reveal">
-          <div class="fq-sheet-head">
-            <div class="fq-desk">
-              <div class="lb-filter-box fq-search">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg>
-                <input id="fq-search" type="text" placeholder="Search questions…" aria-label="Search questions…" data-i18n-attr="placeholder:faq.searchPh;aria-label:faq.searchPh" autocomplete="off" spellcheck="false">
-                <button type="button" class="fq-clear" id="fq-clear" data-i18n-attr="aria-label:faq.clear" hidden>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-                </button>
-              </div>
-              <div class="fq-count" id="faq-count" aria-live="polite"></div>
-            </div>
-            <div class="fq-cats" id="faq-cats" role="group"></div>
-          </div>
-          <div class="fq-list" id="faq-list"></div>
+  <div class="wrap faq-wrap">
+    <header class="faq-head">
+      <h1 data-i18n-html="faq.h1">The <span class="gold">Q &amp; A</span></h1>
+      <p class="faq-sub" data-i18n="faq.sub">Everything players ask about ratings, rankings and the circuit - answered plainly. Search a question or browse by topic.</p>
+    </header>
+    <div class="faq-layout">
+      <aside class="faq-side">
+        <div class="lb-filter-box faq-search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg>
+          <input id="fq-search" type="text" placeholder="Search questions…" aria-label="Search questions…" data-i18n-attr="placeholder:faq.searchPh;aria-label:faq.searchPh" autocomplete="off" spellcheck="false">
+          <button type="button" class="fq-clear" id="fq-clear" data-i18n-attr="aria-label:faq.clear" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
         </div>
-      </div>
-      </div>
+        <div class="fq-count" id="faq-count" aria-live="polite"></div>
+        <div class="faq-cats" id="faq-cats" role="group"></div>
+        <div class="faq-side-rule" aria-hidden="true"></div>
+        <div class="faq-side-title" data-i18n="faq.quickTitle">Go deeper</div>
+        <nav class="faq-links" aria-label="Related pages">
+          <a href="#/method" data-i18n="faq.linkMethod">How the rating works</a>
+          <a href="#/cards" data-i18n="faq.linkCards">Player cards</a>
+          <a href="#/compare" data-i18n="faq.linkCompare">Compare players</a>
+          <a href="#/find" data-i18n="faq.linkFind">Find a 1v1</a>
+        </nav>
+        <div class="faq-help">
+          <b data-i18n="faq.stuck">Still stuck on something?</b>
+          <p data-i18n="faq.stuckBody">Send us a message - the team reads every one and you can check back for a reply.</p>
+          <a href="/contact/" data-i18n="nav.contact">Contact</a>
+        </div>
+      </aside>
+      <section class="faq-main">
+        <div class="fq-list" id="faq-list"></div>
+        <p class="faq-more"><span data-i18n="faq.stuck">Still stuck on something?</span> <a href="/contact/" data-i18n="nav.contact">Contact</a></p>
+      </section>
+    </div>
   </div>
 </main>
 
@@ -627,293 +639,75 @@
 <!-- ======================= RULES ======================= -->
 <main id="page-rules" class="page">
   <div class="wrap">
-    <section class="hero anim" style="padding-top:10px">
-      <div class="kicker" data-i18n="rules.kicker"></div>
-      <h1 style="font-size:clamp(36px,5vw,58px)" data-i18n-html="rules.h1"></h1>
-      <p class="sub" data-i18n="rules.sub"></p>
-      <div class="ru-facts-row">
-        <div class="ru-facts" role="list">
-        <span class="ru-fact" role="listitem" data-i18n-html="rules.f1"></span>
-        <span class="ru-fact" role="listitem" data-i18n-html="rules.f2"></span>
-        <span class="ru-fact" role="listitem" data-i18n-html="rules.f3"></span>
-        <span class="ru-fact" role="listitem" data-i18n-html="rules.f4"></span>
-        </div>
-        <div class="ru-hero-cta">
-          <a class="btn btn-primary" href="https://tanktrouble.com/forum?threadId=475409" target="_blank" rel="noopener noreferrer" data-i18n="rules.openThread"></a>
-          <a class="btn btn-ghost" href="#/find" data-i18n="rules.findDuel"></a>
-        </div>
-      </div>
-      <p class="ru-legend">
-        <span class="ru-legend-item"><span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span><span data-i18n="rules.legReq"></span></span>
-        <span class="ru-legend-item"><span class="ru-tag ru-tag-rec" data-i18n="rules.tagRec"></span><span data-i18n="rules.legRec"></span></span>
-        <span class="ru-legend-item"><span class="ru-tag ru-tag-enf" data-i18n="rules.tagEnf"></span><span data-i18n="rules.legEnf"></span></span>
-        <span class="ru-legend-item"><span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span><span data-i18n="rules.legAut"></span></span>
-      </p>
-    </section>
-
-    <section class="ru-flow">
-      <div class="ru-band-head" data-i18n="rules.flowTitle"></div>
-      <div class="ru-steps">
-        <article class="ru-step"><span class="ru-step-n">01</span><b data-i18n="rules.st1t"></b><span class="ru-step-p" data-i18n="rules.st1p"></span></article>
-        <article class="ru-step"><span class="ru-step-n">02</span><b data-i18n="rules.st2t"></b><span class="ru-step-p" data-i18n="rules.st2p"></span></article>
-        <article class="ru-step"><span class="ru-step-n">03</span><b data-i18n="rules.st3t"></b><span class="ru-step-p" data-i18n="rules.st3p"></span></article>
-        <article class="ru-step"><span class="ru-step-n">04</span><b data-i18n="rules.st4t"></b><span class="ru-step-p" data-i18n="rules.st4p"></span></article>
-      </div>
-    </section>
-
-    <nav class="ru-toc" data-i18n-attr="aria-label:rules.tocAria">
-        <button type="button" class="ru-toc-btn" data-jump="r-01"><span class="ru-toc-n">01</span><span class="ru-toc-label" data-i18n="rules.s1t"></span></button>
-        <button type="button" class="ru-toc-btn" data-jump="r-02"><span class="ru-toc-n">02</span><span class="ru-toc-label" data-i18n="rules.s2t"></span></button>
-        <button type="button" class="ru-toc-btn" data-jump="r-03"><span class="ru-toc-n">03</span><span class="ru-toc-label" data-i18n="rules.s3t"></span></button>
-        <button type="button" class="ru-toc-btn" data-jump="r-04"><span class="ru-toc-n">04</span><span class="ru-toc-label" data-i18n="rules.s4t"></span></button>
-        <button type="button" class="ru-toc-btn" data-jump="r-05"><span class="ru-toc-n">05</span><span class="ru-toc-label" data-i18n="rules.s5t"></span></button>
-        <button type="button" class="ru-toc-btn" data-jump="r-06"><span class="ru-toc-n">06</span><span class="ru-toc-label" data-i18n="rules.s6t"></span></button>
-        <button type="button" class="ru-toc-btn" data-jump="r-07"><span class="ru-toc-n">07</span><span class="ru-toc-label" data-i18n="rules.s7t"></span></button>
-      <span class="ru-toc-rail" aria-hidden="true"></span>
-    </nav>
-
-    <div class="ru-grid">
-      <section class="panel ru-card" id="r-01">
-        <div class="ru-head"><span class="ru-n">01</span><h2 data-i18n="rules.s1t"></h2></div>
-        <p class="ru-sec-lead" data-i18n="rules.s1i"></p>
-        <div class="ru-rules">
-            <div class="ru-row">
-              <span class="ru-id">1.1</span>
-              <p data-i18n-html="rules.r11"></p>
-              <span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">1.2</span>
-              <p data-i18n-html="rules.r12"></p>
-              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">1.3</span>
-              <p data-i18n-html="rules.r13"></p>
-              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">1.4</span>
-              <p data-i18n-html="rules.r14"></p>
-              
-            </div>
-        </div>
-      </section>
-      <section class="panel ru-card" id="r-02">
-        <div class="ru-head"><span class="ru-n">02</span><h2 data-i18n="rules.s2t"></h2></div>
-        <p class="ru-sec-lead" data-i18n="rules.s2i"></p>
-        <ul class="ru-check">
-          <li><span class="ru-tick" aria-hidden="true">✓</span><span class="ru-check-t" data-i18n="rules.chk1"></span><span class="ru-tag ru-tag-rec" data-i18n="rules.tagRec"></span></li>
-          <li><span class="ru-tick" aria-hidden="true">✓</span><span class="ru-check-t" data-i18n="rules.chk2"></span><span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span></li>
-          <li><span class="ru-tick" aria-hidden="true">✓</span><span class="ru-check-t" data-i18n="rules.chk3"></span><span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span></li>
-          <li><span class="ru-tick" aria-hidden="true">✓</span><span class="ru-check-t" data-i18n="rules.chk4"></span><span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span></li>
-        </ul>
-        <p class="ru-check-note" data-i18n="rules.chkNote"></p>
-      </section>
-      <section class="panel ru-card" id="r-03">
-        <div class="ru-head"><span class="ru-n">03</span><h2 data-i18n="rules.s3t"></h2></div>
-        <p class="ru-sec-lead" data-i18n="rules.s3i"></p>
-        <div class="ru-rules">
-            <div class="ru-row">
-              <span class="ru-id">3.1</span>
-              <p data-i18n-html="rules.r31"></p>
-              <span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">3.2</span>
-              <p data-i18n-html="rules.r32"></p>
-              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">3.3</span>
-              <p data-i18n-html="rules.r33"></p>
-              <span class="ru-tag ru-tag-rec" data-i18n="rules.tagRec"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">3.4</span>
-              <p data-i18n-html="rules.r34"></p>
-              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
-            </div>
-        </div>
-      </section>
-      <section class="panel ru-card" id="r-04">
-        <div class="ru-head"><span class="ru-n">04</span><h2 data-i18n="rules.s4t"></h2></div>
-        <p class="ru-sec-lead" data-i18n="rules.s4i"></p>
-        <div class="ru-rules">
-            <div class="ru-row">
-              <span class="ru-id">4.1</span>
-              <p data-i18n-html="rules.r41"></p>
-              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">4.2</span>
-              <p data-i18n-html="rules.r42"></p>
-              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">4.3</span>
-              <p data-i18n-html="rules.r43"></p>
-              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">4.4</span>
-              <p data-i18n-html="rules.r44"></p>
-              
-            </div>
-        </div>
-      </section>
-      <section class="panel ru-card" id="r-05">
-        <div class="ru-head"><span class="ru-n">05</span><h2 data-i18n="rules.s5t"></h2></div>
-        <p class="ru-sec-lead" data-i18n="rules.s5i"></p>
-        <div class="ru-rules">
-            <div class="ru-row">
-              <span class="ru-id">5.1</span>
-              <p data-i18n-html="rules.r51"></p>
-              <span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">5.2</span>
-              <p data-i18n-html="rules.r52"></p>
-              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">5.3</span>
-              <p data-i18n-html="rules.r53"></p>
-              <span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span>
-            </div>
-        </div>
-      </section>
-      <section class="panel ru-card" id="r-06">
-        <div class="ru-head"><span class="ru-n">06</span><h2 data-i18n="rules.s6t"></h2></div>
-        <p class="ru-sec-lead" data-i18n="rules.s6i"></p>
-        <div class="ru-rules">
-            <div class="ru-row">
-              <span class="ru-id">6.1</span>
-              <p data-i18n-html="rules.r61"></p>
-              <span class="ru-tag ru-tag-enf" data-i18n="rules.tagEnf"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">6.2</span>
-              <p data-i18n-html="rules.r62"></p>
-              
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">6.3</span>
-              <p data-i18n-html="rules.r63"></p>
-              <span class="ru-tag ru-tag-enf" data-i18n="rules.tagEnf"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">6.4</span>
-              <p data-i18n-html="rules.r64"></p>
-              <span class="ru-tag ru-tag-enf" data-i18n="rules.tagEnf"></span>
-            </div>
-        </div>
-      </section>
-      <section class="panel ru-card" id="r-07">
-        <div class="ru-head"><span class="ru-n">07</span><h2 data-i18n="rules.s7t"></h2></div>
-        <p class="ru-sec-lead" data-i18n="rules.s7i"></p>
-        <div class="ru-rules">
-            <div class="ru-row">
-              <span class="ru-id">7.1</span>
-              <p data-i18n-html="rules.r71"></p>
-              
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">7.2</span>
-              <p data-i18n-html="rules.r72"></p>
-              
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">7.3</span>
-              <p data-i18n-html="rules.r73"></p>
-              
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">7.4</span>
-              <p data-i18n-html="rules.r74"></p>
-              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">7.5</span>
-              <p data-i18n-html="rules.r75"></p>
-              <span class="ru-tag ru-tag-req" data-i18n="rules.tagReq"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">7.6</span>
-              <p data-i18n-html="rules.r76"></p>
-              <span class="ru-tag ru-tag-aut" data-i18n="rules.tagAut"></span>
-            </div>
-            <div class="ru-row">
-              <span class="ru-id">7.7</span>
-              <p data-i18n-html="rules.r77"></p>
-              
-            </div>
-        </div>
-      </section>
+    <header class="rules-head">
+      <h1 data-i18n-html="rules.h1"></h1>
+      <p class="rules-sub" data-i18n="rules.sub"></p>
+    </header>
+    <div class="rules-layout">
+      <nav class="rules-toc" data-i18n-attr="aria-label:rules.tocAria">
+        <button type="button" class="ru-toc-btn" data-jump="r-01"><span data-i18n="rules.s1t"></span></button>
+        <button type="button" class="ru-toc-btn" data-jump="r-02"><span data-i18n="rules.s2t"></span></button>
+        <button type="button" class="ru-toc-btn" data-jump="r-03"><span data-i18n="rules.s6t"></span></button>
+        <button type="button" class="ru-toc-btn" data-jump="r-04"><span data-i18n="rules.s7t"></span></button>
+        <button type="button" class="ru-toc-btn" data-jump="r-05"><span data-i18n="rules.closeTitle"></span></button>
+      </nav>
+      <article class="rules-doc">
+        <section class="ru-card" id="r-01">
+          <h2 data-i18n="rules.s1t"></h2>
+          <p class="rules-lead" data-i18n="rules.s1i"></p>
+          <ul>
+            <li data-i18n-html="rules.r11"></li>
+            <li data-i18n-html="rules.r12"></li>
+            <li data-i18n-html="rules.r43"></li>
+          </ul>
+        </section>
+        <section class="ru-card" id="r-02">
+          <h2 data-i18n="rules.s2t"></h2>
+          <p class="rules-lead" data-i18n="rules.s2i"></p>
+          <ul>
+            <li data-i18n-html="rules.chk1"></li>
+            <li data-i18n-html="rules.chk2"></li>
+            <li data-i18n-html="rules.chk3"></li>
+            <li data-i18n-html="rules.chk4"></li>
+          </ul>
+          <p data-i18n-html="rules.r31"></p>
+          <p data-i18n="rules.chkNote"></p>
+          <pre class="rules-example">2026-11-04
+Slayer 15-9 No_Ammo
+London - screenshot</pre>
+          <div class="rules-cta">
+            <a class="btn btn-primary" href="https://tanktrouble.com/forum?threadId=475409" target="_blank" rel="noopener noreferrer" data-i18n="rules.openThread"></a>
+          </div>
+        </section>
+        <section class="ru-card" id="r-03">
+          <h2 data-i18n="rules.s6t"></h2>
+          <p class="rules-lead" data-i18n="rules.s6i"></p>
+          <ul>
+            <li data-i18n-html="rules.r51"></li>
+            <li data-i18n-html="rules.r61"></li>
+            <li data-i18n-html="rules.r62"></li>
+            <li data-i18n-html="rules.r63"></li>
+            <li data-i18n-html="rules.r64"></li>
+          </ul>
+        </section>
+        <section class="ru-card" id="r-04">
+          <h2 data-i18n="rules.s7t"></h2>
+          <p class="rules-lead" data-i18n="rules.s7i"></p>
+          <ul>
+            <li data-i18n-html="rules.r71"></li>
+            <li data-i18n-html="rules.r73"></li>
+            <li data-i18n-html="rules.r77"></li>
+          </ul>
+        </section>
+        <section class="ru-card" id="r-05">
+          <h2 data-i18n="rules.closeTitle"></h2>
+          <p data-i18n="rules.corrections"></p>
+          <div class="rules-cta">
+            <a class="btn btn-ghost" href="/contact/" data-i18n="nav.contact"></a>
+          </div>
+        </section>
+      </article>
     </div>
-
-    <nav class="ru-next" data-i18n-attr="aria-label:rules.nextAria">
-      <span class="ru-band-head" data-i18n="rules.nextTitle"></span>
-      <div class="ru-next-row">
-        <a class="ru-next-link" href="#/method"><span class="ru-next-txt" data-i18n="rules.next1"></span><span data-i18n="rules.next1tag"></span><i aria-hidden="true">→</i></a>
-        <a class="ru-next-link" href="#/find"><span class="ru-next-txt" data-i18n="rules.next2"></span><span data-i18n="rules.next2tag"></span><i aria-hidden="true">→</i></a>
-      </div>
-    </nav>
-
-    <section class="ru-spec-panel">
-      <div class="ru-spec-col">
-        <div class="ru-band-head" data-i18n="rules.spec1Title"></div>
-        <p class="ru-spec-lead" data-i18n="rules.spec1Lead"></p>
-        <div class="ru-spec">
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldDate"></span><span class="ru-spec-v" >2026-11-04</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldP1"></span><span class="ru-spec-v" >Slayer</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldP2"></span><span class="ru-spec-v" >No_Ammo</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldScore"></span><span class="ru-spec-v" >15 - 9</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldServer"></span><span class="ru-spec-v" >London</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldProof"></span><span class="ru-spec-v" data-i18n="rules.valProof"></span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row alt"><span class="ru-spec-k" data-i18n="rules.fldProofAlt"></span><span class="ru-spec-v" data-i18n="rules.valProofAlt"></span><span class="ru-spec-req"></span></div>
-        </div>
-        <p class="ru-spec-note" data-i18n="rules.spec1Note"></p>
-      </div>
-      <div class="ru-spec-col">
-        <div class="ru-band-head" data-i18n="rules.spec2Title"></div>
-        <p class="ru-spec-lead" data-i18n="rules.spec2Lead"></p>
-        <div class="ru-spec">
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldDate"></span><span class="ru-spec-v" >2026-11-04</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldP1"></span><span class="ru-spec-v" >Slayer</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldP2"></span><span class="ru-spec-v" >No_Ammo</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldScore"></span><span class="ru-spec-v" >15 - 9</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldS1"></span><span class="ru-spec-v" >London</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldS2"></span><span class="ru-spec-v" >Newark</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldProof"></span><span class="ru-spec-v" data-i18n="rules.valProof"></span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row alt"><span class="ru-spec-k" data-i18n="rules.fldProofAlt"></span><span class="ru-spec-v" data-i18n="rules.valProofAlt"></span><span class="ru-spec-req"></span></div>
-        </div>
-        <p class="ru-spec-note" data-i18n="rules.spec2Note"></p>
-      </div>
-      <div class="ru-spec-col is-rej">
-        <div class="ru-band-head" data-i18n="rules.spec3Title"></div>
-        <p class="ru-spec-lead" data-i18n="rules.spec3Lead"></p>
-        <span class="ru-spec-rej-tag" data-i18n="rules.rejTag"></span>
-        <div class="ru-spec">
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldDate"></span><span class="ru-spec-v" >2026-11-06</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldP1"></span><span class="ru-spec-v" >Slayer</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldP2"></span><span class="ru-spec-v" >No_Ammo</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldScore"></span><span class="ru-spec-v" >15 - 4</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldServer"></span><span class="ru-spec-v" >London</span><span class="ru-spec-req" aria-hidden="true">✓</span></div>
-            <div class="ru-spec-row"><span class="ru-spec-k" data-i18n="rules.fldProof"></span><span class="ru-spec-v" data-i18n="rules.valNoProof"></span><span class="ru-spec-req miss" aria-hidden="true">✕</span></div>
-            <div class="ru-spec-row alt"><span class="ru-spec-k" data-i18n="rules.fldProofAlt"></span><span class="ru-spec-v" data-i18n="rules.valNoProofAlt"></span><span class="ru-spec-req"></span></div>
-        </div>
-        <p class="ru-spec-note" data-i18n="rules.spec3Note"></p>
-      </div>
-    </section>
-
-    <section class="ru-close">
-      <div class="ru-close-txt">
-        <h2 data-i18n="rules.closeTitle"></h2>
-        <p data-i18n="rules.closeText"></p>
-      </div>
-      <a class="btn btn-primary ru-close-btn" href="https://tanktrouble.com/forum?threadId=475409" target="_blank" rel="noopener noreferrer" data-i18n="rules.openThread"></a>
-    </section>
   </div>
 </main>
 
@@ -947,7 +741,13 @@
     </div>
     <div class="foot-bottom">
       <span class="foot-copy" data-i18n-html="foot.rights">© 2026 <b>TierStats</b> - TankTrouble competitive rankings. All rights reserved.</span>
-      
+      <nav class="foot-legal" aria-label="Site policies" data-i18n-attr="aria-label:foot.policies">
+        <a href="/about/" data-i18n="nav.about">About</a>
+        <a href="/contact/" data-i18n="nav.contact">Contact</a>
+        <a href="/privacy/" data-i18n="foot.privacy">Privacy</a>
+        <a href="/terms/" data-i18n="foot.terms">Terms</a>
+        <a href="/corrections/" data-i18n="foot.corrections">Corrections</a>
+      </nav>
     </div>
   </div>
 </footer>
@@ -1078,22 +878,16 @@
 <button class="to-top" id="to-top" aria-label="Back to top" data-tip="Back to top" data-i18n-attr="aria-label:misc.toTop;data-tip:misc.toTop">
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 12.5l6-6 6 6M6 18.5l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
-<script src="i18n.js?v=20261209390000" defer></script>
-<script src="i18n-challenges.js?v=20261209390000" defer></script>
-<script>
-  /* data.js is rewritten by the sheet sync worker outside of site deploys -
-     load it with a per-request cache-buster so every refresh shows the
-     latest sync (GitHub Pages caches static URLs for 10 minutes otherwise).
-     Uses ?t= (a per-request cache-buster), so release stamps never touch it. */
-  document.write('<script src="data.js?t=' + Date.now() + '\"><\/script>');
-</script>
-<script src="log.js?v=20261209390000" defer></script>
-<script src="tanks.js?v=20261209390000" defer></script>
-<script src="tankrender.js?v=20261209390000" defer></script>
-<script src="cards.js?v=20261209390000" defer></script>
-<script src="tourneys.js?v=20261209390000" defer></script>
-<script src="app.js?v=20261209390000" defer></script>
-<script src="rankmove.js?v=20261209390000" defer></script>
+<script src="i18n.js?v=20261210003000" defer></script>
+<script src="i18n-challenges.js?v=20261210003000" defer></script>
+<script src="data.js?v=20261210003000" defer></script>
+<script src="log.js?v=20261210003000" defer></script>
+<script src="tanks.js?v=20261210003000" defer></script>
+<script src="tankrender.js?v=20261210003000" defer></script>
+<script src="cards.js?v=20261210003000" defer></script>
+<script src="tourneys.js?v=20261210003000" defer></script>
+<script src="app.js?v=20261210003000" defer></script>
+<script src="rankmove.js?v=20261210003000" defer></script>
 <script>
 /* Offline board + fast repeat visits.
    The version number is this page's own asset stamp, so every publish is a new
@@ -1122,9 +916,13 @@
   });
 })();
 </script>
-<script>(function(){var n=0;function ok(){var s=document.getElementById('boot-skel');if(document.querySelector('.page.active')){document.documentElement.classList.add('ts-ready');if(s&&s.parentNode)s.parentNode.removeChild(s);return}if(++n<600)setTimeout(ok,100)}window.addEventListener('load',ok);if(document.readyState==='complete')ok()})();</script>
-<script src="identity.js?v=20261209390000"></script>
-<script src="community.js?v=20261209390000"></script>
-<script src="console-admin.js?v=20261209390000"></script>
+<script>
+/* Retire the boot skeleton only when a real page exists, so a stalled script
+   can never leave the visitor on an empty screen. */
+(function(){var n=0;function ready(){var p=document.querySelector('.page.active');return !!p&&(p.id!=='page-home'||(document.querySelector('#fl-cards .fl-card')&&document.querySelector('#lb-body .lb-row')))}function ok(){var s=document.getElementById('boot-skel');if(ready()){document.documentElement.classList.add('ts-ready');if(s&&s.parentNode)s.parentNode.removeChild(s);return}if(++n<40)setTimeout(ok,100);else{if(!document.querySelector('.page.active')){var h=document.getElementById('page-home');if(h)h.classList.add('active')}document.documentElement.classList.add('ts-ready');if(s&&s.parentNode)s.parentNode.removeChild(s)}}window.addEventListener('load',ok);if(document.readyState==='complete')ok()})();
+</script>
+<script src="identity.js?v=20261210003000"></script>
+<script src="community.js?v=20261210003000"></script>
+<script src="console-admin.js?v=20261210003000"></script>
 </body>
 </html>

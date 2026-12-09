@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="ts-ready">
+<head>
+<base href="/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corrections - TierStats</title>
+<meta name="description" content="How to report a wrong match, score, player, or rating on TierStats, and what happens after you report it.">
+<link rel="canonical" href="https://stats4tanks.github.io/corrections/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b0e14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TierStats">
+<meta property="og:title" content="Corrections - TierStats">
+<meta property="og:description" content="How to report a wrong match, score, player, or rating on TierStats, and what happens after you report it.">
+<meta property="og:url" content="https://stats4tanks.github.io/corrections/">
+<meta property="og:image" content="https://stats4tanks.github.io/share/tierstats-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TierStats social card with the top three players and Glicko ratings.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Corrections - TierStats">
+<meta name="twitter:description" content="How to report a wrong match, score, player, or rating on TierStats, and what happens after you report it.">
+<meta name="twitter:image" content="https://stats4tanks.github.io/share/tierstats-og-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/art/favicon.svg?v=20261210003000">
+<link rel="apple-touch-icon" href="/art/icon-192.png?v=20261210003000">
+<link rel="stylesheet" href="/styles.css?v=20261210003000">
+<link rel="stylesheet" href="/community.css?v=20261210003000">
+<link rel="stylesheet" href="/trust.css?v=20261210003000">
+</head>
+<body class="trust-page" data-page-title="Corrections - TierStats">
+<a class="skip-link" href="/corrections/#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#/" aria-label="Leaderboard – TierStats">
+      <span class="brand-mark" aria-hidden="true">
+        <img class="brand-tank-img" src="/art/brand-tank.png?v=20261210003000" width="395" height="282" alt="" draggable="false">
+      </span>
+      <span class="brand-lock" aria-hidden="true"><b>TierStats</b></span>
+    </a>
+    <nav class="nav" aria-label="Site sections" data-i18n-attr="aria-label:foot.sections">
+      <span class="nav-glide" id="nav-glide"></span>
+      <a href="#/" data-i18n="nav.rankings">Rankings</a>
+      <a href="#/cards" data-i18n="nav.cards">Cards</a>
+      <a href="#/matches" data-i18n="nav.matches">Matches</a>
+      <a href="#/roster" data-i18n="nav.roster">Provisional</a>
+      <a href="#/compare" data-i18n="nav.compare">Compare</a>
+      <a href="#/analytics" data-i18n="nav.analytics">Analytics</a>
+      <i class="nav-div" aria-hidden="true"></i>
+      <a href="#/find" data-i18n="nav.find">Find 1v1</a>
+      <a href="#/method" data-i18n="nav.method">Method</a>
+      <div class="nav-more" id="nav-info">
+        <button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="nav-info-menu">
+          <span data-i18n="nav.more">More</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-more-menu" id="nav-info-menu" role="menu">
+          <a href="#/rules" role="menuitem" data-i18n="nav.rules">Rules</a>
+            <a href="#/faq" role="menuitem" data-i18n="nav.faq">FAQ</a>
+          <a href="/about/" role="menuitem" data-i18n="nav.about">About</a>
+          <a href="/contact/" class="more-secondary" role="menuitem" data-i18n="nav.contact">Contact</a>
+          <button type="button" class="nav-more-item more-secondary" role="menuitem" data-feedback-open data-i18n="nav.feedback">Feedback</button>
+          <a href="/privacy/" class="more-secondary" role="menuitem" data-i18n="foot.privacy">Privacy</a>
+          <a href="/terms/" class="more-secondary" role="menuitem" data-i18n="foot.terms">Terms</a>
+          <a href="/corrections/" aria-current="page" class="more-secondary" role="menuitem" data-i18n="foot.corrections">Corrections</a>
+        </div>
+      </div>
+    </nav>
+    <div class="spacer"></div>
+    <div class="search-box">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg>
+      <input id="search" type="text" placeholder="Find a player…" aria-label="Find a player" title="Find a player" data-i18n-attr="placeholder:top.searchPh;aria-label:top.searchPh;title:top.searchPh" autocomplete="off" aria-keyshortcuts="/">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      <div id="search-drop" class="search-drop"></div>
+    </div>
+    <div class="top-controls">
+      <span id="tt-bell"></span>
+      <div class="lang-switch" id="lang-switch">
+        <button class="icon-btn lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Language" title="Language" data-i18n-attr="aria-label:top.language;title:top.language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+          <span class="lang-code">EN</span>
+        </button>
+        <div class="lang-menu" id="lang-menu" role="menu">
+          <button data-lang="en" role="menuitemradio" aria-checked="true"><span class="ck">✓</span><span class="ln">English</span><span class="lc">EN</span></button>
+          <button data-lang="zh" role="menuitemradio" aria-checked="false"><span class="ck">✓</span><span class="ln">简体中文</span><span class="lc">中</span></button>
+          <button data-lang="ja" role="menuitemradio" aria-checked="false"><span class="ck">✓</span><span class="ln">日本語</span><span class="lc">日</span></button>
+          <button data-lang="ru" role="menuitemradio" aria-checked="false"><span class="ck">✓</span><span class="ln">Русский</span><span class="lc">РУ</span></button>
+        </div>
+      </div>
+      <button class="icon-btn mnav-btn" id="mnav-btn" aria-controls="mnav" aria-expanded="false" aria-label="Menu" title="Menu" data-i18n-attr="aria-label:top.menu;title:top.menu">
+        <span class="mnav-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Site sections" data-i18n-attr="aria-label:foot.sections">
+  <a href="#/" data-i18n="nav.rankings">Rankings</a>
+  <a href="#/cards" data-i18n="nav.cards">Cards</a>
+  <a href="#/matches" data-i18n="nav.matches">Matches</a>
+  <a href="#/roster" data-i18n="nav.roster">Roster</a>
+  <a href="#/compare" data-i18n="nav.compare">Compare</a>
+  <a href="#/analytics" data-i18n="nav.analytics">Analytics</a>
+  <a href="#/find" data-i18n="nav.find">Find 1v1</a>
+  <a href="#/method" data-i18n="nav.method">Method</a>
+  <a href="#/rules" data-i18n="nav.rules">Rules</a>
+  <a href="#/faq" data-i18n="nav.faq">FAQ</a>
+  <a href="/about/" data-i18n="nav.about">About</a>
+  <a href="/contact/" data-i18n="nav.contact">Contact</a>
+  <button type="button" class="mnav-feedback" data-feedback-open data-i18n="nav.feedback">Feedback</button>
+  <a href="/privacy/" data-i18n="foot.privacy">Privacy</a>
+  <a href="/terms/" data-i18n="foot.terms">Terms</a>
+  <a href="/corrections/" aria-current="page" data-i18n="foot.corrections">Corrections</a>
+</nav>
+<main id="main" class="trust-main" tabindex="-1">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Corrections</h1>
+      <p class="lede">If a match, score, player, or rating is wrong, tell us. We will check it and fix the archive when the evidence is clear.</p>
+    </header>
+    <div class="layout">
+      <aside class="side">
+        <nav class="side-nav" aria-label="Trust pages">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/corrections/" aria-current="page">Corrections</a>
+        </nav>
+        <a class="side-mail" href="mailto:tierstats@gmail.com">tierstats@gmail.com</a>
+      </aside>
+      <article class="article">
+
+<h2>What we can correct</h2>
+<ul>
+  <li>A wrong winner or score.</li>
+  <li>A missing match, or a match recorded twice.</li>
+  <li>A wrong date or server.</li>
+  <li>A misspelled player name, or a name change.</li>
+  <li>A rating that looks wrong after one of the above is fixed.</li>
+</ul>
+
+<div class="note">
+  <b>Send a report</b>
+  <p>Email <a href="mailto:tierstats@gmail.com">tierstats@gmail.com</a> or use the <a href="/contact/">feedback form</a>. Include the details below. If you use the form, keep the ticket code.</p>
+</div>
+
+<h2>What to include</h2>
+<ul>
+  <li>Both player names exactly as they appear on the board.</li>
+  <li>The date, score, and server if you know them.</li>
+  <li>A screenshot or a link to the match, if one exists.</li>
+  <li>What is wrong and what it should say.</li>
+  <li>Your relation to the match: player, opponent, or spectator.</li>
+</ul>
+
+<h2>What happens next</h2>
+<ol class="steps">
+  <li>We read the report and check the match against the archive.</li>
+  <li>We ask the other player or look for a screenshot when the result is unclear.</li>
+  <li>If the change is confirmed, we update the record and recalculate the affected ratings.</li>
+  <li>The public match log and the profiles show the new result.</li>
+</ol>
+<p>We may not be able to make a change without evidence. A report from only one side is not enough for a disputed score.</p>
+
+<h2>Legacy matches</h2>
+<p>About half of the older matches have no date. They are kept as a legacy batch and processed together at the archive cutoff date. Their exact order is unknown, so the rating history for those matches cannot be reconstructed with certainty. We can still fix a wrong winner or name in the batch, but we cannot place an undated match at a precise point in the timeline.</p>
+
+<h2>Cheating and fake matches</h2>
+<p>Do not post private data or unproven accusations in public. Send the report by email or through the feedback form with evidence, such as a recording, a screenshot, or a link to the match. We review reports as time allows and may remove a match or a name if the evidence is strong.</p>
+
+<h2>Privacy</h2>
+<p>Send only the details needed to check the report. Do not send another person's address, phone number, or private messages. The <a href="/privacy/">privacy page</a> explains how feedback is stored and deleted.</p>
+      </article>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="foot-logo" href="#/" aria-label="TierStats"><span class="foot-logo-11">Tier</span><span class="foot-logo-word">Stats</span></a>
+        <p class="foot-owner-line" data-i18n-html="foot.owned">Owned &amp; run by <a class="foot-owner" href="#/player/Alternator">Alternator</a> &amp; <a class="foot-owner" href="#/player/interstellar">interstellar</a></p>
+        <p class="foot-tagline" data-i18n="foot.tagline">The definitive TankTrouble 1v1 rankings - every recorded duel, rated by Glicko.</p>
+        <a class="foot-forum" href="https://tanktrouble.com/forum?threadId=475409" target="_blank" rel="noopener noreferrer"><span data-i18n="site.forumThread">Forum thread</span>
+          <svg class="ext-ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <nav class="foot-col" aria-label="Site pages" data-i18n-attr="aria-label:foot.sitePages">
+        <a href="#/" data-i18n="nav.rankings">Rankings</a>
+        <a href="#/cards" data-i18n="nav.cards">Cards</a>
+        <a href="#/matches" data-i18n="nav.matches">Matches</a>
+        <a href="#/compare" data-i18n="nav.compare">Compare</a>
+      </nav>
+      <nav class="foot-col" aria-label="League pages" data-i18n-attr="aria-label:foot.leaguePages">
+        <a href="#/roster" data-i18n="nav.roster">Provisional</a>
+        <a href="#/analytics" data-i18n="nav.analytics">Analytics</a>
+        <a href="#/find" data-i18n="nav.find">Find 1v1</a>
+        <a href="#/method" data-i18n="nav.method">Method</a>
+        <a href="#/rules" data-i18n="nav.rules">Rules</a>
+        <a href="#/faq" data-i18n="nav.faq">FAQ</a>
+        <button type="button" class="foot-feedback" data-feedback-open data-i18n="nav.feedback">Feedback</button>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span class="foot-copy" data-i18n-html="foot.rights">© 2026 <b>TierStats</b> - TankTrouble competitive rankings. All rights reserved.</span>
+      <nav class="foot-legal" aria-label="Site policies" data-i18n-attr="aria-label:foot.policies">
+        <a href="/about/" data-i18n="nav.about">About</a>
+        <a href="/contact/" data-i18n="nav.contact">Contact</a>
+        <a href="/privacy/" data-i18n="foot.privacy">Privacy</a>
+        <a href="/terms/" data-i18n="foot.terms">Terms</a>
+        <a href="/corrections/" aria-current="page" data-i18n="foot.corrections">Corrections</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script src="/i18n.js?v=20261210003000" defer></script>
+<script src="/community.js?v=20261210003000" defer></script>
+<script src="/trust.js?v=20261210003000" defer></script>
+</body>
+</html>
