@@ -71,7 +71,7 @@
       </ul>
     </section>
 
-    <p class="tadm-note"><b>Access is a local lock.</b> The console keeps no session after eight hours and cannot publish. The staff password, or the feedback backend key, opens the inbox through a short-lived server token; neither secret is stored.</p>
+    <p class="tadm-note"><b>Access is a local lock.</b> The console keeps no session after eight hours and cannot publish. The staff password unlocks this console. The feedback key opens the inbox through a short-lived server token; neither secret is stored.</p>
   </div>
 
   <div data-tadm-pane="feedback" hidden>
@@ -95,7 +95,7 @@
             <input id="tadm-fb-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Private inbox key">
             <button type="button" class="tadm-btn" id="tadm-fb-keyconnect">Connect</button>
           </div>
-          <p class="tadm-hint">This key only unlocks reading. Sending feedback does not need it.</p>
+          <p class="tadm-hint">This key opens the staff inbox, including replies. Sending feedback does not need it.</p>
           <p class="tadm-hint" id="tadm-fb-keymsg" role="status" aria-live="polite"></p>
         </div>
       </div>
@@ -103,10 +103,10 @@
       <div id="tadm-fb-shell">
         <div class="tadm-fb-bar">
           <div class="tadm-fb-filters" role="group" aria-label="Filter feedback">
-            <button type="button" class="tadm-fb-filter on" data-fb-filter="all">All <span id="tadm-fb-n-all">0</span></button>
-            <button type="button" class="tadm-fb-filter" data-fb-filter="open">Needs reply <span id="tadm-fb-n-open">0</span></button>
-            <button type="button" class="tadm-fb-filter" data-fb-filter="answered">Answered <span id="tadm-fb-n-answered">0</span></button>
-            <button type="button" class="tadm-fb-filter" data-fb-filter="resolved">Resolved <span id="tadm-fb-n-resolved">0</span></button>
+            <button type="button" class="tadm-fb-filter on" aria-pressed="true" data-fb-filter="all">All <span id="tadm-fb-n-all">0</span></button>
+            <button type="button" class="tadm-fb-filter" aria-pressed="false" data-fb-filter="open">Needs reply <span id="tadm-fb-n-open">0</span></button>
+            <button type="button" class="tadm-fb-filter" aria-pressed="false" data-fb-filter="answered">Answered <span id="tadm-fb-n-answered">0</span></button>
+            <button type="button" class="tadm-fb-filter" aria-pressed="false" data-fb-filter="resolved">Resolved <span id="tadm-fb-n-resolved">0</span></button>
           </div>
           <input type="search" class="tadm-fb-search" id="tadm-fb-search" placeholder="Ticket, name or text…" aria-label="Search feedback">
         </div>
@@ -129,6 +129,6 @@ document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');
 </script>
 <script src="community.js?v=20261209390000"></script>
 <script src="console-admin.js?v=20261209390000"></script>
-<script src="admin/admin.js?v=20261209400000"></script>
+<script src="admin/admin.js?v=20261209500000"></script>
 </body>
 </html>
