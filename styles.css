@@ -22,9 +22,6 @@ input,textarea{cursor:auto}.cmp-intro{padding:34px 0 6px}.cmp-intro-top{display:
    in the narrow two/three-column strip. */
 .stat-strip .v{white-space:nowrap}
 @media(max-width:560px){.stat-strip .v{font-size:clamp(18px,7.2vw,26px)}}
-.method-prov-head h2{font-size:clamp(22px,2.7vw,30px)}
-.method-adv-grid .panel h3{font-size:17px;letter-spacing:.04em;margin-bottom:7px}
-.method-adv-grid .panel:last-child{grid-column:1 / -1}
 
 /* --- boot skeleton: something real on screen before the app takes over --- */
 #boot-skel{position:fixed;left:0;right:0;top:var(--topbar-h);bottom:0;z-index:55;overflow:hidden;padding:30px 0 70px;background:var(--bg)}html:not(.ts-ready) body{overflow:hidden}html:not(.ts-ready) #main,html:not(.ts-ready) .footer{visibility:hidden}

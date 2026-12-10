@@ -33,17 +33,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="challenges.css?v=20261210019000">
-<link rel="stylesheet" href="styles.css?v=20261210019000">
-<link rel="stylesheet" href="trust.css?v=20261210019000">
-<link rel="stylesheet" href="cards.css?v=20261210019000">
-<link rel="stylesheet" href="rankmove.css?v=20261210019000">
-<link rel="icon" type="image/svg+xml" href="/art/favicon.svg?v=20261210019000">
-<link rel="apple-touch-icon" href="/art/icon-192.png?v=20261210019000">
+<link rel="stylesheet" href="challenges.css?v=20261210039000">
+<link rel="stylesheet" href="styles.css?v=20261210039000">
+<link rel="stylesheet" href="trust.css?v=20261210039000">
+<link rel="stylesheet" href="cards.css?v=20261210039000">
+<link rel="stylesheet" href="rankmove.css?v=20261210039000">
+<link rel="icon" type="image/svg+xml" href="/art/favicon.svg?v=20261210039000">
+<link rel="apple-touch-icon" href="/art/icon-192.png?v=20261210039000">
 <!-- installable: the same plate, the same colours, no separate icon work -->
-<link rel="manifest" href="/manifest.webmanifest?v=20261210019000">
-<link rel="stylesheet" href="community.css?v=20261210019000">
-<noscript id="ts-noscript"><style>#boot-skel{display:none}html:not(.ts-ready) body{overflow:auto}html:not(.ts-ready) #main,html:not(.ts-ready) .footer{visibility:visible}html:not(.ts-ready) #page-home{display:block}</style></noscript></head>
+<link rel="manifest" href="/manifest.webmanifest?v=20261210039000">
+<link rel="stylesheet" href="community.css?v=20261210039000">
+<noscript id="ts-noscript"><style>#boot-skel{display:none}html:not(.ts-ready) body{overflow:auto}html:not(.ts-ready) #main,html:not(.ts-ready) .footer{visibility:visible}html:not(.ts-ready) #page-home{display:block}</style></noscript><link rel="stylesheet" href="method.css?v=20261210039000">
+</head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
@@ -52,7 +53,7 @@
   <div class="topbar-in">
     <a class="brand" href="#/" aria-label="Leaderboard – TierStats">
       <span class="brand-mark" aria-hidden="true">
-        <img class="brand-tank-img" src="/art/brand-tank.png?v=20261210019000" width="395" height="282" alt="" draggable="false">
+        <img class="brand-tank-img" src="/art/brand-tank.png?v=20261210039000" width="395" height="282" alt="" draggable="false">
       </span>
       <span class="brand-lock" aria-hidden="true"><b>TierStats</b></span>
     </a>
@@ -397,130 +398,271 @@
 <!-- ======================= METHOD ======================= -->
 <main id="page-method" class="page">
   <div class="wrap">
-    <section class="hero anim" style="padding-top:10px">
-      <div class="kicker" data-i18n="method.kicker">Transparent ratings</div>
-      <h1 style="font-size:clamp(36px,5vw,58px)" data-i18n-html="method.h1">How the <span class="gold">rating works</span></h1>
-      <p class="sub" data-i18n="method.sub">Ratings use the Glicko system, the method behind competitive chess and table-tennis rankings. Every rating on this site is calculated from the recorded match results.</p>
+
+    <section class="mr-hero anim">
+      <div class="mr-hero-copy">
+        <h1 data-i18n-html="method.h1">How the <span class="gold">rating works</span></h1>
+        <p class="mr-intro" data-i18n="method.sub">Ratings use the Glicko system, a method used by online chess and other competitive games. Every rating on this site is calculated from the recorded match results.</p>
+        <div class="mr-actions">
+          <a class="mr-btn mr-btn-primary" href="#/faq">
+            <span data-i18n="method.faqLink">Read the FAQ</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="mr-btn mr-btn-ghost" href="#/rules">
+            <span data-i18n="nav.rules">Rules</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <aside class="mr-card">
+        <div class="mr-card-top">
+          <span data-i18n="method.example">Example</span>
+          <span data-i18n="method.glVisible">Visible rating</span>
+        </div>
+        <div class="mr-score">
+          <b><span data-mr-count="1698">1698</span></b>
+          <p data-i18n="method.visibleNote">The board ranks this number.</p>
+        </div>
+        <div class="mr-card-stats">
+          <div><span data-i18n="method.labGlicko">Glicko</span><b data-mr-count="1723">1723</b></div>
+          <div><span data-i18n="method.labRd">RD</span><b data-mr-count="50">50</b></div>
+        </div>
+        <div class="mr-card-formula" data-i18n-html="method.glVisibleVal">Glicko − <span class="cons-val">0.5</span> × RD</div>
+      </aside>
     </section>
 
-    <section class="method-glance anim">
-      <div class="mg-cell"><div class="k" data-i18n="method.glVisible">Visible rating</div><div class="v mono" data-i18n-html="method.glVisibleVal">Glicko − <span class="cons-val">0.5</span> × RD</div></div>
-      <div class="mg-cell"><div class="k" data-i18n="method.glQualify">To qualify</div><div class="v" data-i18n-html="method.glQualifyVal"><span class="min-matches-val">5</span> matches · <span class="min-opp-val">3</span> opponents</div></div>
-      <div class="mg-cell"><div class="k" data-i18n="method.glPeriod">RD growth interval</div><div class="v mono"><span id="method-period-val">30</span> <span data-i18n="method.days">days</span></div></div>
-      <div class="mg-cell"><div class="k" data-i18n="method.glInactive">Inactive after</div><div class="v mono"><span id="method-inactive-val">365</span> <span data-i18n="method.days">days</span></div></div>
-    </section>
+    <dl class="mr-facts anim">
+      <div class="mr-fact">
+        <dt class="mr-fact-k" data-i18n="method.factRd">RD growth</dt>
+        <dd class="mr-fact-v" data-i18n-html="method.factRdVal">Every <b>30</b> days</dd>
+      </div>
+      <div class="mr-fact">
+        <dt class="mr-fact-k" data-i18n="method.factStart">Starting point</dt>
+        <dd class="mr-fact-v" data-i18n-html="method.factStartVal"><b>1500</b> Glicko, <b>250</b> RD</dd>
+      </div>
+      <div class="mr-fact">
+        <dt class="mr-fact-k" data-i18n="method.factQualify">To qualify</dt>
+        <dd class="mr-fact-v" data-i18n-html="method.factQualifyVal"><b>5</b> matches, <b>3</b> opponents</dd>
+      </div>
+      <div class="mr-fact">
+        <dt class="mr-fact-k" data-i18n="method.factInactive">Inactive after</dt>
+        <dd class="mr-fact-v" data-i18n-html="method.factInactiveVal"><b>365</b> days</dd>
+      </div>
+    </dl>
 
-    <section class="method-intro anim">
-      <div class="method-sec-head"><h2 data-i18n-html="method.idea3">The idea in <span class="n">3 steps</span></h2></div>
-      <div class="method-steps">
-        <article class="method-step"><span class="step-n mono">01</span><div><b>New players start at 1500 Glicko with 250 RD.</b>
-          That is a fresh rating at maximum uncertainty. Players coming from the previous ladder start from a rating converted out of their old score, so their history carries over.</div></article>
-        <article class="method-step"><span class="step-n mono">02</span><div data-i18n-html="method.step2"><b>Every match moves the numbers.</b>
-          Beat someone stronger and you gain more; lose to someone weaker and you drop more. Dated matches are processed
-          one at a time in chronological order, and both players move: the winner gains and the higher-rated player loses,
-          so an upset closes the gap.</div></article>
-        <article class="method-step"><span class="step-n mono">03</span><div data-i18n-html="method.step3"><b>Your rating includes an uncertainty measure.</b>
-          Each player has an <b>RD</b> (ratings deviation) that records how much data the rating is based on; more matches
-          mean a lower RD. The leaderboard ranks <b>visible rating = Glicko − <span class="cons-val">0.5</span> × RD</b>,
-          so a rating based on few results is placed lower than its Glicko value.</div></article>
+    <section class="mr-sec anim">
+      <div class="mr-copy">
+        <h2 data-i18n="method.whyTitle">The number on the board</h2>
+        <p data-i18n="method.whyLead">Elo gives every player one number. Glicko adds a second number, RD, for how much is known about it. Two players can have the same Glicko and still sit in different places.</p>
+        <p data-i18n-html="method.whyBody">Glicko gives each player a rating and an RD. RD tracks how much data supports the rating. The board subtracts half of RD from Glicko, so a rating with little evidence sits lower than its raw value. The more you play, the less the board holds back.</p>
+      </div>
+      <div class="mr-vis">
+        <div class="mr-panel">
+          <table class="mr-table">
+            <thead>
+              <tr>
+                <th scope="col"><span class="mr-sr" data-i18n="method.metric">Metric</span></th>
+                <th scope="col"><b>8</b> <span data-i18n="method.reqMatches">matches</span></th>
+                <th scope="col"><b>80</b> <span data-i18n="method.reqMatches">matches</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-i18n="method.labGlicko">Glicko</th>
+                <td>1723</td>
+                <td>1723</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="method.labRd">RD</th>
+                <td>180</td>
+                <td>45</td>
+              </tr>
+              <tr class="mr-table-key">
+                <th scope="row" data-i18n="method.glVisible">Visible rating</th>
+                <td>1633</td>
+                <td>1701</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="mr-note" data-i18n="method.compareNote">Both players have a Glicko of 1723. The player with 80 matches has more evidence behind the rating, so the board ranks them higher.</p>
+        </div>
       </div>
     </section>
 
-    <div class="method-concepts anim">
-      <section class="panel method-concept mc-5">
-        <h2 data-i18n="method.whatElo">What is Elo?</h2>
-        <p data-i18n-html="method.whatEloBody">Elo gives every player one number. After a match the winner takes rating
-        points from the loser, and the amount depends on the rating difference: a win against a stronger player gains more
-        than a win against a weaker one. Elo does not record how reliable a rating is.</p>
-      </section>
-      <section class="panel method-concept mc-7">
-        <h2 data-i18n="method.whatGlicko">What is Glicko?</h2>
-        <p data-i18n-html="method.whatGlickoBody">Glicko is an extension of Elo. The expected result still comes from the
-        rating difference, but each player also carries an RD that records how much data the rating is based on. An
-        opponent's RD scales how strongly their rating counts, and your own RD falls as you play.</p>
-        <div class="method-quote" data-i18n-html="method.formulaNote">visible = glicko − <span class="cons-val">0.5</span> × RD &nbsp;&nbsp;·&nbsp;&nbsp; RD shrinks with results, grows with inactivity</div>
-      </section>
-      <section class="panel method-concept mc-5">
-        <h2 data-i18n="method.whatRd">What is RD?</h2>
-        <p data-i18n-html="method.whatRdBody">RD (ratings deviation) is the uncertainty in a rating: a high RD means the
-        rating is based on little data. More results lower it, and a long break raises it. The leaderboard ranks the
-        <b style="color:var(--ink)">visible rating</b> - Glicko minus <span class="cons-val">0.5</span> × RD - so a
-        rating built on few results sits below its Glicko value.</p>
-        <div class="method-rd">
-          <div class="method-rd-labels"><span data-i18n="method.rdNew">New · 250</span><span data-i18n="method.rdSettled">Example established · ~50</span></div>
-          <div class="method-rd-track" aria-hidden="true"><i></i><span></span></div>
-          <div class="method-rd-note" data-i18n="method.rdNote">Lower RD means more trust.</div>
+    <section class="mr-sec flip anim">
+      <div class="mr-copy">
+        <h2 data-i18n="method.change">How ratings change after wins and losses</h2>
+        <p data-i18n="method.changeBody">Upsets move ratings more.</p>
+        <p data-i18n-html="method.step2"><b>Every match moves the numbers.</b> Beat someone stronger and you gain more; lose to someone weaker and you drop more. Dated matches are processed one at a time in chronological order, and both players move: the winner gains and the higher-rated player loses, so an upset closes the gap.</p>
+      </div>
+      <div class="mr-vis">
+        <div class="mr-panel mr-match-panel">
+          <div class="mr-match">
+            <div class="mr-match-col">
+              <div class="mr-match-k" data-i18n="method.before">Before</div>
+              <div class="mr-match-row"><span data-i18n="method.labYou">You</span><b>1604</b></div>
+              <div class="mr-match-row"><span data-i18n="method.labOpp">Opponent</span><b>1723</b></div>
+            </div>
+            <div class="mr-match-mid" aria-hidden="true">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <div class="mr-match-col">
+              <div class="mr-match-k" data-i18n="method.after">After</div>
+              <div class="mr-match-row"><span data-i18n="method.labYou">You</span><b><span data-mr-count="1628" data-mr-from="1604">1628</span> <i class="mr-delta up"><span data-mr-count="24" data-mr-prefix="+">+24</span></i></b></div>
+              <div class="mr-match-row"><span data-i18n="method.labOpp">Opponent</span><b><span data-mr-count="1703" data-mr-from="1723">1703</span> <i class="mr-delta down"><span data-mr-count="20" data-mr-prefix="−">−20</span></i></b></div>
+            </div>
+          </div>
+          <p class="mr-note" data-i18n="method.matchNote">The lower-rated player wins. Both Glicko ratings move, and the gap closes.</p>
         </div>
-      </section>
-      <section class="panel method-concept mc-7">
+      </div>
+    </section>
+
+    <section class="mr-sec mr-center anim">
+      <div class="mr-copy">
+        <h2 data-i18n="method.newTitle">New players</h2>
+        <p data-i18n-html="method.newLead">A new name has no history, so one result should not move an established player too far. Until a player has <b>3 rated matches against 2 different opponents</b>, results against them count at <b>25%</b> for the established player. Their own rating still moves at full weight.</p>
+        <p data-i18n-html="method.newQualify">The main board is separate: it needs <b>5 matches against 3 different opponents</b>.</p>
+      </div>
+      <div class="mr-vis">
+        <div class="mr-panel">
+          <div class="mr-weights">
+            <div class="mr-weight-row">
+              <div class="mr-weight-label" data-i18n="method.provEstablished">established opponent's change</div>
+              <div class="mr-weight-value"><span data-mr-count="25" data-mr-suffix="%">25%</span></div>
+              <div class="mr-weight-track" aria-hidden="true"><i style="width:25%"></i></div>
+            </div>
+            <div class="mr-weight-row alt">
+              <div class="mr-weight-label" data-i18n="method.provNewcomer">newcomer's own change</div>
+              <div class="mr-weight-value"><span data-mr-count="100" data-mr-suffix="%">100%</span></div>
+              <div class="mr-weight-track" aria-hidden="true"><i style="width:100%"></i></div>
+            </div>
+          </div>
+          <p class="mr-note" data-i18n="method.provWhen">Until 3 matches against 2 opponents</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mr-sec flip mr-center anim">
+      <div class="mr-copy">
         <h2 data-i18n="method.inactivity">How inactivity affects you</h2>
-        <p data-i18n-html="method.inactivityBody">Every full 30-day interval without a match increases your RD, up to the
-        maximum of 250. Because the visible rating subtracts <span class="cons-val">0.5</span> × RD, an undefended
-        rating falls gradually. After 365 days without a dated match, a qualified player is marked
-        <b style="color:var(--ink)">inactive</b> and hidden from the board, but stays searchable and stays in the
-        calculation.</p>
-        <div class="method-decay">
-          <div class="md-step"><span class="n mono" id="method-decay-period">30d</span><span class="k" data-i18n="method.decayGrowth">RD grows after a silent interval</span></div>
-          <span class="md-arrow" aria-hidden="true">→</span>
-          <div class="md-step"><span class="n mono" id="method-decay-inactive">365d</span><span class="k" data-i18n="method.decayHidden">Hidden after a long absence</span></div>
-        </div>
-      </section>
-    </div>
-
-    <section class="panel method-prov anim">
-      <div class="method-prov-head">
-        <div class="kicker" data-i18n="method.provKicker">Calibration safeguard</div>
-        <h2 data-i18n="method.provTitle">Provisional influence</h2>
+        <p data-i18n-html="method.timeLead">A rating gets less certain when it goes unused. Every 30 days without a match, RD grows. The board subtracts half of RD, so the visible rating falls even if the player does nothing. After a year without a dated match, the player leaves the board. The rating stays in the system and returns when they play again.</p>
+        <p class="mr-note" data-i18n="method.timeNote">Glicko stays at 1723. RD grows with every quiet month, so the visible rating falls. After 365 days, the player leaves the board.</p>
       </div>
-      <div class="method-prov-body">
-        <div class="method-prov-copy">
-          <p data-i18n-html="method.provLead">New players start at <b>1500 Glicko / 250 RD</b>. Until they have <b>3 rated matches against 2 different opponents</b>, an established opponent's rating change is scaled to <b>25%</b>. The newcomer's own rating still moves at <b>100%</b>.</p>
-          <p data-i18n-html="method.provBoth">The scaling applies to wins and losses, so one result against an unproven player moves an established rating by at most a quarter of the normal amount.</p>
-          <p data-i18n-html="method.provNote">Newcomer protection ends at <b>3 matches against 2 opponents</b>. Qualification for the main leaderboard is a separate threshold: <b>5 matches against 3 different opponents</b>.</p>
-        </div>
-        <div class="method-prov-stats">
-          <div class="method-prov-stat"><b class="mono">25%</b><span data-i18n="method.provEstablished">established opponent's change</span></div>
-          <div class="method-prov-stat alt"><b class="mono">100%</b><span data-i18n="method.provNewcomer">newcomer's own change</span></div>
-          <div class="method-prov-when" data-i18n="method.provWhen">Until 3 matches · 2 opponents</div>
+      <div class="mr-vis">
+        <div class="mr-panel mr-chart-panel">
+          <div class="mr-chart-head">
+            <span><b data-i18n="method.labGlicko">Glicko</b> 1723</span>
+            <span><b data-i18n="method.labRd">RD</b> 50 → 85</span>
+          </div>
+          <svg class="mr-chart" viewBox="-52 0 692 320" aria-hidden="true">
+            <text class="mr-chart-num" x="-6" y="49">1765</text>
+            <text class="mr-chart-num" x="-6" y="161">1723</text>
+            <text class="mr-chart-num" x="-6" y="274">1680</text>
+            <line class="mr-chart-tick" x1="18" y1="48.39" x2="24" y2="48.39"/>
+            <line class="mr-chart-tick" x1="18" y1="160.69" x2="24" y2="160.69"/>
+            <line class="mr-chart-tick" x1="18" y1="272.98" x2="24" y2="272.98"/>
+            <line class="mr-chart-grid" x1="24" y1="48.39" x2="616" y2="48.39"/>
+            <line class="mr-chart-grid" x1="24" y1="272.98" x2="616" y2="272.98"/>
+            <path class="mr-chart-band" d="M24.00,94.97 L73.33,89.91 L122.67,85.19 L172.00,80.74 L221.33,76.53 L270.67,72.52 L320.00,68.69 L369.33,65.00 L418.67,61.46 L468.00,58.04 L517.33,54.72 L566.67,51.51 L616.00,48.39 L616.00,272.98 L566.67,269.86 L517.33,266.65 L468.00,263.33 L418.67,259.91 L369.33,256.37 L320.00,252.69 L270.67,248.85 L221.33,244.84 L172.00,240.63 L122.67,236.19 L73.33,231.46 L24.00,226.40 Z"/>
+            <line class="mr-chart-mid" x1="24" y1="160.69" x2="616" y2="160.69"/>
+            <path class="mr-chart-upper" pathLength="1" d="M24.00,94.97 L73.33,89.91 L122.67,85.19 L172.00,80.74 L221.33,76.53 L270.67,72.52 L320.00,68.69 L369.33,65.00 L418.67,61.46 L468.00,58.04 L517.33,54.72 L566.67,51.51 L616.00,48.39"/>
+            <path class="mr-chart-lower" pathLength="1" d="M24.00,226.40 L73.33,231.46 L122.67,236.19 L172.00,240.63 L221.33,244.84 L270.67,248.85 L320.00,252.69 L369.33,256.37 L418.67,259.91 L468.00,263.33 L517.33,266.65 L566.67,269.86 L616.00,272.98"/>
+            <line class="mr-chart-end" x1="616" y1="24" x2="616" y2="300"/>
+            <circle class="mr-chart-halo" cx="616" cy="272.98" r="7"/>
+            <circle class="mr-chart-dot" cx="616" cy="272.98" r="4.5"/>
+            <line class="mr-chart-axis-line" x1="24" y1="300" x2="616" y2="300"/>
+            <line class="mr-chart-tick" x1="24" y1="300" x2="24" y2="306"/>
+            <line class="mr-chart-tick" x1="320" y1="300" x2="320" y2="306"/>
+            <line class="mr-chart-tick" x1="616" y1="300" x2="616" y2="306"/>
+          </svg>
+          <div class="mr-chart-axis">
+            <span>0 <i data-i18n="method.days">days</i></span>
+            <span>180 <i data-i18n="method.days">days</i></span>
+            <span>365 <i data-i18n="method.days">days</i></span>
+          </div>
         </div>
       </div>
     </section>
 
-    <details class="advanced anim">
+    <details class="mr-tech anim">
       <summary>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke-linecap="round"/></svg>
-        <span data-i18n-html="method.advSummary">Advanced - the maths &amp; live settings</span>
-        <span class="adv-hint" data-i18n="method.advHint">formulas, match order, settings</span>
+        <span class="mr-tech-copy">
+          <span class="mr-tech-title" data-i18n="method.techTitle">Technical details</span>
+          <span class="mr-tech-sub" data-i18n="method.techSub">The update, match order and live settings.</span>
+        </span>
+        <svg class="mr-tech-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </summary>
-      <div class="method-adv-body">
-        <div class="method-adv-grid">
-          <div class="panel">
-            <h3 data-i18n="method.updateTitle">The Glicko update</h3>
-            <p data-i18n-html="method.updateBody">With <b style="color:var(--ink)">q = ln(10)/400</b> and:</p>
-            <div class="formula-box">g(RD) = 1 / √(1 + 3·q²·RD²/π²)<br>E(r, r<sub>o</sub>) = 1 / (1 + 10^(−g(RD<sub>o</sub>)·(r − r<sub>o</sub>)/400))<br>D² = 1 / (q²·Σ g²·E·(1−E))<br>r′ = r + (q/(1/RD² + q²·Σg²E(1−E)))·Σ g·(s − E)<br>RD′ = √(1 / (1/RD² + q²·Σg²E(1−E)))</div>
-            <p class="method-foot" data-i18n="method.updateNote">s is the match score (1 win, 0 loss, ½ draw). Each dated match uses both players' rating and RD from immediately before that match.</p>
-          </div>
-          <div class="panel">
-            <h3 data-i18n="method.matchOrderTitle">Match order &amp; inactivity</h3>
-            <p data-i18n-html="method.matchOrderBody">Dated matches are calculated one at a time, in date order, from both players' rating and RD immediately before that match. Archive matches with no recorded date - <i>legacy</i> matches - are the exception: their order is unknown, so they are processed together as one batch at the start of the legacy grace window (2026-10-04). The 30-day interval applies only to inactivity: RD grows by <span class="mono">RD′ = √(RD² + 20²·k)</span> for k silent intervals, capped at 250.</p>
-            <div class="formula-box" data-i18n-html="method.formulaPeriods">dated = one match at a time &nbsp;·&nbsp; legacy = one simultaneous batch</div>
-          </div>
-          <div class="panel">
-            <h3 data-i18n="method.liveTitle">Live settings</h3>
-            <ul class="explain-list">
-              <li><div data-i18n-html="method.setStart"><b>Starting point</b> - 1500 Glicko, 250 RD</div></li>
-              <li><div data-i18n-html="method.setInterval"><b>RD growth interval</b> - every 30 days without a match, capped at 250 RD</div></li>
-              <li><div data-i18n-html="method.setInactive"><b>Inactive after</b> - 365 days without a dated match</div></li>
-              <li><div data-i18n-html="method.setProv"><b>Newcomer protection ends</b> - 3 matches against 2 opponents</div></li>
-              <li><div data-i18n-html="method.setQualify"><b>Leaderboard qualification</b> - 5 matches against 3 opponents</div></li>
-              <li><div data-i18n-html="method.setGrace"><b>Legacy grace start</b> - 2026-10-04</div></li>
-            </ul>
-          </div>
+      <div class="mr-tech-body">
+        <div class="mr-tech-block">
+          <h3 data-i18n="method.updateTitle">The Glicko update</h3>
+          <p data-i18n-html="method.updateBody">With <b style="color:var(--ink)">q = ln(10)/400</b> and:</p>
+          <div class="formula-box">g(RD) = 1 / √(1 + 3·q²·RD²/π²)<br>E(r, r<sub>o</sub>) = 1 / (1 + 10^(−g(RD<sub>o</sub>)·(r − r<sub>o</sub>)/400))<br>D² = 1 / (q²·Σ g²·E·(1−E))<br>r′ = r + (q/(1/RD² + q²·Σg²E(1−E)))·Σ g·(s − E)<br>RD′ = √(1 / (1/RD² + q²·Σg²E(1−E)))</div>
+          <p data-i18n="method.updateNote">s is the match score (1 win, 0 loss, ½ draw). Each dated match uses both players' rating and RD from immediately before that match.</p>
+        </div>
+        <div class="mr-tech-block">
+          <h3 data-i18n-html="method.matchOrderTitle">Match order &amp; inactivity</h3>
+          <p data-i18n-html="method.matchOrderBody">Dated matches are calculated one at a time, in date order, from both players' rating and RD immediately before that match. Archive matches with no recorded date - <i>legacy</i> matches - are the exception: their order is unknown, so they are processed together as one batch at the start of the legacy grace window (2026-10-04). The 30-day interval applies only to inactivity: RD grows by <span class="mono">RD′ = √(RD² + 20²·k)</span> for k silent intervals, capped at 250.</p>
+          <div class="formula-box" data-i18n-html="method.formulaPeriods">dated = one match at a time<br>legacy = one simultaneous batch</div>
+        </div>
+        <div class="mr-tech-block">
+          <h3 data-i18n="method.liveTitle">Live settings</h3>
+          <ul class="mr-settings">
+            <li data-i18n-html="method.setStart"><b>Starting point</b> - 1500 Glicko, 250 RD</li>
+            <li data-i18n-html="method.setInterval"><b>RD growth interval</b> - every 30 days without a match, capped at 250 RD</li>
+            <li data-i18n-html="method.setInactive"><b>Inactive after</b> - 365 days without a dated match</li>
+            <li data-i18n-html="method.setProv"><b>Newcomer protection ends</b> - 3 matches against 2 opponents</li>
+            <li data-i18n-html="method.setQualify"><b>Leaderboard qualification</b> - 5 matches against 3 opponents</li>
+            <li data-i18n-html="method.setGrace"><b>Legacy grace start</b> - 2026-10-04</li>
+          </ul>
         </div>
       </div>
     </details>
+
+    <section class="mr-cta anim">
+      <div class="mr-cta-main">
+        <div class="mr-cta-copy">
+          <h2 data-i18n="method.labTitle">Try a duel</h2>
+          <p data-i18n="method.ctaBody">Change the ratings, pick a result, and see how far each player moves.</p>
+          <p class="mr-cta-note" data-i18n="method.labNote">One match only. It does not model inactivity.</p>
+        </div>
+        <a class="mr-btn mr-btn-primary mr-cta-btn" href="/analytics/#method-lab">
+          <span data-i18n="method.ctaButton">Open the calculator</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="mr-cta-foot">
+        <p data-i18n="method.endBody">Every rating can be traced to a match in the archive. If a result looks wrong, send a correction and we will check it.</p>
+        <div class="mr-end-links">
+          <a href="#/matches" data-i18n="nav.matches">Matches</a>
+          <a href="/corrections/" data-i18n="foot.corrections">Corrections</a>
+        </div>
+      </div>
+    </section>
+
   </div>
 </main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <!-- ======================= FAQ ======================= -->
 <main id="page-faq" class="page">
@@ -638,7 +780,7 @@
 </main>
 
 <!-- ======================= RULES ======================= -->
-<main id="page-rules" class="page">
+<main id="page-rules" class="page active">
   <div class="wrap">
     <header class="rules-head">
       <h1 data-i18n-html="rules.h1"></h1>
@@ -931,16 +1073,17 @@ London - screenshot</pre>
 <button class="to-top" id="to-top" aria-label="Back to top" data-tip="Back to top" data-i18n-attr="aria-label:misc.toTop;data-tip:misc.toTop">
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 12.5l6-6 6 6M6 18.5l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
-<script src="i18n.js?v=20261210019000" defer></script>
-<script src="i18n-challenges.js?v=20261210019000" defer></script>
-<script src="data.js?v=20261210019000" defer></script>
-<script src="log.js?v=20261210019000" defer></script>
-<script src="tanks.js?v=20261210019000" defer></script>
-<script src="tankrender.js?v=20261210019000" defer></script>
-<script src="cards.js?v=20261210019000" defer></script>
-<script src="tourneys.js?v=20261210019000" defer></script>
-<script src="app.js?v=20261210019000" defer></script>
-<script src="rankmove.js?v=20261210019000" defer></script>
+<script src="i18n.js?v=20261210039000" defer></script>
+<script src="i18n-challenges.js?v=20261210039000" defer></script>
+<script src="data.js?v=20261210039000" defer></script>
+<script src="log.js?v=20261210039000" defer></script>
+<script src="tanks.js?v=20261210039000" defer></script>
+<script src="tankrender.js?v=20261210039000" defer></script>
+<script src="cards.js?v=20261210039000" defer></script>
+<script src="tourneys.js?v=20261210039000" defer></script>
+<script src="app.js?v=20261210039000" defer></script>
+<script src="method.js?v=20261210039000" defer></script>
+<script src="rankmove.js?v=20261210039000" defer></script>
 <script>
 /* Offline board + fast repeat visits.
    The version number is this page's own asset stamp, so every publish is a new
@@ -974,8 +1117,8 @@ London - screenshot</pre>
    can never leave the visitor on an empty screen. */
 (function(){var n=0;function ready(){var p=document.querySelector('.page.active');return !!p&&(p.id!=='page-home'||(document.querySelector('#fl-cards .fl-card')&&document.querySelector('#lb-body .lb-row')))}function ok(){var s=document.getElementById('boot-skel');if(ready()){document.documentElement.classList.add('ts-ready');if(s&&s.parentNode)s.parentNode.removeChild(s);return}if(++n<40)setTimeout(ok,100);else{if(!document.querySelector('.page.active')){var h=document.getElementById('page-home');if(h)h.classList.add('active')}document.documentElement.classList.add('ts-ready');if(s&&s.parentNode)s.parentNode.removeChild(s)}}window.addEventListener('load',ok);if(document.readyState==='complete')ok()})();
 </script>
-<script src="identity.js?v=20261210019000"></script>
-<script src="community.js?v=20261210019000"></script>
-<script src="console-admin.js?v=20261210019000"></script>
+<script src="identity.js?v=20261210039000"></script>
+<script src="community.js?v=20261210039000"></script>
+<script src="console-admin.js?v=20261210039000"></script>
 </body>
 </html>
