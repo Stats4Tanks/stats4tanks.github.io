@@ -3,7 +3,7 @@
    WHITELISTED FIELDS ONLY: colours, accessories/badge and official public stats
    and the lastLogin timestamp behind the cards' last-seen line — no email,
    realName, birthYear, country, gmLevel or banned fields can exist here. */
-window.LB_TANKS_META = {"generated":"2026-12-09 18:31","source":"tanktrouble.getPlayerDetailsByUsername"};
+window.LB_TANKS_META = {"generated":"2026-12-12 17:44","source":"tanktrouble.getPlayerDetailsByUsername"};
 window.LB_TANKS_SNAPSHOT = {
  "-_zenin_-": {
   "username": "-_zenin_-",
@@ -5095,6 +5095,32 @@ window.LB_TANKS_SNAPSHOT = {
   },
   "username": "Vipraz",
   "verified": true
+ },
+ "voloding": {
+  "username": "voloding",
+  "turretColour": {
+   "type": "image",
+   "rawValue": "0x514a92 150",
+   "numericValue": "0x514a92",
+   "imageValue": "150"
+  },
+  "treadColour": {
+   "type": "image",
+   "rawValue": "0x333333 42",
+   "numericValue": "0x333333",
+   "imageValue": "42"
+  },
+  "baseColour": {
+   "type": "image",
+   "rawValue": "0x514a92 150",
+   "numericValue": "0x514a92",
+   "imageValue": "150"
+  },
+  "turretAccessory": "111",
+  "barrelAccessory": "107",
+  "frontAccessory": "107",
+  "backAccessory": "160",
+  "lastLogin": 1797092736
  },
  "volodymyr77": {
   "username": "volodymyr77",
