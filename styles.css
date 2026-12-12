@@ -399,3 +399,5 @@ html[data-theme=light] #page-method .mr-copy p,
 html[data-theme=light] #page-method .mr-tech-block p{color:var(--dim)}
 /* keep the mobile topbar within the viewport now that the theme toggle is back */
 @media(max-width:560px){.topbar .search-box{display:none}}
+/* light mode uses the same native cursors as dark mode */
+html[data-theme=light]{--cur-arrow:default;--cur-pointer:pointer}
