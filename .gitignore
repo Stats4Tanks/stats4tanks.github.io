@@ -1,8 +1,14 @@
-# Local-only tooling and caches
+# Local source (not published; the site root holds the build)
+src/
+AGENTS.md
+
+# Private backend source (local only; never publish)
+worker/
+apps-script/
 server/
 work/
-worker/.wrangler/
-worker/node_modules/
+
+# Local tooling and caches
 node_modules/
 .tierstats-token
 test-tmp.mjs

@@ -45,6 +45,9 @@ TierStats is a static site served by GitHub Pages. The published rating data is
 in `data.js`. A Cloudflare Worker handles optional profile verification, 1v1
 availability and challenge data.
 
+The published JS and CSS are a minified build. The editable source is kept
+private, so the public tree is not the source of truth.
+
 ## Ownership and licence
 
 TierStats is owned and operated by **Stats4Tanks**.
