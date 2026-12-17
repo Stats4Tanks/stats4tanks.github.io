@@ -5,7 +5,8 @@
   "description": "TierStats static site. Local source lives in src/; npm run build writes the minified files to the site root.",
   "license": "UNLICENSED",
   "scripts": {
-    "build": "node tools/build.mjs"
+    "build": "node tools/build.mjs",
+    "season:rollover": "node tools/season_rollover.mjs"
   },
   "devDependencies": {
     "csso": "^5.0.5",

@@ -12,6 +12,8 @@ import { join, relative, extname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { minify as minifyJs } from "terser";
 import { minify as minifyCss } from "csso";
+import { syncSeasonArchive } from "./season_archive.mjs";
+import { generateSeasonPages } from "./season_pages.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SRC = join(ROOT, "src");
@@ -65,3 +67,16 @@ if (!files.length) {
 }
 for (const file of files) await buildOne(file);
 console.log(`\nBuilt ${files.length} files from src/ into the site root.`);
+
+const season = await syncSeasonArchive({ root: ROOT, now: new Date() });
+if (season.changed) {
+  if (season.snapshot) {
+    console.log(`Season archive ${season.year}: ${season.final ? "sealed" : "snapshot"} (${season.snapshot.qualifiedCount} qualified, ${season.snapshot.matchCount} matches).`);
+  }
+  if (season.sealed && season.sealed.length) {
+    console.log(`Sealed archived season${season.sealed.length === 1 ? "" : "s"}: ${season.sealed.join(", ")}.`);
+  }
+}
+
+const routes = await generateSeasonPages(ROOT, new Date());
+console.log(`Generated ${routes.length} season route shells (canonical season URLs).`);
