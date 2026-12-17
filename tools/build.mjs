@@ -3,9 +3,12 @@
  * TierStats production build.
  *
  * Local source lives in src/ and stays out of the public repo.
- * This script writes minified JS and CSS to the published paths.
+ * This script writes minified JS and CSS to the published paths, strips the
+ * structural comments out of the published HTML shells, and regenerates the
+ * season routes.
  *
  *   npm run build
+ *   TS_OBFUSCATE=1 npm run build   (heavier JS obfuscation, see below)
  */
 import { readdir, readFile, writeFile, stat } from "node:fs/promises";
 import { join, relative, extname, sep } from "node:path";
@@ -18,6 +21,34 @@ import { generateSeasonPages } from "./season_pages.mjs";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SRC = join(ROOT, "src");
 const BANNER = "/*! TierStats (c) 2026 Stats4Tanks. All rights reserved. */\n";
+
+// Heavier JS obfuscation is opt-in: it triples the shipped JS weight and the
+// design surface (CSS) and the data stay readable either way, so it is off by
+// default. Turn it on with TS_OBFUSCATE=1.
+const OBFUSCATE = process.env.TS_OBFUSCATE === "1";
+const OBFUSCATE_SKIP = new Set(["data.js", "i18n.js", "sw.js"]);
+const OBFUSCATE_OPTIONS = {
+  compact: true,
+  target: "browser",
+  controlFlowFlattening: false,
+  deadCodeInjection: false,
+  selfDefending: false,
+  debugProtection: false,
+  identifierNamesGenerator: "hexadecimal",
+  renameGlobals: false,
+  simplify: true,
+  stringArray: true,
+  stringArrayEncoding: ["base64"],
+  stringArrayThreshold: 0.8,
+  stringArrayRotate: true,
+  stringArrayShuffle: true,
+  stringArrayWrappersCount: 2,
+  stringArrayWrappersType: "function",
+  splitStrings: true,
+  splitStringsChunkLength: 16,
+  transformObjectKeys: false,
+  unicodeEscapeSequence: false,
+};
 
 async function walk(dir) {
   const out = [];
@@ -43,12 +74,18 @@ async function buildOne(file) {
   if (file.endsWith(".js")) {
     const result = await minifyJs(code, {
       ecma: 2020,
-      compress: { passes: 2 },
+      compress: { passes: 3, drop_console: true, drop_debugger: true },
       mangle: { toplevel: false },
       format: { comments: false, ascii_only: false },
     });
     if (!result.code) throw new Error("empty output for " + rel);
-    out = BANNER + result.code + "\n";
+    let built = result.code;
+    if (OBFUSCATE && !OBFUSCATE_SKIP.has(rel)) {
+      const mod = await import("javascript-obfuscator");
+      const obf = mod.default ?? mod;
+      built = obf.obfuscate(built, OBFUSCATE_OPTIONS).getObfuscatedCode();
+    }
+    out = BANNER + built + "\n";
   } else {
     const result = minifyCss(code, { restructure: true });
     out = BANNER + result.css + "\n";
@@ -80,3 +117,45 @@ if (season.changed) {
 
 const routes = await generateSeasonPages(ROOT, new Date());
 console.log(`Generated ${routes.length} season route shells (canonical season URLs).`);
+
+
+// Published HTML keeps the copyright and the AI notice and nothing else: the
+// section banners are a free map of the page for anyone cloning it.
+const KEEP_COMMENT = /copyright|all rights reserved|ai-notice|no ai scraping/i;
+const PROTECTED_BLOCK = /<(script|style|pre|textarea)\b[\s\S]*?<\/\1>/gi;
+
+function stripPlainChunk(chunk) {
+  return chunk.replace(/<!--[\s\S]*?-->/g, (full) => (KEEP_COMMENT.test(full) ? full : ""));
+}
+
+function stripHtmlComments(html) {
+  let out = "";
+  let last = 0;
+  for (const match of html.matchAll(PROTECTED_BLOCK)) {
+    out += stripPlainChunk(html.slice(last, match.index)) + match[0];
+    last = match.index + match[0].length;
+  }
+  return out + stripPlainChunk(html.slice(last));
+}
+
+async function walkHtml(dir) {
+  const out = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === "work" || entry.name === "src" || entry.name === ".git") continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...(await walkHtml(full)));
+    else if (extname(entry.name) === ".html") out.push(full);
+  }
+  return out;
+}
+
+let stripped = 0;
+for (const file of (await walkHtml(ROOT)).sort()) {
+  const html = await readFile(file, "utf8");
+  const next = stripHtmlComments(html);
+  if (next !== html) {
+    await writeFile(file, next);
+    stripped++;
+  }
+}
+console.log(`Stripped structural comments from ${stripped} HTML shell${stripped === 1 ? "" : "s"}.`);
