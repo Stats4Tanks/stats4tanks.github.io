@@ -17,6 +17,8 @@ import { minify as minifyJs } from "terser";
 import { minify as minifyCss } from "csso";
 import { syncSeasonArchive } from "./season_archive.mjs";
 import { generateSeasonPages } from "./season_pages.mjs";
+import { generatePlayerPages } from "./player_pages.mjs";
+import { linkShells } from "./shell_links.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SRC = join(ROOT, "src");
@@ -142,8 +144,14 @@ if (season.changed) {
   }
 }
 
+const shells = await linkShells(ROOT);
+console.log(`Crawlable shell links: ${shells.files} shells, ${shells.scripts} added route_extras.js.`);
+
 const routes = await generateSeasonPages(ROOT, new Date());
 console.log(`Generated ${routes.length} season route shells (canonical season URLs).`);
+
+const playerRoutes = await generatePlayerPages(ROOT, new Date());
+console.log(`Generated ${playerRoutes} player route shells (one real page per player).`);
 
 
 // Published HTML keeps the copyright and the AI notice and nothing else: the
