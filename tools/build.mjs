@@ -71,7 +71,34 @@ async function buildOne(file) {
   const before = Buffer.byteLength(code);
   let out;
 
-  if (file.endsWith(".js")) {
+  if (rel === "data.js") {
+    // The publish Worker parses this file with JSON.parse, so it must stay
+    // strict JSON: minify the payload without letting terser touch the syntax.
+    const open = code.indexOf("window.LB_DATA");
+    const start = open < 0 ? -1 : code.indexOf("{", open);
+    let end = -1;
+    let depth = 0;
+    let inStr = false;
+    let esc = false;
+    for (let i = start; i >= 0 && i < code.length; i++) {
+      const ch = code[i];
+      if (inStr) {
+        if (esc) esc = false;
+        else if (ch === "\\") esc = true;
+        else if (ch === '"') inStr = false;
+      } else if (ch === '"') inStr = true;
+      else if (ch === "{") depth++;
+      else if (ch === "}" && --depth === 0) {
+        end = i;
+        break;
+      }
+    }
+    if (start < 0 || end < start) throw new Error("data.js has no JSON payload");
+    const payload = JSON.parse(code.slice(start, end + 1));
+    const suffix = code.slice(end + 1);
+    const tail = suffix.trim() ? (await minifyJs(suffix, { ecma: 2020, compress: { passes: 2 }, mangle: false, format: { comments: false } })).code : "";
+    out = BANNER + "window.LB_DATA = " + JSON.stringify(payload) + ";" + tail + "\n";
+  } else if (file.endsWith(".js")) {
     const result = await minifyJs(code, {
       ecma: 2020,
       compress: { passes: 3, drop_console: true, drop_debugger: true },
