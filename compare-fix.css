@@ -11,10 +11,11 @@
 
 .cmp-chart-wrap{display:flex;flex:1;flex-direction:column;gap:10px;min-height:0}
 .cmp-chart-legend{display:flex;flex-wrap:wrap;gap:8px 22px}
-.cmp-chart-key{display:flex;align-items:center;gap:7px;min-width:0;font-family:var(--font-mono);font-size:9px;color:var(--dim)}
-.cmp-chart-key b{font-family:var(--font-display);font-size:14px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.cmp-chart-key{display:flex;align-items:center;gap:7px;min-width:0;max-width:100%;font-family:var(--font-mono);font-size:9px;color:var(--dim)}
+.cmp-chart-key b{max-width:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--font-display);font-size:14px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
 .cmp-chart-swatch{width:18px;height:3px;flex:none;border-radius:2px;background:var(--gold)}
 .cmp-chart-key.b .cmp-chart-swatch{background:#4aa8ff}
+.cmp-chart-current,.cmp-chart-change,.cmp-chart-peak{flex:none;white-space:nowrap}
 .cmp-chart-current{font-size:11px;font-weight:700;color:var(--ink)}
 .cmp-chart-change{padding:2px 5px;border-radius:3px;background:rgba(52,209,123,.12);color:var(--green);font-weight:700}
 .cmp-chart-change.down{background:rgba(255,93,108,.12);color:var(--red)}
