@@ -175,3 +175,4 @@ html[data-theme=light] .cmp-num-a.win,html[data-theme=light] .cmp-num-b.win{colo
   .cmp-head-meta{justify-content:flex-start}
   .cmp-head-side .caption{text-align:left}
 }
+#scroll-progress{display:none!important}
