@@ -96,4 +96,31 @@ Disallow: /
 User-agent: Scrapy
 Disallow: /
 
+User-agent: Claude-User
+Disallow: /
+
+User-agent: GoogleOther
+Disallow: /
+
+User-agent: GoogleOther-Image
+Disallow: /
+
+User-agent: GoogleOther-Video
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: ExaBot
+Disallow: /
+
+User-agent: TavilyBot
+Disallow: /
+
+User-agent: FirecrawlAgent
+Disallow: /
+
+User-agent: Crawl4AI
+Disallow: /
+
 Sitemap: https://stats4tanks.github.io/sitemap.xml

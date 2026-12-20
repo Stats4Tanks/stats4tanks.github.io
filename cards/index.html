@@ -26,7 +26,7 @@
 <meta name="twitter:image:alt" content="TierStats social card with the top three players and Glicko ratings.">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 <link rel="canonical" href="https://stats4tanks.github.io/cards/">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,noai,noimageai">
 <meta name="ai-notice" content="Proprietary work. No AI scraping, reproduction, or derivative use without a written license. Contact tierstats@gmail.com.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://stats4tanks.github.io/#website","name":"TierStats","alternateName":["TierStats","TankTrouble Leaderboard","TankTrouble 1v1 Leaderboard","TankTrouble 1v1 Rankings","TT 1v1 Leaderboard"],"url":"https://stats4tanks.github.io/","description":"TankTrouble 1v1 leaderboard with Glicko ratings, player cards, the full match archive and head-to-head stats.","inLanguage":"en","publisher":{"@id":"https://stats4tanks.github.io/#organization"},"sameAs":["https://tanktrouble.com/forum?threadId=475409&id=1222961"]},{"@type":"Organization","@id":"https://stats4tanks.github.io/#organization","name":"Stats4Tanks","url":"https://stats4tanks.github.io/","sameAs":["https://github.com/Stats4Tanks","https://tanktrouble.com/forum?threadId=475409&id=1222961"]}]}
@@ -215,15 +215,15 @@
         </div>
 
       <div class="lb-table reveal">
-        <div class="lb-head" role="row">
-          <div class="sortable sorted" data-key="rank" role="columnheader" aria-sort="ascending"><button type="button" class="lb-sort-btn" aria-label="Sort by rank">#</button></div>
-          <div class="sortable lb-th-player" data-key="name" role="columnheader" aria-sort="none"><button type="button" class="lb-sort-btn" aria-label="Sort by player"><span data-i18n="th.player">Player</span></button></div>
-          <div class="sortable h-tier" data-key="tier" role="columnheader" aria-sort="none"><button type="button" class="lb-sort-btn" aria-label="Sort by tier"><span data-i18n="th.tier">Tier</span></button></div>
-          <div class="sortable h-trend" data-key="trend" role="columnheader" aria-sort="none"><button type="button" class="lb-sort-btn" aria-label="Sort by recent form"><span data-i18n="lb.trendLabel">Trend</span></button></div>
-          <div class="sortable h-rating" data-key="rating" role="columnheader" aria-sort="none"><button type="button" class="lb-sort-btn" data-i18n="th.rating" aria-label="Sort by rating">Rating</button></div>
-          <div class="sortable h-num" data-key="winPct" role="columnheader" aria-sort="none"><button type="button" class="lb-sort-btn" data-i18n="th.winPct" aria-label="Sort by win percentage">Win %</button></div>
-          <div class="sortable h-form" data-key="form" role="columnheader" aria-sort="none"><button type="button" class="lb-sort-btn" aria-label="Sort by form"><span data-i18n="th.form">Form</span></button></div>
-          <div role="columnheader"><span class="sr-only">Profile</span></div>
+        <div class="lb-head">
+          <div class="sortable sorted" data-key="rank"><button type="button" class="lb-sort-btn" aria-label="Sort by rank">#</button></div>
+          <div class="sortable lb-th-player" data-key="name"><button type="button" class="lb-sort-btn" aria-label="Sort by player"><span data-i18n="th.player">Player</span></button></div>
+          <div class="sortable h-tier" data-key="tier"><button type="button" class="lb-sort-btn" aria-label="Sort by tier"><span data-i18n="th.tier">Tier</span></button></div>
+          <div class="sortable h-trend" data-key="trend"><button type="button" class="lb-sort-btn" aria-label="Sort by recent form"><span data-i18n="lb.trendLabel">Trend</span></button></div>
+          <div class="sortable h-rating" data-key="rating"><button type="button" class="lb-sort-btn" data-i18n="th.rating" aria-label="Sort by rating">Rating</button></div>
+          <div class="sortable h-num" data-key="winPct"><button type="button" class="lb-sort-btn" data-i18n="th.winPct" aria-label="Sort by win percentage">Win %</button></div>
+          <div class="sortable h-form" data-key="form"><button type="button" class="lb-sort-btn" aria-label="Sort by form"><span data-i18n="th.form">Form</span></button></div>
+          <div><span class="sr-only">Profile</span></div>
         </div>
         <div id="lb-body">
           <div class="sk-row"><div class="skeleton sk-line" style="width:34px"></div><div class="skeleton sk-line" style="width:38%"></div><div class="skeleton sk-line" style="width:74px"></div><div class="skeleton sk-line" style="width:96px"></div><div class="skeleton sk-line" style="width:70px"></div></div>
@@ -337,12 +337,12 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>
           <span data-i18n="matches.legacyNote">Undated legacy matches are kept separate because their original order is unknown.</span>
         </div>
-        <div class="gm-thead" id="gm-thead" role="row">
-          <span role="columnheader" data-i18n="matches.colDate">Date</span>
-          <span role="columnheader" class="ta-r" data-i18n="matches.colWinner">Winner</span>
-          <span role="columnheader" class="ta-c" data-i18n="matches.colScore">Score</span>
-          <span role="columnheader" data-i18n="matches.colOpponent">Opponent</span>
-          <span role="columnheader" class="ta-r" data-i18n="matches.colServer">Server</span>
+        <div class="gm-thead" id="gm-thead">
+          <span data-i18n="matches.colDate">Date</span>
+          <span class="ta-r" data-i18n="matches.colWinner">Winner</span>
+          <span class="ta-c" data-i18n="matches.colScore">Score</span>
+          <span data-i18n="matches.colOpponent">Opponent</span>
+          <span class="ta-r" data-i18n="matches.colServer">Server</span>
           <span aria-hidden="true"></span>
         </div>
         <div class="gm-board" id="gm-body">
