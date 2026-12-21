@@ -100,6 +100,9 @@ async function buildOne(file) {
     const suffix = code.slice(end + 1);
     const tail = suffix.trim() ? (await minifyJs(suffix, { ecma: 2020, compress: { passes: 2 }, mangle: false, format: { comments: false } })).code : "";
     out = BANNER + "window.LB_DATA = " + JSON.stringify(payload) + ";" + tail + "\n";
+    // Same payload as plain JSON so other sites can fetch it without parsing
+    // a script tag. Keep it in step with data.js on every build.
+    await writeFile(join(ROOT, "data.json"), JSON.stringify(payload) + "\n");
   } else if (file.endsWith(".js")) {
     const result = await minifyJs(code, {
       ecma: 2020,
