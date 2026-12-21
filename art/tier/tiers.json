@@ -1,0 +1,54 @@
+{
+  "note": "Tier crest icons. One 64x64 SVG per tier with the colours baked in, so they work as plain <img> sources.",
+  "tiers": [
+    {
+      "key": "grandmaster",
+      "label": "Grandmaster",
+      "color": "#ffcf5c",
+      "color2": "#ff7a1c",
+      "icon": "grandmaster.svg"
+    },
+    {
+      "key": "master",
+      "label": "Master",
+      "color": "#b06bff",
+      "color2": "#ff4bd8",
+      "icon": "master.svg"
+    },
+    {
+      "key": "diamond",
+      "label": "Diamond",
+      "color": "#67d3ff",
+      "color2": "#7a4bff",
+      "icon": "diamond.svg"
+    },
+    {
+      "key": "platinum",
+      "label": "Platinum",
+      "color": "#7fd4cf",
+      "color2": "#2e6f72",
+      "icon": "platinum.svg"
+    },
+    {
+      "key": "gold",
+      "label": "Gold",
+      "color": "#ffb020",
+      "color2": "#8a6012",
+      "icon": "gold.svg"
+    },
+    {
+      "key": "silver",
+      "label": "Silver",
+      "color": "#b9c6d6",
+      "color2": "#5d6c7e",
+      "icon": "silver.svg"
+    },
+    {
+      "key": "bronze",
+      "label": "Bronze",
+      "color": "#c98b52",
+      "color2": "#6e4a2b",
+      "icon": "bronze.svg"
+    }
+  ]
+}

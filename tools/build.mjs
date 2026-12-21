@@ -103,6 +103,20 @@ async function buildOne(file) {
     // Same payload as plain JSON so other sites can fetch it without parsing
     // a script tag. Keep it in step with data.js on every build.
     await writeFile(join(ROOT, "data.json"), JSON.stringify(payload) + "\n");
+    // The rename map on its own, for anyone tracking players by name.
+    await writeFile(
+      join(ROOT, "aliases.json"),
+      JSON.stringify(
+        {
+          generated: payload.generated,
+          note: "Maps a name a player has used to the name TierStats tracks them under. Names not listed here are already current.",
+          count: Object.keys(payload.aliases || {}).length,
+          aliases: payload.aliases || {},
+        },
+        null,
+        2,
+      ) + "\n",
+    );
   } else if (file.endsWith(".js")) {
     const result = await minifyJs(code, {
       ecma: 2020,
