@@ -1,0 +1,856 @@
+{
+  "generated": "2026-12-21",
+  "note": "Every name TierStats knows, resolved to the TankTrouble player id of the account the player is tracked under. Names not listed here are already the tracked name. Lookups are case-insensitive.",
+  "players": {
+    "412585": {
+      "name": "Drazex",
+      "alts": [
+        "Rum"
+      ]
+    },
+    "1001669": {
+      "name": "Mud",
+      "alts": [
+        "Pud"
+      ]
+    },
+    "1265805": {
+      "name": "Sheep",
+      "alts": []
+    },
+    "2574833": {
+      "name": "voloding",
+      "alts": []
+    },
+    "2727322": {
+      "name": "Raezy",
+      "alts": [
+        "rip",
+        "Poseidon"
+      ]
+    },
+    "2800426": {
+      "name": "Rage",
+      "alts": [
+        "Zeus",
+        "TheRage"
+      ]
+    },
+    "3147484": {
+      "name": "Lichen",
+      "alts": [
+        "Corn"
+      ]
+    },
+    "3660774": {
+      "name": "Sc4r",
+      "alts": []
+    },
+    "3767302": {
+      "name": "iiRyzex",
+      "alts": [
+        "4th"
+      ]
+    },
+    "3923647": {
+      "name": "Slayer",
+      "alts": [
+        "testslayer1"
+      ]
+    },
+    "3990108": {
+      "name": "Mandilindors",
+      "alts": []
+    },
+    "4142755": {
+      "name": "-Trippy-",
+      "alts": [
+        "1pm",
+        "ZUG",
+        "Output"
+      ]
+    },
+    "4191643": {
+      "name": "Etxrnity",
+      "alts": []
+    },
+    "4381511": {
+      "name": "Interpreneur",
+      "alts": []
+    },
+    "4501113": {
+      "name": "Feed",
+      "alts": []
+    },
+    "4653977": {
+      "name": "MAGATRON",
+      "alts": []
+    },
+    "4686507": {
+      "name": "Playboi",
+      "alts": []
+    },
+    "4721074": {
+      "name": "StarGazing",
+      "alts": []
+    },
+    "5134622": {
+      "name": "Kaag",
+      "alts": [
+        "DIMIG0D",
+        "Mutiny"
+      ]
+    },
+    "6649599": {
+      "name": "Anonymouz",
+      "alts": []
+    },
+    "7022609": {
+      "name": "BANNANA_XD",
+      "alts": []
+    },
+    "7684443": {
+      "name": "Edd1WGF",
+      "alts": []
+    },
+    "8146384": {
+      "name": "Itachi",
+      "alts": [
+        "Mercy",
+        "Namaste"
+      ]
+    },
+    "8408190": {
+      "name": "Invader",
+      "alts": [
+        "sh0t"
+      ]
+    },
+    "8502796": {
+      "name": "_-YourDestruction-_",
+      "alts": [
+        "TankDestroyah52"
+      ]
+    },
+    "8590474": {
+      "name": "Novocaine",
+      "alts": []
+    },
+    "8870546": {
+      "name": "Bleed",
+      "alts": [
+        "Dont_kill_me",
+        "Vipere",
+        "Rvg3l",
+        "Batman_"
+      ]
+    },
+    "9066291": {
+      "name": "The_Mayank",
+      "alts": []
+    },
+    "9632404": {
+      "name": "masquerade",
+      "alts": [
+        "Lemon4de",
+        "masquerade"
+      ]
+    },
+    "10008978": {
+      "name": "FlappyBetaPhoenix",
+      "alts": []
+    },
+    "10132007": {
+      "name": "Scientistt",
+      "alts": []
+    },
+    "10318134": {
+      "name": "cartoonman232",
+      "alts": []
+    },
+    "10502780": {
+      "name": "No_Ammo",
+      "alts": []
+    },
+    "10794529": {
+      "name": "interstellar",
+      "alts": [
+        "Cocanc_exe",
+        "Synapse",
+        "dustyrubbercheese"
+      ]
+    },
+    "10796324": {
+      "name": "LB96-Laika",
+      "alts": []
+    },
+    "11176911": {
+      "name": "Striker1",
+      "alts": [
+        "RagingPro",
+        "-2v2-"
+      ]
+    },
+    "11769746": {
+      "name": "BoogieMaster22",
+      "alts": [
+        "boogiemaster21"
+      ]
+    },
+    "11809881": {
+      "name": "Bowwow",
+      "alts": []
+    },
+    "12107881": {
+      "name": "Jaw",
+      "alts": []
+    },
+    "12133655": {
+      "name": "martial",
+      "alts": []
+    },
+    "12319838": {
+      "name": "blackgokured",
+      "alts": []
+    },
+    "12331664": {
+      "name": "Reds",
+      "alts": []
+    },
+    "12946672": {
+      "name": "Agitate",
+      "alts": [
+        "Crip"
+      ]
+    },
+    "13773720": {
+      "name": "Hafiz-Muhammad",
+      "alts": []
+    },
+    "13783887": {
+      "name": "EPIC_GIRL",
+      "alts": []
+    },
+    "13819102": {
+      "name": "Sir-Nightmare",
+      "alts": []
+    },
+    "13825931": {
+      "name": "Tigers786",
+      "alts": []
+    },
+    "14769379": {
+      "name": "Fennec",
+      "alts": []
+    },
+    "14892840": {
+      "name": "L_Shy_P",
+      "alts": []
+    },
+    "14986808": {
+      "name": "FakeDodger",
+      "alts": [
+        "ttw"
+      ]
+    },
+    "15164705": {
+      "name": "Glitter56371",
+      "alts": []
+    },
+    "15931599": {
+      "name": "SoftMagmaDriver",
+      "alts": []
+    },
+    "16736853": {
+      "name": "Saucy",
+      "alts": [
+        "Vipraz"
+      ]
+    },
+    "16748186": {
+      "name": "JK95",
+      "alts": []
+    },
+    "16793157": {
+      "name": "willnotreveal",
+      "alts": []
+    },
+    "17025939": {
+      "name": "Psane",
+      "alts": []
+    },
+    "17089744": {
+      "name": "KitKat14",
+      "alts": []
+    },
+    "17120874": {
+      "name": "Kobi",
+      "alts": [
+        "X",
+        "k"
+      ]
+    },
+    "17136803": {
+      "name": "slatt",
+      "alts": [
+        "beabadoobee",
+        "rula",
+        "plu"
+      ]
+    },
+    "17629928": {
+      "name": "Atomic",
+      "alts": [
+        "_zenin_"
+      ]
+    },
+    "17953682": {
+      "name": "hohi",
+      "alts": []
+    },
+    "17993025": {
+      "name": "RareMiniGoat",
+      "alts": []
+    },
+    "18108574": {
+      "name": "ffgr",
+      "alts": []
+    },
+    "18416713": {
+      "name": "Devote",
+      "alts": [
+        "Digital"
+      ]
+    },
+    "18717887": {
+      "name": "KingJJ15",
+      "alts": []
+    },
+    "18969891": {
+      "name": "AlmaMater",
+      "alts": [
+        "YuriDior",
+        "Havamal"
+      ]
+    },
+    "18985660": {
+      "name": "volodymyr77",
+      "alts": []
+    },
+    "18987521": {
+      "name": "Glear",
+      "alts": []
+    },
+    "19068893": {
+      "name": "YahyatheBest",
+      "alts": []
+    },
+    "19168800": {
+      "name": "ImmortalSteelPistol",
+      "alts": []
+    },
+    "19425584": {
+      "name": "_Eddie_",
+      "alts": [
+        "SneakyOnyxDragon"
+      ]
+    },
+    "19577019": {
+      "name": "pazz",
+      "alts": []
+    },
+    "19635407": {
+      "name": "Mashin",
+      "alts": []
+    },
+    "19691813": {
+      "name": "jhxjan",
+      "alts": []
+    },
+    "19726920": {
+      "name": "WillyWonkaBar",
+      "alts": []
+    },
+    "19932455": {
+      "name": "MACHOSOLTERO",
+      "alts": []
+    },
+    "20011985": {
+      "name": "BroUrDed",
+      "alts": [
+        "typeshhhhh"
+      ]
+    },
+    "20111777": {
+      "name": "Trizz",
+      "alts": []
+    },
+    "20269995": {
+      "name": "Rapid",
+      "alts": [
+        "-Blackjack-"
+      ]
+    },
+    "20270104": {
+      "name": "3w0n",
+      "alts": [
+        "3w0n2"
+      ]
+    },
+    "20375730": {
+      "name": "Dangel",
+      "alts": []
+    },
+    "20549294": {
+      "name": "Fishy",
+      "alts": []
+    },
+    "20621274": {
+      "name": "ttw",
+      "alts": []
+    },
+    "20666777": {
+      "name": "Invincible",
+      "alts": [
+        "NotInvincible"
+      ]
+    },
+    "20693159": {
+      "name": "blade432",
+      "alts": []
+    },
+    "20742861": {
+      "name": "pinkie_pie8",
+      "alts": []
+    },
+    "20891564": {
+      "name": "Spirited",
+      "alts": []
+    },
+    "20945149": {
+      "name": "DeathWish",
+      "alts": []
+    },
+    "20984454": {
+      "name": "Rlyc4n",
+      "alts": [
+        "MasterZash",
+        "Preveil"
+      ]
+    },
+    "21012136": {
+      "name": "small-li",
+      "alts": []
+    },
+    "21023897": {
+      "name": "SAMOD",
+      "alts": []
+    },
+    "21102229": {
+      "name": "Palestinene",
+      "alts": []
+    },
+    "21189632": {
+      "name": "MEGATRON",
+      "alts": [
+        "MAGATRON-II"
+      ]
+    },
+    "21190121": {
+      "name": "Unsichtbarehand",
+      "alts": []
+    },
+    "21251653": {
+      "name": "Antikure",
+      "alts": []
+    },
+    "21369200": {
+      "name": "OLA123",
+      "alts": []
+    },
+    "21407325": {
+      "name": "SMARC",
+      "alts": []
+    },
+    "21435138": {
+      "name": "SlayersBiggestFan",
+      "alts": []
+    },
+    "21443824": {
+      "name": "Flick",
+      "alts": []
+    },
+    "21465536": {
+      "name": "Alternator",
+      "alts": []
+    },
+    "21497819": {
+      "name": "ninja2000",
+      "alts": []
+    },
+    "21528366": {
+      "name": "Killermax",
+      "alts": []
+    },
+    "21580874": {
+      "name": "bad-guy419",
+      "alts": []
+    },
+    "21598862": {
+      "name": "LongDen",
+      "alts": []
+    },
+    "21601349": {
+      "name": "Lokirss",
+      "alts": [
+        "noname",
+        "Avar1ce"
+      ]
+    },
+    "21614515": {
+      "name": "III__E-74__III",
+      "alts": []
+    },
+    "21627597": {
+      "name": "bwm",
+      "alts": []
+    },
+    "21670896": {
+      "name": "BOiZ",
+      "alts": []
+    },
+    "21673346": {
+      "name": "KaneKalon",
+      "alts": []
+    },
+    "21685959": {
+      "name": "DoomBold",
+      "alts": []
+    },
+    "21693200": {
+      "name": "Numbness",
+      "alts": []
+    },
+    "21700920": {
+      "name": "seyi-vibez-jr",
+      "alts": []
+    },
+    "21708038": {
+      "name": "ABU419",
+      "alts": []
+    },
+    "21752383": {
+      "name": "RoyalSteelWrecker",
+      "alts": []
+    },
+    "21787435": {
+      "name": "Gso",
+      "alts": []
+    },
+    "21837455": {
+      "name": "l_laika-",
+      "alts": []
+    },
+    "21860429": {
+      "name": "Geometry_God",
+      "alts": []
+    },
+    "21887958": {
+      "name": "max_437",
+      "alts": []
+    },
+    "21956820": {
+      "name": "KringeKing",
+      "alts": []
+    },
+    "22053927": {
+      "name": "Cozy",
+      "alts": []
+    },
+    "22077521": {
+      "name": "BillyTheKid",
+      "alts": []
+    },
+    "22105718": {
+      "name": "Escape",
+      "alts": []
+    },
+    "22472796": {
+      "name": "-_zenin_-",
+      "alts": []
+    },
+    "22492811": {
+      "name": "LaikasNightimare",
+      "alts": []
+    },
+    "22706369": {
+      "name": "soso_boy",
+      "alts": []
+    },
+    "22710399": {
+      "name": "Corderox1",
+      "alts": []
+    },
+    "22754085": {
+      "name": "Tuan_AZ_tank_gaming_VN",
+      "alts": []
+    },
+    "22757188": {
+      "name": "Master_T-54",
+      "alts": []
+    }
+  },
+  "names": {
+    "_-YourDestruction-_": "8502796",
+    "_AKASUKI_": "17025939",
+    "_AKATSUKI_": "17025939",
+    "_AKATUSKI_": "17025939",
+    "_Eddie_": "19425584",
+    "_zenin_": "17629928",
+    "-_YourDestruction": "8502796",
+    "-_YourDestruction_": "8502796",
+    "-_YourDestruction_-": "8502796",
+    "-_zenin_-": "22472796",
+    "-2v2-": "11176911",
+    "-Blackjack-": "20269995",
+    "-Trippy-": "4142755",
+    "1pm": "4142755",
+    "3w0n": "20270104",
+    "3w0n2": "20270104",
+    "3won": "20270104",
+    "4th": "3767302",
+    "ABU419": "21708038",
+    "Agitate": "12946672",
+    "AKATSUKI": "17025939",
+    "AlmaMater": "18969891",
+    "Alternator": "21465536",
+    "Alternator5": "21465536",
+    "anonymouz": "6649599",
+    "Anonymouz": "6649599",
+    "Antikure": "21251653",
+    "Atomic": "17629928",
+    "Aurelion-X9": "10794529",
+    "Avar1ce": "21601349",
+    "B0iZ": "21670896",
+    "bad-guy419": "21580874",
+    "BANANA_XD": "7022609",
+    "BANANAXD": "7022609",
+    "BANNANA_XD": "7022609",
+    "Batman_": "8870546",
+    "beabadoobee": "17136803",
+    "BillyTheKid": "22077521",
+    "blackgokured": "12319838",
+    "blade432": "20693159",
+    "Bleed": "8870546",
+    "BOiZ": "21670896",
+    "boogiemaster": "11769746",
+    "boogiemaster21": "11769746",
+    "boogiemaster22": "11769746",
+    "Boogiemaster22": "11769746",
+    "BoogieMaster22": "11769746",
+    "Bowwow": "11809881",
+    "BroUrDed": "20011985",
+    "bwm": "21627597",
+    "cartoonman232": "10318134",
+    "CHIMABOY": "20984454",
+    "Cocanc_exe": "10794529",
+    "Corderox1": "22710399",
+    "Corn": "3147484",
+    "Cozy": "22053927",
+    "Crip": "12946672",
+    "Dangel": "20375730",
+    "DeathWish": "20945149",
+    "devote": "18416713",
+    "Devote": "18416713",
+    "Digital": "18416713",
+    "DIMIG0D": "5134622",
+    "Dont_kill_me": "8870546",
+    "DoomBold": "21685959",
+    "Drazex": "412585",
+    "dustyrubbercheese": "10794529",
+    "Edd1WGF": "7684443",
+    "Eddie": "19425584",
+    "EddWGF1": "7684443",
+    "EPIC_GIRL": "13783887",
+    "Escape": "22105718",
+    "Etxrnity": "4191643",
+    "FakeDodger": "14986808",
+    "Fakiri": "9632404",
+    "Feed": "4501113",
+    "Fennec": "14769379",
+    "ffgr": "18108574",
+    "Fishy": "20549294",
+    "FlappyBetaPhoenix": "10008978",
+    "Flick": "21443824",
+    "Geometry_God": "21860429",
+    "Geometry-God": "21860429",
+    "Glear": "18987521",
+    "Glitter56371": "15164705",
+    "Gso": "21787435",
+    "Hafiz_Muhammid": "13773720",
+    "Hafiz-Muhammad": "13773720",
+    "Hafiz-Muhammid": "13773720",
+    "Havamal": "18969891",
+    "hohi": "17953682",
+    "III__E-74__III": "21614515",
+    "iiRyzex": "3767302",
+    "iiRyzexx": "3767302",
+    "ImmortalSteelPistol": "19168800",
+    "ImTrAsH": "20549294",
+    "ImTrasHh": "20549294",
+    "ImTrAsHh": "20549294",
+    "Infuriater": "10794529",
+    "Infutiater": "10794529",
+    "Interpreneur": "4381511",
+    "interstellar": "10794529",
+    "Interstellar": "10794529",
+    "Intrepreneur": "4381511",
+    "Invader": "8408190",
+    "Invincible": "20666777",
+    "Itachi": "8146384",
+    "Jaw": "12107881",
+    "Jhnjan": "19691813",
+    "jhxjan": "19691813",
+    "Jhxjan": "19691813",
+    "jhxjhx": "19691813",
+    "JK95": "16748186",
+    "Jnxjan": "19691813",
+    "k": "17120874",
+    "Kaag": "5134622",
+    "KaneKalon": "21673346",
+    "Killermax": "21528366",
+    "KingJJ15": "18717887",
+    "KitKat14": "17089744",
+    "Kobi": "17120874",
+    "KringeKing": "21956820",
+    "l_laika-": "21837455",
+    "L_shy_P": "14892840",
+    "L_Shy_P": "14892840",
+    "LaikasNightimare": "22492811",
+    "LB96-Laika": "10796324",
+    "Lemon4de": "9632404",
+    "Lichen": "3147484",
+    "Lokirisss": "21601349",
+    "Lokirss": "21601349",
+    "Lokirsss": "21601349",
+    "Lokriss": "21601349",
+    "Lokrisss": "21601349",
+    "Lokrissss": "21601349",
+    "LongDen": "21598862",
+    "MACHOSOLTERO": "19932455",
+    "MAGATRON": "4653977",
+    "MAGATRON-II": "21189632",
+    "Mandilindors": "3990108",
+    "martial": "12133655",
+    "Mashin": "19635407",
+    "Masquade": "9632404",
+    "masquerade": "9632404",
+    "Masqurade": "9632404",
+    "Master_T-54": "22757188",
+    "MasterZash": "20984454",
+    "max_437": "21887958",
+    "MEGATRON": "21189632",
+    "Mercy": "8146384",
+    "Mud": "1001669",
+    "Mutiny": "5134622",
+    "Namaste": "8146384",
+    "ninja2000": "21497819",
+    "No_Ammo": "10502780",
+    "noname": "21601349",
+    "NotInvincible": "20666777",
+    "Novocaine": "8590474",
+    "Numbness": "21693200",
+    "OLA123": "21369200",
+    "Output": "4142755",
+    "Palestinene": "21102229",
+    "pazz": "19577019",
+    "pinkie_pie8": "20742861",
+    "pinkiepie8": "20742861",
+    "playboi": "4686507",
+    "Playboi": "4686507",
+    "plu": "17136803",
+    "Poseidon": "2727322",
+    "Preveil": "20984454",
+    "Psane": "17025939",
+    "Pud": "1001669",
+    "Purity": "20269995",
+    "Raezy": "2727322",
+    "Rage": "2800426",
+    "RagingPro": "11176911",
+    "Rapid": "20269995",
+    "RareMiniGoat": "17993025",
+    "Red": "12331664",
+    "Reds": "12331664",
+    "RedStrawBerry": "12331664",
+    "rip": "2727322",
+    "Rlyc4n": "20984454",
+    "RoyalSteelWrecker": "21752383",
+    "rula": "17136803",
+    "Rum": "412585",
+    "Rvg3l": "8870546",
+    "SAMOD": "21023897",
+    "Saucy": "16736853",
+    "Sc4r": "3660774",
+    "Scar": "3660774",
+    "Scientistt": "10132007",
+    "seyi-vibez-jr": "21700920",
+    "sh0t": "8408190",
+    "sheep": "1265805",
+    "Sheep": "1265805",
+    "Sir-Nightmare": "13819102",
+    "slatt": "17136803",
+    "Slatt": "17136803",
+    "Slayer": "3923647",
+    "SlayersBiggestFan": "21435138",
+    "small-li": "21012136",
+    "SMARC": "21407325",
+    "SneakyOnyxDragon": "19425584",
+    "SoftMagmaDriver": "15931599",
+    "soso_boy": "22706369",
+    "Spirited": "20891564",
+    "Stargazing": "4721074",
+    "StarGazing": "4721074",
+    "striker": "11176911",
+    "Striker": "11176911",
+    "Striker1": "11176911",
+    "Synapse": "10794529",
+    "TankDestroyah52": "8502796",
+    "testslayer1": "3923647",
+    "The_Mayank": "9066291",
+    "TheRage": "2800426",
+    "Tiger786": "13825931",
+    "Tigers786": "13825931",
+    "Tigers789": "13825931",
+    "Trippy": "4142755",
+    "Trizz": "20111777",
+    "ttw": "14986808",
+    "ttw_-": "14986808",
+    "Tuan_AZ_tank_gaming_VN": "22754085",
+    "typeshhh": "20011985",
+    "typeshhhhh": "20011985",
+    "typshhh": "20011985",
+    "Unsichtbarehand": "21190121",
+    "Vipere": "8870546",
+    "Vipraz": "16736853",
+    "voloding": "2574833",
+    "volodmyr77": "18985660",
+    "volodymr77": "18985660",
+    "volodymrr": "18985660",
+    "volodymrr77": "18985660",
+    "volodymyr77": "18985660",
+    "Volodymyr77": "18985660",
+    "voloydmyr77": "18985660",
+    "voloydymr77": "18985660",
+    "Warren": "2727322",
+    "willnotreveal": "16793157",
+    "WillyWonkaBar": "19726920",
+    "X": "17120874",
+    "YahyatheBest": "19068893",
+    "YOUR_MY_ENEMY_-_-_": "20945149",
+    "YourDestruction": "8502796",
+    "YuriDior": "18969891",
+    "Zenin": "17629928",
+    "Zeus": "2800426",
+    "ZUG": "4142755"
+  }
+}
