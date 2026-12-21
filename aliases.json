@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-21",
   "note": "Maps a name a player has used to the name TierStats tracks them under. Names not listed here are already current.",
-  "count": 122,
+  "count": 123,
   "aliases": {
     "-_YourDestruction": "_-YourDestruction-_",
     "-_YourDestruction_": "_-YourDestruction-_",
@@ -124,6 +124,7 @@
     "_zenin_": "Atomic",
     "Atomic": "Atomic",
     "YOUR_MY_ENEMY_-_-_": "DeathWish",
-    "DeathWish": "DeathWish"
+    "DeathWish": "DeathWish",
+    "Masqurade": "masquerade"
   }
 }
