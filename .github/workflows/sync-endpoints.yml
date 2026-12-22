@@ -1,0 +1,58 @@
+name: sync-endpoints
+
+# data.json, aliases.json and players.json are all derived from data.js.
+# The tierstats-publish Worker commits data.js on every sheet sync but knows
+# nothing about the JSON endpoints, so without this they freeze at whatever
+# the last manual `npm run build` produced.
+#
+# This workflow never writes data.js — that file stays owned by the Worker,
+# so the two-writers problem the site workflow warns about cannot happen here.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data.js
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-endpoints
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Regenerate the JSON endpoints
+        run: |
+          node tools/sync_endpoints.mjs
+          node tools/build_player_ids.mjs
+
+      - name: Commit them if they moved
+        run: |
+          if git diff --quiet -- data.json aliases.json players.json; then
+            echo "endpoints already in step with data.js"
+            exit 0
+          fi
+          git config user.name "tierstats"
+          git config user.email "337851971+tierstats@users.noreply.github.com"
+          git add data.json aliases.json players.json
+          git commit -m "update the json endpoints from data.js"
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "push rejected (attempt $attempt), rebasing onto origin/main"
+            git pull --rebase origin main
+          done
+          echo "could not push after 3 attempts"
+          exit 1
