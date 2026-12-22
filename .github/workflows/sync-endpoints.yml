@@ -5,14 +5,19 @@ name: sync-endpoints
 # nothing about the JSON endpoints, so without this they freeze at whatever
 # the last manual `npm run build` produced.
 #
-# This workflow never writes data.js — that file stays owned by the Worker,
-# so the two-writers problem the site workflow warns about cannot happen here.
+# The Worker also preserves `cards` from the previous data.js instead of
+# reading the Cards tab, so the alt list is rebuilt here from the sheet.
+#
+# This workflow never writes anything but the cards block in data.js — the
+# rest of data.js stays owned by the Worker.
 
 on:
   push:
     branches: [main]
     paths:
       - data.js
+  schedule:
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -32,6 +37,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Rebuild the cards block from the Cards tab
+        run: node tools/sync_cards.mjs
+
       - name: Regenerate the JSON endpoints
         run: |
           node tools/sync_endpoints.mjs
@@ -39,13 +47,13 @@ jobs:
 
       - name: Commit them if they moved
         run: |
-          if git diff --quiet -- data.json aliases.json players.json; then
-            echo "endpoints already in step with data.js"
+          if git diff --quiet -- data.js data.json aliases.json players.json; then
+            echo "everything already in step with the sheet"
             exit 0
           fi
           git config user.name "tierstats"
           git config user.email "337851971+tierstats@users.noreply.github.com"
-          git add data.json aliases.json players.json
+          git add data.js data.json aliases.json players.json
           git commit -m "update the json endpoints from data.js"
           for attempt in 1 2 3; do
             if git push; then
