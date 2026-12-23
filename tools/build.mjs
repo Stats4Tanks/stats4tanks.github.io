@@ -28,7 +28,7 @@ const BANNER = "/*! TierStats (c) 2026 Stats4Tanks. All rights reserved. */\n";
 // design surface (CSS) and the data stay readable either way, so it is off by
 // default. Turn it on with TS_OBFUSCATE=1.
 const OBFUSCATE = process.env.TS_OBFUSCATE === "1";
-const OBFUSCATE_SKIP = new Set(["data.js", "i18n.js", "sw.js"]);
+const OBFUSCATE_SKIP = new Set(["data.js", "labels.js", "sw.js"]);
 const OBFUSCATE_OPTIONS = {
   compact: true,
   target: "browser",
@@ -133,7 +133,9 @@ async function buildOne(file) {
     }
     out = BANNER + built + "\n";
   } else {
-    const result = minifyCss(code, { restructure: true });
+    // Preserve the original layered card backgrounds. CSSO reaches its
+    // matching limit on this stylesheet.
+    const result = rel === "cards.css" ? { css: code.trimEnd() } : minifyCss(code, { restructure: true });
     out = BANNER + result.css + "\n";
   }
 
@@ -150,6 +152,9 @@ if (!files.length) {
 }
 for (const file of files) await buildOne(file);
 console.log(`\nBuilt ${files.length} files from src/ into the site root.`);
+
+// A local design build must not refresh or seal any season data.
+if (process.argv.includes("--frontend-only")) process.exit(0);
 
 const season = await syncSeasonArchive({ root: ROOT, now: new Date() });
 if (season.changed) {

@@ -33,6 +33,7 @@ const LINKS = [
 
 const MAIN_BY_DIR = {
   player: "page-player",
+  players: "page-roster",
   cards: "page-cards",
   matches: "page-matches",
   roster: "page-roster",

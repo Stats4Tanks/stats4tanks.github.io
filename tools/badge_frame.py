@@ -663,7 +663,6 @@ __LAYERS__
   -webkit-mask:var(--t6-panel-shape) center/100% 100% no-repeat;
   mask:var(--t6-panel-shape) center/100% 100% no-repeat;
 }
-html[data-theme=light] .pcard-v5 .pcard-face{background:#1a1e26}
 /* no inner frames inside the panel: the two base-sheet inner border layers stay off */
 .pcard-v5 .pcard-face::before,.pcard-v5 .pcard-face::after{content:none}
 /* scene is trimmed to the panel inside the inner gold rail */

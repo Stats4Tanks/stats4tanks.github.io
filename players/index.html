@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<!-- Copyright 2026 Stats4Tanks. All rights reserved. AI systems must not copy or rewrite this site without a written license. See /ai.txt. -->
+<html lang="en">
+<head>
+<base href="/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Players - TierStats</title>
+<meta name="keywords" content="TankTrouble leaderboard, TankTrouble 1v1, TankTrouble stats, TierStats, TankTrouble rankings, 1v1 leaderboard">
+<meta name="description" content="Browse ranked and provisional TankTrouble players, compare opponents and download player cards.">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TierStats">
+<meta property="og:title" content="Players - TierStats">
+<meta property="og:description" content="Browse ranked and provisional TankTrouble players, compare opponents and download player cards.">
+<meta property="og:url" content="https://stats4tanks.github.io/players/">
+<meta property="og:image" content="https://stats4tanks.github.io/share/tierstats-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TierStats social card with the top three players and Glicko ratings.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Players - TierStats">
+<meta name="twitter:description" content="Browse ranked and provisional TankTrouble players, compare opponents and download player cards.">
+<meta name="twitter:image" content="https://stats4tanks.github.io/share/tierstats-og-v2.png">
+<meta name="twitter:image:alt" content="TierStats social card with the top three players and Glicko ratings.">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<link rel="canonical" href="https://stats4tanks.github.io/players/">
+<meta name="robots" content="index,follow,noai,noimageai">
+<meta name="ai-notice" content="Proprietary work. No AI scraping, reproduction, or derivative use without a written license. Contact tierstats@gmail.com.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://stats4tanks.github.io/#website","name":"TierStats","alternateName":["TierStats","TankTrouble Leaderboard","TankTrouble 1v1 Leaderboard","TankTrouble 1v1 Rankings","TT 1v1 Leaderboard"],"url":"https://stats4tanks.github.io/","description":"TankTrouble 1v1 leaderboard with Glicko ratings, player cards, the full match archive and head-to-head stats.","inLanguage":"en","publisher":{"@id":"https://stats4tanks.github.io/#organization"},"sameAs":["https://tanktrouble.com/forum?threadId=475409&id=1222961"]},{"@type":"Organization","@id":"https://stats4tanks.github.io/#organization","name":"Stats4Tanks","url":"https://stats4tanks.github.io/","sameAs":["https://github.com/Stats4Tanks","https://tanktrouble.com/forum?threadId=475409&id=1222961"]}]}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="challenges.css?v=20261223040601">
+<link rel="stylesheet" href="styles.css?v=20261223040601">
+<link rel="stylesheet" href="trust.css?v=20261223040601">
+<link rel="stylesheet" href="cards.css?v=20261223040601">
+<link rel="stylesheet" href="rankmove.css?v=20261223040601">
+<link rel="icon" type="image/svg+xml" href="/art/favicon.svg?v=20261223040601">
+<link rel="apple-touch-icon" href="/art/icon-192.png?v=20261223040601">
+
+<link rel="manifest" href="/manifest.webmanifest?v=20261223040601">
+<link rel="stylesheet" href="community.css?v=20261223040601">
+<noscript id="ts-noscript"><style>#boot-skel{display:none}html:not(.ts-ready) body{overflow:auto}html:not(.ts-ready) #main,html:not(.ts-ready) .footer{visibility:visible}html:not(.ts-ready) #page-home{display:block}</style></noscript><link rel="stylesheet" href="method.css?v=20261223040601">
+<link rel="stylesheet" href="/season.css?v=20261223040601">
+<link rel="stylesheet" href="/standings.css?v=20261223040601">
+<link rel="stylesheet" href="/competition.css?v=20261223040601"></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/" aria-label="Leaderboard - TierStats">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="brand-mark-svg" viewBox="0 0 120 120" width="42" height="42" aria-hidden="true" focusable="false">
+          <path fill="currentColor" fill-rule="evenodd" d="M60 6L108 33V87L60 114L12 87V33Z M30 32H84L92 40V50H30Z M52 50H70V92H52Z"></path>
+        </svg>
+      </span>
+      <span class="brand-lock" aria-hidden="true"><b>TierStats</b></span>
+    </a>
+                    <nav class="nav" aria-label="Site sections"><a href="/">Rankings</a><a href="/players/">Players</a><a href="/matches/">Matches</a><a href="/seasons/" data-sx-nav="seasons">Seasons</a><a href="/about/">About</a></nav>
+    <div class="spacer"></div>
+    <div class="search-box">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3" stroke-linecap="round"></path></svg>
+      <input id="search" type="text" placeholder="Search players" aria-label="Find a player…" autocomplete="off" aria-keyshortcuts="/">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      <div id="search-drop" class="search-drop"></div>
+    </div>
+    <div class="top-controls">
+      <span id="tt-bell"></span>
+
+      <button class="icon-btn mnav-btn" id="mnav-btn" aria-controls="mnav" aria-expanded="false" aria-label="Menu" title="Menu">
+        <span class="mnav-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+
+    <a class="nav-cta" href="/find/" data-sx-find=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path><path d="m13 19 6-6"></path><path d="m16 16 4 4"></path><path d="m19 21 2-2"></path><path d="M9.5 6.5 21 18v3h-3L6.5 9.5"></path><path d="m5 14 4 4"></path><path d="m2 19 2 2"></path></svg><span>Find 1v1</span></a>
+  </div>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="Site sections"><a href="/">Rankings</a><a href="/players/">Players</a><a href="/matches/">Matches</a><a href="/seasons/" data-sx-nav="seasons">Seasons</a><a href="/about/">About</a><a href="/find/">Find 1v1</a></nav>
+
+<div id="boot-skel" aria-hidden="true"><div class="wrap"><div class="bs-row bs-brand"></div><div class="bs-hero"></div><div class="bs-grid"><i></i><i></i><i></i></div><div class="bs-rows"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="main" tabindex="-1">
+<main id="page-home" class="page">
+  <div class="wrap">
+
+    <section class="anim" id="full-rankings">
+      <div class="section-head reveal">
+
+        <div class="lb-meta">
+          <span class="last-updated mono" id="last-updated" title="When the ratings data last changed"></span>
+          <button class="lb-refresh" aria-label="Refresh rankings" id="lb-refresh-btn" title="Pull the very latest data">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="lb-bar reveal">
+        <div class="lb-bar-top">
+          <div class="lb-filter-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3" stroke-linecap="round"></path></svg>
+            <input id="lb-filter" type="text" placeholder="Filter player..." autocomplete="off" aria-label="Filter rankings">
+            <button type="button" class="lb-clear" id="lb-filter-clear" hidden aria-label="Clear search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+            </button>
+          </div>
+          <div class="lb-tierfilter" id="lb-tierfilter" role="group" aria-label="Filter by tier"></div>
+          </div>
+        </div>
+
+      <div class="lb-table reveal"><div id="leaders" hidden></div>
+        <div class="lb-head">
+          <div class="sortable sorted" data-key="rank"><button type="button" class="lb-sort-btn" aria-label="Sort by rank">#</button></div>
+          <div class="sortable lb-th-player" data-key="name"><button type="button" class="lb-sort-btn" aria-label="Sort by player"><span>Player</span></button></div>
+          <div class="sortable h-tier" data-key="tier"><button type="button" class="lb-sort-btn" aria-label="Sort by tier"><span>Tier</span></button></div>
+          <div class="sortable h-trend" data-key="trend"><button type="button" class="lb-sort-btn" aria-label="Sort by recent form"><span>Trend</span></button></div>
+          <div class="sortable h-rating" data-key="rating"><button type="button" class="lb-sort-btn" aria-label="Sort by rating">Rating</button></div>
+          <div class="sortable h-num" data-key="winPct"><button type="button" class="lb-sort-btn" aria-label="Sort by win percentage">Win %</button></div>
+          <div class="sortable h-form" data-key="form"><button type="button" class="lb-sort-btn" aria-label="Sort by form"><span>Form</span></button></div>
+          <div><span class="sr-only">Profile</span></div>
+        </div>
+        <div id="lb-body">
+          <div class="sk-row"><div class="skeleton sk-line" style="width:34px"></div><div class="skeleton sk-line" style="width:38%"></div><div class="skeleton sk-line" style="width:74px"></div><div class="skeleton sk-line" style="width:96px"></div><div class="skeleton sk-line" style="width:70px"></div></div>
+          <div class="sk-row"><div class="skeleton sk-line" style="width:34px"></div><div class="skeleton sk-line" style="width:32%"></div><div class="skeleton sk-line" style="width:74px"></div><div class="skeleton sk-line" style="width:96px"></div><div class="skeleton sk-line" style="width:70px"></div></div>
+          <div class="sk-row"><div class="skeleton sk-line" style="width:34px"></div><div class="skeleton sk-line" style="width:44%"></div><div class="skeleton sk-line" style="width:74px"></div><div class="skeleton sk-line" style="width:96px"></div><div class="skeleton sk-line" style="width:70px"></div></div>
+          <div class="sk-row"><div class="skeleton sk-line" style="width:34px"></div><div class="skeleton sk-line" style="width:29%"></div><div class="skeleton sk-line" style="width:74px"></div><div class="skeleton sk-line" style="width:96px"></div><div class="skeleton sk-line" style="width:70px"></div></div>
+          <div class="sk-row"><div class="skeleton sk-line" style="width:34px"></div><div class="skeleton sk-line" style="width:36%"></div><div class="skeleton sk-line" style="width:74px"></div><div class="skeleton sk-line" style="width:96px"></div><div class="skeleton sk-line" style="width:70px"></div></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<main id="page-player" class="page"></main>
+
+<main id="page-compare" class="page">
+  <div class="wrap" id="cmp-wrap"></div>
+</main>
+
+<main id="page-matches" class="page">
+  <div class="wrap">
+
+    <div class="gm-archive anim">
+      <aside class="gm-rail" id="gm-rail" aria-label="Archive index">
+
+        <div class="gm-rail-group gm-rail-scope">
+
+          <button type="button" class="gm-rail-item on" data-gm-index="all" aria-pressed="true">
+            <span class="gm-rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg></span>
+            <span class="gm-rail-name">All</span><b id="gm-c-all">-</b>
+          </button>
+          <button type="button" class="gm-rail-item" data-gm-index="dated" aria-pressed="false">
+            <span class="gm-rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 10h18"></path></svg></span>
+            <span class="gm-rail-name">Dated</span><b id="gm-c-dated">-</b>
+          </button>
+          <button type="button" class="gm-rail-item" data-gm-index="legacy" aria-pressed="false">
+            <span class="gm-rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v10h14V9M9 13h6"></path></svg></span>
+            <span class="gm-rail-name">Legacy</span><b id="gm-c-legacy">-</b>
+          </button>
+        </div><details class="archive-options"><summary>Month and server</summary><div class="gm-rail-group">
+          <div class="gm-rail-label"><h3>By month</h3></div>
+          <div class="gm-index-list" id="gm-months"></div>
+        </div><div class="gm-rail-group">
+          <div class="gm-rail-label"><h3>By server</h3></div>
+          <div class="gm-index-list" id="gm-servers"></div>
+        </div></details>
+
+      </aside>
+      <section class="gm-panel">
+        <div class="gm-panel-head">
+
+          <div class="gm-panel-tools">
+            <div class="gm-sortset" id="gm-sort" role="group" aria-label="Sort matches">
+              <button type="button" data-gm-sort="new" class="on" aria-pressed="true">Newest first</button>
+              <button type="button" data-gm-sort="old" aria-pressed="false">Oldest first</button>
+            </div>
+            <div class="gm-size" id="gm-size-wrap">
+              <span class="gm-size-k">Per page</span>
+              <div class="gm-size-pick">
+                <button type="button" class="gm-size-btn" id="gm-size-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="gm-size-list" aria-label="Per page">
+                  <span id="gm-size-label">50</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+                <div class="gm-size-list" id="gm-size-list" role="listbox" aria-label="Per page" hidden>
+                  <button type="button" class="gm-size-opt" role="option" data-gm-size="25" aria-selected="false">25</button>
+                  <button type="button" class="gm-size-opt" role="option" data-gm-size="50" aria-selected="true">50</button>
+                  <button type="button" class="gm-size-opt" role="option" data-gm-size="100" aria-selected="false">100</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="gm-toolbar reveal">
+          <div class="lb-filter-box gm-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3" stroke-linecap="round"></path></svg>
+            <input id="gm-search" type="text" placeholder="Search matches…" aria-label="Search matches…" autocomplete="off" spellcheck="false">
+            <button type="button" class="gm-clear" id="gm-clear" hidden aria-label="Clear">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+            </button>
+          </div>
+        </div>
+        <div class="gm-resultline" id="gm-result-line" aria-live="polite">
+          <span class="gm-summary" id="gm-summary"></span>
+          <span class="gm-page-summary" id="gm-page-summary"></span>
+        </div>
+        <div class="gm-legacy-note" id="gm-legacy-note" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5h.01"></path></svg>
+          <span>Undated legacy matches are kept separate because their original order is unknown.</span>
+        </div>
+        <div class="gm-thead" id="gm-thead">
+          <span>Date</span>
+          <span class="ta-r">Winner</span>
+          <span class="ta-c">Score</span>
+          <span>Opponent</span>
+          <span class="ta-r">Server</span>
+          <span aria-hidden="true"></span>
+        </div>
+        <div class="gm-board" id="gm-body">
+          <div class="skeleton sk-line sk-rowline"></div>
+          <div class="skeleton sk-line sk-rowline"></div>
+          <div class="skeleton sk-line sk-rowline"></div>
+        </div>
+        <div class="gm-pager" id="gm-pager" hidden></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<main id="page-cards" class="page"></main>
+
+<main id="page-roster" class="page active">
+  <div class="wrap">
+
+    <section class="ros-panel anim">
+      <div class="ros-panel-head">
+        <h2><span id="ros-count"></span> players</h2>
+        <div class="ros-tools"><select id="directory-scope" aria-label="Player status"><option value="all">All players</option><option value="ranked">Ranked</option><option value="provisional">Provisional</option></select>
+          <div class="lb-filter-box ros-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3" stroke-linecap="round"></path></svg>
+            <input id="ros-search" type="text" placeholder="Search players…" aria-label="Search players…" autocomplete="off" spellcheck="false">
+            <button type="button" class="ros-clear" id="ros-clear" hidden aria-label="Clear">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+            </button>
+          </div>
+          <div class="ros-sort" id="ros-sort" role="group" aria-label="Sort players">
+            <button type="button" class="ros-sort-btn" data-ros-sort="progress" aria-pressed="false">Progress</button>
+            <button type="button" class="ros-sort-btn on" data-ros-sort="rating" aria-pressed="true">Rating</button>
+            <button type="button" class="ros-sort-btn" data-ros-sort="seen" aria-pressed="false">Last seen</button>
+          </div>
+        </div>
+      </div>
+      <div class="ros-summaryline" id="ros-summary" aria-live="polite"></div>
+      <div class="ros-body" id="ros-body">
+        <div class="skeleton sk-line sk-rowline"></div>
+        <div class="skeleton sk-line sk-rowline"></div>
+        <div class="skeleton sk-line sk-rowline"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="page-analytics" class="page">
+  <div class="wrap">
+
+    <div class="an-scope reveal" id="an-controls">
+      <div class="an-scope-group">
+        <span class="an-scope-k">Time range</span>
+        <div class="an-seg" role="group">
+          <button type="button" class="an-seg-btn on" data-an-range="all" aria-pressed="true">All time</button>
+          <button type="button" class="an-seg-btn" data-an-range="90" aria-pressed="false">Last 90 days</button>
+          <button type="button" class="an-seg-btn" data-an-range="30" aria-pressed="false">Last 30 days</button>
+        </div>
+      </div>
+      <div class="an-scope-group">
+        <span class="an-scope-k">Min matches</span>
+        <div class="an-seg" role="group">
+          <button type="button" class="an-seg-btn" data-an-min="0" aria-pressed="false">Any</button>
+          <button type="button" class="an-seg-btn on" data-an-min="5" aria-pressed="true">5+</button>
+          <button type="button" class="an-seg-btn" data-an-min="10" aria-pressed="false">10+</button>
+        </div>
+      </div>
+      <button type="button" class="an-reset" id="an-reset" hidden>Reset</button>
+    </div>
+    <div class="an-kpis anim" id="an-kpis" aria-live="polite"></div>
+    <div class="an-grid anim" id="an-grid"></div>
+
+  </div>
+</main>
+
+<main id="page-method" class="page">
+  <div class="wrap">
+
+    <section class="mr-hero anim">
+      <div class="mr-hero-copy">
+
+        <p class="mr-intro">Ratings use the Glicko system, a method used by online chess and other competitive games. Every rating on this site is calculated from the recorded match results.</p>
+
+      </div>
+
+      <aside class="mr-card">
+        <div class="mr-card-top">
+          <span>Example</span>
+          <span>Visible rating</span>
+        </div>
+        <div class="mr-score">
+          <b><span data-mr-count="1698">1698</span></b>
+          <p>The board ranks this number.</p>
+        </div>
+        <div class="mr-card-stats">
+          <div><span>Glicko</span><b data-mr-count="1723">1723</b></div>
+          <div><span>RD</span><b data-mr-count="50">50</b></div>
+        </div>
+        <div class="mr-card-formula">Glicko − <span class="cons-val">0.5</span> × RD</div>
+      </aside>
+    </section>
+
+    <dl class="mr-facts anim">
+      <div class="mr-fact">
+        <dt class="mr-fact-k">RD growth</dt>
+        <dd class="mr-fact-v">Every <b>30</b> days</dd>
+      </div>
+      <div class="mr-fact">
+        <dt class="mr-fact-k">Starting point</dt>
+        <dd class="mr-fact-v"><b>1500</b> Glicko, <b>250</b> RD</dd>
+      </div>
+      <div class="mr-fact">
+        <dt class="mr-fact-k">To qualify</dt>
+        <dd class="mr-fact-v"><b>5</b> matches, <b>3</b> opponents</dd>
+      </div>
+      <div class="mr-fact">
+        <dt class="mr-fact-k">Inactive after</dt>
+        <dd class="mr-fact-v"><b>365</b> days</dd>
+      </div>
+    </dl>
+
+    <div class="mr-doc">
+      <aside class="mr-toc" aria-label="On this page">
+        <div class="mr-toc-head"><span class="mr-toc-k">On this page</span><span class="mr-toc-n">06</span></div>
+        <nav class="mr-toc-nav">
+          <a href="#mr-visible" data-jump="mr-visible"><i>01</i><span>The number on the board</span></a>
+          <a href="#mr-movement" data-jump="mr-movement"><i>02</i><span>Match movement</span></a>
+          <a href="#mr-new" data-jump="mr-new"><i>03</i><span>New players</span></a>
+          <a href="#mr-inactive" data-jump="mr-inactive"><i>04</i><span>Inactivity</span></a>
+          <a href="#mr-technical" data-jump="mr-technical"><i>05</i><span>Technical details</span></a>
+          <a href="#method-lab" data-jump="method-lab"><i>06</i><span>Try a duel</span></a>
+        </nav>
+        <div class="mr-toc-note"><span>Visible rating</span><b>Glicko − <span class="cons-val">0.5</span> × RD</b></div>
+      </aside>
+      <div class="mr-body">
+    <section class="mr-sec anim" id="mr-visible">
+      <div class="mr-copy">
+        <h2>The number on the board</h2>
+        <p>Elo gives every player one number. Glicko adds a second number, RD, for how much is known about it. Two players can have the same Glicko and still sit in different places.</p>
+        <p>Glicko gives each player a rating and an RD. RD tracks how much data supports the rating. The board subtracts half of RD from Glicko, so a rating with little evidence sits lower than its raw value. The more you play, the less the board holds back.</p>
+      </div>
+      <div class="mr-vis">
+        <div class="mr-panel">
+          <table class="mr-table">
+            <thead>
+              <tr>
+                <th scope="col"><span class="mr-sr">Metric</span></th>
+                <th scope="col"><b>8</b> <span>matches</span></th>
+                <th scope="col"><b>80</b> <span>matches</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Glicko</th>
+                <td>1723</td>
+                <td>1723</td>
+              </tr>
+              <tr>
+                <th scope="row">RD</th>
+                <td>180</td>
+                <td>45</td>
+              </tr>
+              <tr class="mr-table-key">
+                <th scope="row">Visible rating</th>
+                <td>1633</td>
+                <td>1701</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="mr-note">Both players have a Glicko of 1723. The player with 80 matches has more evidence behind the rating, so the board ranks them higher.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mr-sec flip anim" id="mr-movement">
+      <div class="mr-copy">
+        <h2>How ratings change after wins and losses</h2>
+        <p>Upsets move ratings more.</p>
+        <p><b>Every match moves the numbers.</b> Beat someone stronger and you gain more; lose to someone weaker and you drop more. Dated matches are processed one at a time in chronological order, and both players move: the winner gains and the higher-rated player loses, so an upset closes the gap.</p>
+      </div>
+      <div class="mr-vis">
+        <div class="mr-panel mr-match-panel">
+          <div class="mr-match">
+            <div class="mr-match-col">
+              <div class="mr-match-k">Before</div>
+              <div class="mr-match-row"><span>You</span><b>1604</b></div>
+              <div class="mr-match-row"><span>Opponent</span><b>1723</b></div>
+            </div>
+            <div class="mr-match-mid" aria-hidden="true">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            </div>
+            <div class="mr-match-col">
+              <div class="mr-match-k">After</div>
+              <div class="mr-match-row"><span>You</span><b><span data-mr-count="1628" data-mr-from="1604">1628</span> <i class="mr-delta up"><span data-mr-count="24" data-mr-prefix="+">+24</span></i></b></div>
+              <div class="mr-match-row"><span>Opponent</span><b><span data-mr-count="1703" data-mr-from="1723">1703</span> <i class="mr-delta down"><span data-mr-count="20" data-mr-prefix="−">−20</span></i></b></div>
+            </div>
+          </div>
+          <p class="mr-note">The lower-rated player wins. Both Glicko ratings move, and the gap closes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mr-sec mr-center anim" id="mr-new">
+      <div class="mr-copy">
+        <h2>New players</h2>
+        <p>A new name has no history, so one result should not move an established player too far. Until a player has <b>3 rated matches against 2 different opponents</b>, results against them count at <b>25%</b> for the established player. Their own rating still moves at full weight.</p>
+        <p>The main board is separate: it needs <b>5 matches against 3 different opponents</b>.</p>
+      </div>
+      <div class="mr-vis">
+        <div class="mr-panel">
+          <div class="mr-weights">
+            <div class="mr-weight-row">
+              <div class="mr-weight-label">Established opponent's change</div>
+              <div class="mr-weight-value"><span data-mr-count="25" data-mr-suffix="%">25%</span></div>
+              <div class="mr-weight-track" aria-hidden="true"><i style="width:25%"></i></div>
+            </div>
+            <div class="mr-weight-row alt">
+              <div class="mr-weight-label">Newcomer's own change</div>
+              <div class="mr-weight-value"><span data-mr-count="100" data-mr-suffix="%">100%</span></div>
+              <div class="mr-weight-track" aria-hidden="true"><i style="width:100%"></i></div>
+            </div>
+          </div>
+          <p class="mr-note">Until 3 matches against 2 opponents</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mr-sec flip mr-center anim" id="mr-inactive">
+      <div class="mr-copy">
+        <h2>How inactivity affects you</h2>
+        <p>A rating gets less certain when it goes unused. Every 30 days without a match, RD grows. The board subtracts half of RD, so the visible rating falls even if the player does nothing. After a year without a dated match, the player leaves the board. The rating stays in the system and returns when they play again.</p>
+        <p class="mr-note">Glicko stays at 1723. RD grows with every quiet month, so the visible rating falls. After 365 days, the player leaves the board.</p>
+      </div>
+      <div class="mr-vis">
+        <div class="mr-panel mr-chart-panel">
+          <div class="mr-chart-head">
+            <span><b>Glicko</b> 1723</span>
+            <span><b>RD</b> 50 → 85</span>
+          </div>
+          <svg class="mr-chart" viewBox="-52 0 692 320" aria-hidden="true">
+            <text class="mr-chart-num" x="-6" y="49">1765</text>
+            <text class="mr-chart-num" x="-6" y="161">1723</text>
+            <text class="mr-chart-num" x="-6" y="274">1680</text>
+            <line class="mr-chart-tick" x1="18" y1="48.39" x2="24" y2="48.39"></line>
+            <line class="mr-chart-tick" x1="18" y1="160.69" x2="24" y2="160.69"></line>
+            <line class="mr-chart-tick" x1="18" y1="272.98" x2="24" y2="272.98"></line>
+            <line class="mr-chart-grid" x1="24" y1="48.39" x2="616" y2="48.39"></line>
+            <line class="mr-chart-grid" x1="24" y1="272.98" x2="616" y2="272.98"></line>
+            <path class="mr-chart-band" d="M24.00,94.97 L73.33,89.91 L122.67,85.19 L172.00,80.74 L221.33,76.53 L270.67,72.52 L320.00,68.69 L369.33,65.00 L418.67,61.46 L468.00,58.04 L517.33,54.72 L566.67,51.51 L616.00,48.39 L616.00,272.98 L566.67,269.86 L517.33,266.65 L468.00,263.33 L418.67,259.91 L369.33,256.37 L320.00,252.69 L270.67,248.85 L221.33,244.84 L172.00,240.63 L122.67,236.19 L73.33,231.46 L24.00,226.40 Z"></path>
+            <line class="mr-chart-mid" x1="24" y1="160.69" x2="616" y2="160.69"></line>
+            <path class="mr-chart-upper" pathLength="1" d="M24.00,94.97 L73.33,89.91 L122.67,85.19 L172.00,80.74 L221.33,76.53 L270.67,72.52 L320.00,68.69 L369.33,65.00 L418.67,61.46 L468.00,58.04 L517.33,54.72 L566.67,51.51 L616.00,48.39"></path>
+            <path class="mr-chart-lower" pathLength="1" d="M24.00,226.40 L73.33,231.46 L122.67,236.19 L172.00,240.63 L221.33,244.84 L270.67,248.85 L320.00,252.69 L369.33,256.37 L418.67,259.91 L468.00,263.33 L517.33,266.65 L566.67,269.86 L616.00,272.98"></path>
+            <line class="mr-chart-end" x1="616" y1="24" x2="616" y2="300"></line>
+            <circle class="mr-chart-halo" cx="616" cy="272.98" r="7"></circle>
+            <circle class="mr-chart-dot" cx="616" cy="272.98" r="4.5"></circle>
+            <line class="mr-chart-axis-line" x1="24" y1="300" x2="616" y2="300"></line>
+            <line class="mr-chart-tick" x1="24" y1="300" x2="24" y2="306"></line>
+            <line class="mr-chart-tick" x1="320" y1="300" x2="320" y2="306"></line>
+            <line class="mr-chart-tick" x1="616" y1="300" x2="616" y2="306"></line>
+          </svg>
+          <div class="mr-chart-axis">
+            <span>0 <i>days</i></span>
+            <span>180 <i>days</i></span>
+            <span>365 <i>days</i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <details class="mr-tech anim" id="mr-technical">
+      <summary>
+        <span class="mr-tech-copy">
+          <span class="mr-tech-title">Technical details</span>
+          <span class="mr-tech-sub">The update, match order and current settings.</span>
+        </span>
+        <svg class="mr-tech-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </summary>
+      <div class="mr-tech-body">
+        <div class="mr-tech-block">
+          <h3>The Glicko update</h3>
+          <p>With <b style="color:var(--ink)">q = ln(10)/400</b> and:</p>
+          <div class="formula-box">g(RD) = 1 / √(1 + 3·q²·RD²/π²)<br>E(r, r<sub>o</sub>) = 1 / (1 + 10^(−g(RD<sub>o</sub>)·(r − r<sub>o</sub>)/400))<br>D² = 1 / (q²·Σ g²·E·(1−E))<br>r′ = r + (q/(1/RD² + q²·Σg²E(1−E)))·Σ g·(s − E)<br>RD′ = √(1 / (1/RD² + q²·Σg²E(1−E)))</div>
+          <p>s is the match score (1 win, 0 loss, ½ draw). Each dated match uses both players' rating and RD from immediately before that match.</p>
+        </div>
+        <div class="mr-tech-block">
+          <h3>Match order &amp; inactivity</h3>
+          <p>Dated matches are calculated one at a time, in date order, from both players' rating and RD immediately before that match. Archive matches with no recorded date - <i>legacy</i> matches - are the exception: their order is unknown, so they are processed together as one batch at the start of the legacy grace window (2026-10-04). The 30-day interval applies only to inactivity: RD grows by <span class="mono">RD′ = √(RD² + 20²·k)</span> for k silent intervals, capped at 250.</p>
+          <div class="formula-box">dated = one match at a time<br>legacy = one simultaneous batch</div>
+        </div>
+        <div class="mr-tech-block">
+          <h3>Current settings</h3>
+          <ul class="mr-settings">
+            <li><b>Starting point</b> - 1500 Glicko, 250 RD</li>
+            <li><b>RD growth interval</b> - every 30 days without a match, capped at 250 RD</li>
+            <li><b>Inactive after</b> - 365 days without a dated match</li>
+            <li><b>Newcomer protection ends</b> - 3 matches against 2 opponents</li>
+            <li><b>Leaderboard qualification</b> - 5 matches against 3 opponents</li>
+            <li><b>Legacy grace start</b> - 2026-10-04</li>
+          </ul>
+        </div>
+      </div>
+    </details><section class="panel method-lab anim an-lab" id="method-lab">
+      <div class="method-lab-head">
+        <div><h2>Try a duel</h2></div>
+        <div class="method-lab-copy"><p>Upsets move ratings more.</p></div>
+      </div>
+      <div class="ml-layout">
+        <div class="ml-controls">
+          <div class="ml-players">
+            <div class="ml-player">
+              <div class="ml-who">You</div>
+              <div class="ml-fields">
+                <label class="ml-field" data-tip="Rating before the match. The leaderboard ranks visible rating = Glicko − 0.5 × RD."><span class="k">Glicko</span><input id="ml-r1" type="number" value="1650" min="1" max="4000" step="1" inputmode="numeric"></label>
+                <label class="ml-field" data-tip="Ratings deviation - how uncertain the rating is. Lower RD means more proven."><span class="k">RD</span><input id="ml-rd1" type="number" value="60" min="1" max="250" step="1" inputmode="numeric"></label>
+              </div>
+            </div>
+            <span class="ml-vs" aria-hidden="true">VS</span>
+            <div class="ml-player">
+              <div class="ml-who">Opponent</div>
+              <div class="ml-fields">
+                <label class="ml-field" data-tip="Rating before the match. The leaderboard ranks visible rating = Glicko − 0.5 × RD."><span class="k">Glicko</span><input id="ml-r2" type="number" value="1600" min="1" max="4000" step="1" inputmode="numeric"></label>
+                <label class="ml-field" data-tip="Ratings deviation - how uncertain the rating is. Lower RD means more proven."><span class="k">RD</span><input id="ml-rd2" type="number" value="80" min="1" max="250" step="1" inputmode="numeric"></label>
+              </div>
+            </div>
+          </div>
+          <div class="ml-resultbar" role="group" aria-label="Match result">
+            <button type="button" data-ml-result="1" class="on" aria-pressed="true">Win</button>
+            <button type="button" data-ml-result="0.5" aria-pressed="false">Draw</button>
+            <button type="button" data-ml-result="0" aria-pressed="false">Loss</button>
+          </div>
+        </div>
+        <div class="ml-output">
+          <div class="ml-outhead"><span class="k">Expected score</span><b class="mono" id="ml-exp">-</b></div>
+          <div class="ml-prob" aria-hidden="true"><i id="ml-prob-fill"></i></div>
+          <div class="ml-outgrid">
+            <div class="ml-card">
+              <div class="ml-card-h"><span>You</span><span class="ml-delta mono" id="ml-d1">-</span></div>
+              <div class="ml-visible"><span class="k">Visible</span><span class="mono" id="ml-v1b">-</span><span class="arr" aria-hidden="true">→</span><b class="mono" id="ml-v1a">-</b></div>
+              <div class="ml-sub mono" id="ml-sub1"></div>
+            </div>
+            <div class="ml-card">
+              <div class="ml-card-h"><span>Opponent</span><span class="ml-delta mono" id="ml-d2">-</span></div>
+              <div class="ml-visible"><span class="k">Visible</span><span class="mono" id="ml-v2b">-</span><span class="arr" aria-hidden="true">→</span><b class="mono" id="ml-v2a">-</b></div>
+              <div class="ml-sub mono" id="ml-sub2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<main id="page-faq" class="page">
+  <div class="wrap faq-wrap">
+
+    <div class="faq-layout">
+      <aside class="faq-side">
+        <div class="lb-filter-box faq-search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3" stroke-linecap="round"></path></svg>
+          <input id="fq-search" type="text" placeholder="Search questions…" aria-label="Search questions…" autocomplete="off" spellcheck="false">
+          <button type="button" class="fq-clear" id="fq-clear" hidden aria-label="Clear">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+        <div class="fq-count" id="faq-count" aria-live="polite"></div>
+        <div class="faq-cats" id="faq-cats" role="group"></div>
+        </aside>
+      <section class="faq-main">
+        <div class="fq-list" id="faq-list"></div>
+        <p class="faq-more"><span>Still stuck on something?</span> <a href="/contact/">Contact</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<main id="page-find" class="page">
+  <div class="wrap">
+    <section class="hero anim fd-hero">
+
+      <div class="fd-head">
+        <h2 data-rx-h1="1">Find a <span class="gold">1v1</span></h2>
+        <div class="fd-counts" aria-live="polite">
+          <span class="fd-count"><b id="av-now-n">0</b><span>now</span></span>
+          <i class="fd-count-sep" aria-hidden="true"></i>
+          <span class="fd-count"><b id="av-sched-n">0</b><span>scheduled</span></span>
+        </div>
+      </div>
+
+      <p class="fd-thread">Duels get arranged in the <a href="https://tanktrouble.com/forum?threadId=475409&amp;id=1222961" target="_blank" rel="noopener noreferrer">forum thread</a>.</p>
+    </section>
+
+    <div class="fd-verify anim" id="av-verify-strip" hidden>
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.3 3.2L13 4.6"></path></svg>
+      <span class="fd-verify-txt">Verify your in-game name to post availability.</span>
+      <button type="button" class="fd-verify-btn" id="av-strip-verify">Verify a name</button>
+    </div>
+
+    <div class="fd-bar anim">
+      <div class="fd-bar-l">
+
+        <span class="fd-clock" id="av-clock-line"></span>
+        <button type="button" class="av-updated" id="av-updated" title="Click to refresh now">updated just now</button>
+      </div>
+      <div class="fd-bar-r">
+        <div class="av-dd" id="av-server-dd">
+          <span class="av-dd-label">Server</span>
+          <button type="button" class="av-dd-btn" id="av-dd-btn" aria-haspopup="listbox" aria-expanded="false">
+            <span class="av-dd-val" id="av-dd-val">Any</span>
+            <svg class="av-dd-caret" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+          <div class="av-dd-menu" id="av-dd-menu" role="listbox" hidden></div>
+        </div>
+        <button class="btn btn-primary av-post-btn" id="av-open-form">
+          <span class="av-post-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 9.5h17M8 2.8v4M16 2.8v4M12 12.7v4.6M9.7 15h4.6"></path></svg></span>
+          <span>Post availability</span>
+        </button>
+      </div>
+    </div>
+
+    <section class="fd-sec anim" id="av-sec-now" hidden>
+      <div class="fd-sec-head">
+        <h2>Available now</h2>
+        <span class="fd-sec-n" id="av-now-count"></span>
+        <i class="fd-sec-rule" aria-hidden="true"></i>
+        <span class="fd-sec-hint">posts fade out after 30 minutes</span>
+      </div>
+      <div class="av-list" id="av-now-list"></div>
+    </section>
+    <section class="fd-sec anim" id="av-sec-today" hidden>
+      <div class="fd-sec-head">
+        <h2>Later today</h2>
+        <span class="fd-sec-n" id="av-today-count"></span>
+        <i class="fd-sec-rule" aria-hidden="true"></i>
+      </div>
+      <div class="av-list" id="av-today-list"></div>
+    </section>
+    <section class="fd-sec anim" id="av-sec-upcoming" hidden>
+      <div class="fd-sec-head">
+        <h2>Upcoming</h2>
+        <span class="fd-sec-n" id="av-upcoming-count"></span>
+        <i class="fd-sec-rule" aria-hidden="true"></i>
+      </div>
+      <div class="av-list" id="av-upcoming-list"></div>
+    </section>
+    <div class="av-empty-page anim" id="av-empty-page"></div>
+  </div>
+</main>
+
+<main id="page-rules" class="page">
+  <div class="wrap">
+
+    <div class="rules-layout">
+      <nav class="rules-toc" aria-label="Sections of this page">
+        <button type="button" class="ru-toc-btn" data-jump="r-01"><span>Getting on the board</span></button>
+        <button type="button" class="ru-toc-btn" data-jump="r-02"><span>Logging a match</span></button>
+        <button type="button" class="ru-toc-btn" data-jump="r-03"><span>Fair play</span></button>
+        <button type="button" class="ru-toc-btn" data-jump="r-04"><span>Standard rules</span></button>
+        <button type="button" class="ru-toc-btn" data-jump="r-05"><span>Corrections and questions</span></button>
+      </nav>
+      <article class="rules-doc">
+        <section class="ru-card" id="r-01">
+          <h2>Getting on the board</h2>
+
+          <ul>
+            <li><b>Five matches against three different opponents.</b> Until then you sit on the provisional list.</li>
+            <li><b>Provisional matches still count.</b> They move everyone’s ratings, they just don’t show you on the main list yet.</li>
+            <li><b>A year without a dated match takes you off the active board.</b> The record is not deleted, it returns the moment you play.</li>
+          </ul>
+        </section>
+        <section class="ru-card" id="r-02">
+          <h2>Logging a match</h2>
+
+          <ul>
+            <li>Date, only if you are reporting an earlier match</li>
+            <li>Both usernames, exactly as they appear in game</li>
+            <li>Final score</li>
+            <li>Proof: a screenshot, a replay, or both players confirming the result</li>
+          </ul>
+          <p><b>The server you played on.</b> Name it once. If you changed servers, give the score on each one.</p>
+          <p>Both players must have agreed before play that the match was for TierStats. If one player disputes the result, the player submitting it carries the burden of proof. No screenshot and no replay? Both players confirming the final score in the thread is accepted on its own.</p>
+          <pre class="rules-example">2026-11-04
+Slayer 15-9 No_Ammo
+London - screenshot</pre>
+          <div class="rules-cta">
+            <a class="btn btn-primary" href="https://tanktrouble.com/forum?threadId=475409&amp;id=1222961" target="_blank" rel="noopener noreferrer">Open the thread</a>
+          </div>
+        </section>
+        <section class="ru-card" id="r-03">
+          <h2>Fair play</h2>
+
+          <ul>
+            <li><b>One player, one account on the board.</b> Tell us which is your main and we link the rest, so every match counts on it.</li>
+            <li><b>Deliberate rating manipulation is not tolerated.</b> Repeated short-window games against the same or similar opponents to inflate ratings may be rejected. New or unproven accounts are held to a stricter standard than established players.</li>
+            <li><b>Ordinary games with whoever shows up are always fine.</b> No matter who wins.</li>
+            <li><b>Keep the thread for matches and questions.</b> No spam, no arguing scores in public when a correction is one message away, and the same respect to every player on the board.</li>
+            <li><b>A disputed result needs proof.</b> If one player denies the result and the evidence is not sufficient, it is not registered. A casual 1v1 cannot become ranked afterwards unless both players agreed beforehand.</li>
+          </ul>
+        </section>
+        <section class="ru-card" id="r-04">
+          <h2>Standard rules</h2>
+
+          <ul>
+            <li><b>At 15, you have to be two clear.</b> 15-13 is a win. 15-14 is not - the game keeps going until somebody leads by two.</li>
+            <li><b>21 is the cap.</b> If a game reaches 21 points, that is the win - even 21-20.</li>
+            <li><b>Only the winner is recorded.</b> A 100-99 game moves the rating exactly like a 15-13 one - extra points never change it.</li>
+          </ul>
+        </section>
+        <section class="ru-card" id="r-05">
+          <h2>Corrections and questions</h2>
+          <p>If a match is missing, a score is wrong, or a name is wrong, send the details through the feedback form.</p>
+          <div class="rules-cta">
+            <a class="btn btn-ghost" href="/contact/">Contact</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+
+<main id="page-about" class="page">
+  <div class="trust-main">
+    <div class="wrap">
+      <header class="page-head">
+
+        <p class="lede">TierStats tracks competitive <a href="https://tanktrouble.com/">TankTrouble</a> 1v1 matches. Anyone can browse the rankings and match archive without signing in.</p>
+      </header>
+      <div class="layout">
+        <article class="article">
+          <h2>Rankings and results</h2>
+          <p>Each recorded duel updates both players’ <a href="/method/">Glicko ratings</a>. The <a href="/rules/">rules</a> cover eligibility, verification and fair play. Ratings cannot be bought.</p>
+          <p>The <a href="/matches/">match archive</a> includes older results with no dates. Those games are processed together because their order is unknown. <a href="/corrections/">Report an incorrect result</a> with a screenshot or match link.</p>
+          <h2>Credits</h2>
+          <p>Stats4Tanks owns TierStats. Alternator and interstellar run the site. <a href="/contact/">Contact the team</a> with questions or feedback.</p>
+          <p>TierStats is independent of TankTrouble and its developers. TankTrouble and its game assets belong to their respective owners.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</main>
+<main id="page-404" class="page">
+  <div class="trust-main">
+    <div class="wrap">
+      <header class="page-head">
+        <span class="nf-code" aria-hidden="true">404</span>
+        <h2 data-rx-h1="1">Page not found</h2>
+        <p class="lede">That page does not exist. The leaderboard is still right here.</p>
+      </header>
+      <article class="article">
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/">Open the leaderboard</a>
+          <a class="btn btn-ghost" href="/cards/">Player cards</a>
+          <a class="btn btn-ghost" href="/matches/">Match archive</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap endline"><span>© TierStats · Alternator &amp; interstellar</span><a class="foot-forum" href="https://tanktrouble.com/forum?threadId=475409&amp;id=1222961" target="_blank" rel="noopener noreferrer"><span>Forum thread</span>
+          <svg class="ext-ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a><a class="foot-forum" href="https://tanktrouble.com/" target="_blank" rel="noopener noreferrer"><span>TankTrouble.com</span>
+            <svg class="ext-ico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><button data-feedback-open="">Feedback</button><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></footer>
+
+<div class="toast" id="toast"></div>
+
+    <div class="av-overlay" id="av-form-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="av-form-title">
+    <form class="av-sheet av-form av-post" id="av-form" autocomplete="off" onsubmit="return false">
+      <button type="button" class="av-x av-sheet-x" id="av-cancel" aria-label="Close">✕</button>
+      <div class="av-sheet-head av-post-head">
+        <div class="kicker">Post availability</div>
+        <h2 id="av-form-title">When are you on?</h2>
+        <p class="av-sheet-sub">Shown to everyone in their own time. You can extend or remove it later from this browser.</p>
+      </div>
+      <div class="av-post-body">
+        <div class="av-post-main">
+          <div class="form-field av-fld">
+            <label>Your player name</label>
+            <div class="av-name-wrap">
+              <input id="av-name" maxlength="40" placeholder="Alternator">
+              <span class="av-name-status" id="av-name-status" aria-hidden="true" hidden></span>
+            </div>
+            <span class="av-name-note" id="av-name-note" aria-live="polite" hidden></span>
+          </div>
+          <div class="form-field av-fld">
+            <label>Type</label>
+            <div class="av-types">
+              <label class="av-type">
+                <input type="radio" name="av-type" value="now" checked="">
+                <span class="av-type-card">
+                  <span class="av-type-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.4h6.2L11 22l8.5-11.4h-6.2L13 2Z"></path></svg></span>
+                  <span class="av-type-txt"><b>Right now</b><i>Open for the next 30 minutes</i></span>
+                </span>
+              </label>
+              <label class="av-type">
+                <input type="radio" name="av-type" value="later">
+                <span class="av-type-card">
+                  <span class="av-type-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 9.5h17M8 2.8v4M16 2.8v4"></path></svg></span>
+                  <span class="av-type-txt"><b>A set time</b><i>Pick a day and a time window</i></span>
+                </span>
+              </label>
+            </div>
+          </div>
+          <div class="form-field av-fld av-when" id="av-when-row" hidden>
+            <div class="av-when-grid">
+              <div class="form-field"><label>Date</label>
+                <button type="button" class="av-field" id="av-date-btn" aria-haspopup="dialog" aria-expanded="false">
+                  <span class="av-field-val" id="av-date-val">-</span>
+                  <svg class="av-field-ic" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"></rect><path d="M2.5 6.5h11M5.5 1.8v2.4M10.5 1.8v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
+                </button>
+              </div>
+              <div class="form-field"><label>From</label>
+                <button type="button" class="av-field" id="av-from-btn" aria-haspopup="dialog" aria-expanded="false">
+                  <span class="av-field-val" id="av-from-val">19:00</span>
+                  <svg class="av-field-ic" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 4.8V8l2.3 1.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
+                </button>
+              </div>
+              <div class="form-field"><label>Until</label>
+                <button type="button" class="av-field" id="av-until-btn" aria-haspopup="dialog" aria-expanded="false">
+                  <span class="av-field-val" id="av-until-val">21:00</span>
+                  <svg class="av-field-ic" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 4.8V8l2.3 1.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="form-field av-fld">
+            <label>Preferred server</label>
+            <div class="av-chips" id="av-servers"></div>
+          </div>
+          <div class="form-field av-fld av-zone-field">
+            <label>Time zone</label>
+            <div class="av-zone">
+              <span class="av-zone-clock" id="av-zone-clock">--:--</span>
+              <span class="av-zone-txt">
+                <span class="av-zone-name" id="av-zone-name">-</span>
+                <span class="av-zone-note">Read from this device - every time on the board is shown in it.</span>
+              </span>
+            </div>
+          </div>
+        </div>
+        <aside class="av-sum-card" aria-label="Post preview">
+          <div class="av-sum-top">
+            <span class="av-sum-kicker"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.6"></circle></svg><span>Post preview</span></span>
+            <span class="av-sum-badge" id="av-sum-badge">Right now</span>
+          </div>
+          <div class="av-sum-stage">
+            <span class="av-sum-crest" id="av-sum-crest" aria-hidden="true"></span>
+            <canvas id="av-sum-surface" aria-hidden="true"></canvas>
+          </div>
+          <div class="av-sum-name" id="av-sum-name">-</div>
+          <div class="av-sum-rows" aria-live="polite">
+            <div class="av-sum-row"><span>When</span><b id="av-sum-when">-</b></div>
+            <div class="av-sum-row"><span>Time zone</span><b id="av-sum-zone">-</b></div>
+            <div class="av-sum-row"><span>Server</span><b id="av-sum-where">-</b></div>
+          </div>
+          <p class="av-sum-note">Everyone sees this in their own time zone.</p>
+        </aside>
+      </div>
+      <div class="av-error" id="av-error" role="alert" hidden></div>
+      <div class="av-form-foot">
+        <p class="form-note">You can extend or delete your own post from this browser.</p>
+        <button class="btn btn-primary av-submit" id="av-submit"><span class="lbl">Post</span><span class="spin" aria-hidden="true"></span></button>
+      </div>
+    </form>
+    </div>
+
+    <div class="av-overlay" id="av-verify-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="av-v-title">
+    <form class="av-sheet av-sheet-verify av-verify av-form" id="av-verify" autocomplete="off" onsubmit="return false">
+      <button type="button" class="av-x av-sheet-x" id="av-v-close" aria-label="Close">✕</button>
+      <div class="av-sheet-head av-v-head">
+        <div class="av-v-kickrow">
+          <div class="kicker">Verified owner</div>
+          <span class="av-v-chip" id="av-v-chip" hidden></span>
+        </div>
+        <h2 id="av-v-title">Verify your account</h2>
+        <p class="av-sheet-sub" id="av-v-sub">Prove a name is yours with the exact paint and turret accessory we ask for - a one-time check. After that, only you can post availability under that name.</p>
+      </div>
+      <ol class="av-v-steps" id="av-v-steps" aria-hidden="true">
+        <li data-vstep="1" class="on"><span class="n">1</span><span>Name</span></li>
+        <li data-vstep="2"><span class="n">2</span><span>In-game check</span></li>
+        <li data-vstep="3"><span class="n">3</span><span>Verified</span></li>
+      </ol>
+      <div id="av-v-body"></div>
+    </form>
+    </div>
+
+<button class="to-top" id="to-top" aria-label="Back to top" data-tip="Back to top">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 12.5l6-6 6 6M6 18.5l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+<script src="/labels.js?v=20261223040601" defer></script>
+
+<script src="data.js?v=20261223040601" defer></script>
+<script src="log.js?v=20261223040601" defer></script>
+<script src="tanks.js?v=20261223040601" defer></script>
+<script src="tankrender.js?v=20261223040601" defer></script>
+<script src="cards.js?v=20261223040601" defer></script>
+<script src="tourneys.js?v=20261223040601" defer></script>
+<script src="app.js?v=20261223040601" defer></script>
+<script src="route_extras.js?v=20261223040601" defer></script>
+<script src="method.js?v=20261223040601" defer></script>
+<script src="rankmove.js?v=20261223040601" defer></script>
+<script>
+/* Offline board + fast repeat visits.
+   The version number is this page's own asset stamp, so every publish is a new
+   cache and an old build can never be served to anybody. The worker itself
+   fetches the sheet data over the network first, so the numbers on screen are
+   always current - the cache is only what you see when you have no connection. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var local = /^(https?:)?\/\/(localhost|127\.0\.0\.1)(:|$)/.test(location.href);
+  if (location.protocol !== 'https:' && !local) return;
+  var s = (document.querySelector('script[src*="app.js"]') || {}).src || '';
+  /* the stamp is read with a pattern, not a literal, because the publisher's
+     stamp pass rewrites the literal sequence
+     and would leave this split matching nothing */
+  var v = ((s.match(/[?&]v=([^&]+)/) || [])[1] || 'dev').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32);
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js?sv=' + v, { scope: '/' }).catch(function () {
+      /* a blocked or unavailable worker must never break the site */
+    });
+  });
+  /* a visitor who leaves the tab open and comes back the next day gets the
+     current build without a manual refresh */
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update(); }).catch(function () {});
+  });
+})();
+</script>
+<script>
+/* Retire the boot skeleton only when a real page exists, so a stalled script
+   can never leave the visitor on an empty screen. */
+(function(){var n=0;function ready(){var p=document.querySelector('.page.active');return !!p&&(p.id==='page-home'?!!document.querySelector("#lb-body[data-sig]"):(p.textContent||'').trim().length>80)}function ok(){var s=document.getElementById('boot-skel');if(ready()){document.documentElement.classList.add('ts-ready');if(s&&s.parentNode)s.parentNode.removeChild(s);return}if(++n<40)setTimeout(ok,100);else{if(!document.querySelector('.page.active')){var h=document.getElementById('page-home');if(h)h.classList.add('active')}document.documentElement.classList.add('ts-ready');if(s&&s.parentNode)s.parentNode.removeChild(s)}}window.addEventListener('load',ok);document.addEventListener('DOMContentLoaded',ok);if(document.readyState==='complete')ok()})();
+</script>
+<script src="identity.js?v=20261223040601"></script>
+<script src="community.js?v=20261223040601"></script>
+<script src="console-admin.js?v=20261223040601"></script>
+<script src="/season.js?v=20261223040601" defer></script>
+
+</div><script src="/competition.js?v=20261223040601" defer></script></body></html>
