@@ -119,3 +119,11 @@ body #full-rankings .ts-select-sort{display:inline-block}
 .ts-select-sort .ts-select-btn{min-height:38px;padding:0 10px;font-size:13px}
 .ts-select-sort .ts-select-menu{left:auto;right:0}
 }
+
+/* honours board polish */
+body .sx-board-top .sx-board-rank{width:24px;height:24px;border-radius:5px;border:1px solid var(--line-strong);background:#ffffff0a;color:var(--soft);font:700 10px var(--font-mono);letter-spacing:0}
+body .sx-board-top .sx-board-rank::before,body .sx-board-top .sx-board-rank::after{display:none!important}
+body .sx-board-cols .sx-board-rows+.sx-board-rows{align-self:start}
+body .sx-board-podium{display:flex!important;flex-direction:column}
+body .sx-board-podium .sx-board-rows{flex:1}
+body .sx-board-podium .sx-board-row{flex:1}
