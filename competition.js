@@ -117,6 +117,7 @@
       const name = el.querySelector(".player-name")?.textContent.trim();
       const actions = el.querySelector(".pv-actions");
       if (name && actions) {
+        actions.querySelectorAll(".pv-compare").forEach((x) => x.remove());
         const a = document.createElement("a");
         a.href = "/compare/" + encodeURIComponent(name) + "/";
         a.textContent = "Compare";

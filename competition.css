@@ -12,7 +12,7 @@ body .p-alt{display:flex;flex-wrap:wrap;align-items:center;gap:7px;white-space:n
 body .p-alt .alt-chip{max-width:100%}
 body #st-season-state{color:var(--soft)!important}
 body #st-season-state::before{content:none!important}
-body .sx-season-history{overflow:visible!important}
+body .sx-season-history{overflow:visible!important;margin-top:18px}
 body .sx-season-history summary{line-height:1.35;padding:2px 0}
 body .deck-cards>.pcard-wrap{content-visibility:auto;contain-intrinsic-size:auto 462px}
 body .deck-cards>.pcard-wrap:hover,body .deck-cards>.pcard-wrap:focus-within{content-visibility:visible}
@@ -20,7 +20,7 @@ body .deck-cards>.pcard-wrap:hover,body .deck-cards>.pcard-wrap:focus-within{con
 @media (max-width:560px){body .deck-cards>.pcard-wrap{contain-intrinsic-size:auto 550px}}
 
 /* compact season panel */
-body .season-line .st-season-panel{position:relative;min-width:0;flex:0 1 auto;padding:6px 10px 7px;border:1px solid var(--line-strong);border-radius:6px;background:radial-gradient(120% 130% at 100% 0%,rgba(255,176,32,.08),transparent 58%),linear-gradient(180deg,rgba(26,35,48,.78),var(--panel));box-shadow:inset 0 1px rgba(255,255,255,.03)}
+body .season-line .st-season-panel{position:relative;min-width:0;flex:0 1 auto;order:2;margin-left:auto;padding:6px 10px 7px;border:1px solid var(--line-strong);border-radius:6px;background:radial-gradient(120% 130% at 100% 0%,rgba(255,176,32,.08),transparent 58%),linear-gradient(180deg,rgba(26,35,48,.78),var(--panel));box-shadow:inset 0 1px rgba(255,255,255,.03)}
 body .season-line .st-season-panel-top{display:flex;align-items:center;gap:6px;min-width:0}
 body .season-line .st-season-k{font-family:var(--font-mono);font-size:7.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer);flex:none}
 body .season-line .st-season-select-wrap{position:relative;display:inline-flex;align-items:center;flex:none}
@@ -33,11 +33,18 @@ body .season-line .st-season-panel-body{display:flex;align-items:center;gap:8px;
 body .season-line .st-season-panel .st-season-badge{width:38px;height:42px;flex:none}
 body .season-line .st-season-panel .st-season-badge .tsb-year{font-size:36px;letter-spacing:-.5px}
 body .season-line .st-season-panel-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
+body .season-line .lb-meta{order:3;margin-left:0}
 body .season-line .st-season-dates{font-size:10.5px;line-height:1.35;color:var(--dim);white-space:nowrap}
 body .season-line #st-mast-metrics{font-family:var(--font-mono)!important;font-size:8.5px!important;font-weight:600!important;letter-spacing:.02em!important;line-height:1.4!important;color:var(--dimmer)!important;white-space:nowrap}
 @media (max-width:760px){
 body .season-line{grid-template-columns:1fr auto!important}
 body .season-line h1{grid-column:1;grid-row:1}
 body .season-line .lb-meta{grid-column:2;grid-row:1;justify-self:end;margin-left:0}
-body .season-line .st-season-panel{grid-column:1/-1;grid-row:2;justify-self:stretch}
+body .season-line .st-season-panel{grid-column:1/-1;grid-row:2;justify-self:stretch;margin-left:0}
 }
+
+/* profile actions + account details spacing */
+body .account-info .pv-meta-inline{padding-bottom:14px!important}
+body .pv-actions .pc-share.pv-share{flex:1 1 0%!important;display:grid!important;place-items:center!important;font:600 13px Inter,Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:var(--amber)!important;background:#1d2837!important;border:1px solid #394555!important;border-radius:4px!important;padding:8px!important;height:auto!important;min-height:34px!important;gap:0!important}
+body .pv-actions .pc-share.pv-share .pc-ico{display:none!important}
+body .pv-actions:has(.profile-compare) .pv-compare{display:none!important}
