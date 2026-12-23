@@ -1,2 +1,196 @@
 /*! TierStats (c) 2026 Stats4Tanks. All rights reserved. */
-(()=>{const e=[["Players",{players:"Directory",compare:"Compare"}],["Matches",{matches:"Archive",analytics:"Analytics"}],["About",{about:"Overview",method:"Rating system",rules:"Rules",faq:"FAQ",contact:"Contact"}]],t=document.querySelector("#main"),a=document.createElement("div");a.className="section-line wrap",t.before(a);for(const e of document.querySelectorAll('.nav a[href="/cards/"], .mnav a[href="/cards/"]'))e.addEventListener("click",e=>{e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||document.querySelector('[data-deck-view="cards"][aria-pressed="false"]')?.click()});let n;window.syncNavigation=()=>{const t=function(){const[e,t]=(location.hash.startsWith("#/")?location.hash.slice(1):location.pathname).split("/").slice(1);return{corrections:"contact",roster:"players",player:t?"profile":"players",card:"cards",records:"seasons"}[e]??e}(),r=e.find(([,e])=>Object.hasOwn(e,t)),o=r?Object.keys(r[1])[0]:"profile"===t?"players":t;for(const e of document.querySelectorAll(".nav a,.mnav a,.nav-cta")){const t=e.pathname.split("/")[1]===o;e.classList.toggle("active",t),t?e.setAttribute("aria-current","page"):e.removeAttribute("aria-current")}if(n!==t&&(n=t,a.replaceChildren(),a.hidden=!r,r)){const[e,n]=r,o=document.createElement("h1");o.textContent=e;const c=document.createElement("nav");c.setAttribute("aria-label",e);for(const[e,a]of Object.entries(n)){const n=document.createElement("a");n.href="/"+e+"/",n.textContent=a,e===t&&n.setAttribute("aria-current","page"),c.append(n)}a.append(o,c);const s=c.querySelector("[aria-current]");s&&(c.scrollLeft=s.offsetLeft-c.offsetLeft-40)}};const r=(e,t)=>{const a=document.querySelector(e);a&&!a.dataset.arranged&&(a.dataset.arranged="1",t(a))},o=(e,t)=>e.querySelectorAll(t).forEach(e=>e.remove());function c(){window.syncNavigation(),r(".season-line",e=>{const t=document.querySelector("#full-rankings .lb-meta");if(t){const a=t.closest(".section-head");e.append(t),a.remove()}}),r(".player-hero",e=>{const t=e.querySelector(".pv-details"),a=document.querySelector("#page-player .pv-lower");if(!a)return;const n=document.createElement("details");n.className="account-info",n.innerHTML="<summary>Account and server details</summary>";const r=e.querySelector(".pv-ident .pv-meta");r&&n.append(r),t&&n.append(t),n.children.length>1&&a.after(n);const c=a.querySelector(".rh-panel");if(c?.classList.contains("rh-empty")){const e=document.createElement("p");e.className="chart-note",e.textContent="Rating history requires enough dated matches.",c.replaceWith(e)}else c&&o(c,".rh-kicker,.rh-stat:nth-child(-n+2)");const s=e.querySelector(".player-name")?.textContent.trim(),l=e.querySelector(".pv-actions");if(s&&l){const e=document.createElement("a");e.href="/compare/"+encodeURIComponent(s)+"/",e.textContent="Compare",e.className="profile-compare",l.append(e)}}),r(".cmp-page",e=>{o(e,".cmp-duel-mid,.cmp-head-main,.cmp-head-meta,.cmp-verdict-note,.cmp-panel-k");const t=e.querySelector("#cmp-copy");t&&e.querySelector(".cmp-toolbar")?.append(t),o(e,".cmp-head")}),r("#rx-impact",e=>o(e,".rx-impact-lede,.rx-impact-note,.rx-seal,.rx-odds")),r("#rx-field",e=>o(e,".rx-kicker,.rx-field-note")),r(".sx-wrap",e=>{const t=e.classList.contains("sx-hub"),a=location.pathname.split("/")[2],n=window.LB_DATA?.generated?.split("-")[0];if(t){const t=document.createElement("div");if(t.className="season-index",t.innerHTML='<h1>Seasons</h1><a href="/records/">Record book</a>',/^\d{4}$/.test(n)){const e=document.createElement("a");e.href="/seasons/"+n+"/honours/",e.textContent=n+" honours",t.querySelector("a").before(e)}e.prepend(t)}if(o(e,".sx-back,.sx-kicker,.sx-deck,.sx-block-head .sx-sub,.sx-next-note"),!e.querySelector(".sx-tabs")&&!t){const t=document.createElement("a");t.href="/seasons/",t.textContent="← All seasons",t.className="return-link",e.prepend(t)}a&&e.querySelector(".sx-mast")&&o(e,".sx-mast");const r=e.querySelector(".sx-board-podium .sx-board-row");r&&e.querySelector(".sx-champ-card")&&r.remove();const c=e.querySelector(".sx-board-podium h3");c&&r&&(c.textContent="Other podium finishes"),o(e,".sx-board-sub")}),r(".sx-sh-head",e=>{o(e,".sx-sub");const t=e.parentElement.querySelector(".sx-sh-list");if(!t)return;const a=document.createElement("details");a.innerHTML="<summary>Seasons and achievements</summary>",e.before(a);const n=e.querySelector("a");a.append(t),n&&a.append(n),e.remove()}),r(".trn-gate",e=>{document.querySelector("#av-verify-strip:not([hidden])")&&e.remove()})}let s=!1;function l(){s||(s=!0,requestAnimationFrame(()=>{s=!1,c()}))}new MutationObserver(l).observe(t,{childList:!0,subtree:!0});for(const e of["popstate","hashchange","pageshow"])window.addEventListener(e,l);c(),"/analytics/"===location.pathname&&"#method-lab"===location.hash&&location.replace("/method/#method-lab"),"#method-lab"===location.hash&&requestAnimationFrame(()=>document.getElementById("method-lab")?.scrollIntoView())})();
+(() => {
+  const SECTIONS = [
+    ["Players", { players: "Directory", compare: "Compare" }],
+    ["Matches", { matches: "Archive", analytics: "Analytics" }],
+    ["About", { about: "Overview", method: "Rating system", rules: "Rules", faq: "FAQ", contact: "Contact" }],
+    ["Player Cards", {}, "cards"],
+  ];
+  const ALIAS = { corrections: "contact", roster: "players", card: "cards", records: "seasons" };
+  const NAV_ALIAS = { profile: "players", share: "", privacy: "about", terms: "about" };
+  const main = document.querySelector("#main");
+  let line = document.querySelector(".section-line");
+  if (!line) {
+    line = document.createElement("div");
+    line.className = "section-line wrap";
+    main.before(line);
+  }
+  for (const a of document.querySelectorAll('.nav a[href="/cards/"], .mnav a[href="/cards/"]')) {
+    a.addEventListener("click", (ev) => {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+      document.querySelector('[data-deck-view="cards"][aria-pressed="false"]')?.click();
+    });
+  }
+  let lastKey;
+  let deckAuto = false;
+  window.syncNavigation = () => {
+    const parts = (location.hash.startsWith("#/") ? location.hash.slice(1) : location.pathname).split("/").slice(1);
+    const raw = parts[0];
+    const key = raw === "player" ? (parts[1] ? "profile" : "players") : (ALIAS[raw] ?? raw);
+    const section = SECTIONS.find(([, tabs, match]) => Object.hasOwn(tabs, key) || match === key);
+    const navKey = section ? (Object.keys(section[1])[0] || section[2] || key) : (NAV_ALIAS[key] ?? key);
+    for (const a of document.querySelectorAll(".nav a,.mnav a,.nav-cta")) {
+      const on = a.pathname.split("/")[1] === navKey;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    }
+    if (key !== "cards") deckAuto = false;
+    if (lastKey !== key) {
+      lastKey = key;
+      line.replaceChildren();
+      line.hidden = !section;
+      if (section) {
+        const [title, tabs] = section;
+        const h1 = document.createElement("h1");
+        h1.textContent = title;
+        line.append(h1);
+        const names = Object.entries(tabs);
+        if (names.length) {
+          const nav = document.createElement("nav");
+          nav.setAttribute("aria-label", title);
+          for (const [slug, label] of names) {
+            const a = document.createElement("a");
+            a.href = "/" + slug + "/";
+            a.textContent = label;
+            if (slug === key) a.setAttribute("aria-current", "page");
+            nav.append(a);
+          }
+          line.append(nav);
+          const cur = nav.querySelector("[aria-current]");
+          if (cur) nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - 40;
+        }
+      }
+    }
+  };
+  const r = (sel, fn) => {
+    const el = document.querySelector(sel);
+    if (el && !el.dataset.arranged) {
+      el.dataset.arranged = "1";
+      fn(el);
+    }
+  };
+  const o = (el, sel) => el.querySelectorAll(sel).forEach((x) => x.remove());
+  function c() {
+    window.syncNavigation();
+    const st = document.querySelector("#st-season-state span");
+    if (st) {
+      const txt = st.textContent.trim();
+      if (txt === "In season") st.textContent = "Ends 31 Dec";
+      else if (txt === "Preseason") st.textContent = "Starts 1 Jan";
+    }
+    if (!deckAuto && location.pathname.replace(/\/+$/, "") === "/cards" && window.innerWidth <= 700) {
+      const btn = document.querySelector('[data-deck-view="list"][aria-pressed="false"]');
+      if (btn) {
+        deckAuto = true;
+        btn.click();
+      }
+    }
+    r(".season-line", (el) => {
+      const meta = document.querySelector("#full-rankings .lb-meta");
+      if (meta) {
+        const head = meta.closest(".section-head");
+        el.append(meta);
+        head.remove();
+      }
+    });
+    r(".player-hero", (el) => {
+      const details = el.querySelector(".pv-details");
+      const lower = document.querySelector("#page-player .pv-lower");
+      if (!lower) return;
+      const box = document.createElement("details");
+      box.className = "account-info";
+      box.innerHTML = "<summary>Account and server details</summary>";
+      const meta = el.querySelector(".pv-ident .pv-meta");
+      if (meta) box.append(meta);
+      if (details) box.append(details);
+      if (box.children.length > 1) lower.after(box);
+      const panel = lower.querySelector(".rh-panel");
+      if (panel?.classList.contains("rh-empty")) {
+        const note = document.createElement("p");
+        note.className = "chart-note";
+        note.textContent = "Rating history requires enough dated matches.";
+        panel.replaceWith(note);
+      } else if (panel) {
+        o(panel, ".rh-kicker,.rh-stat:nth-child(-n+2)");
+      }
+      const name = el.querySelector(".player-name")?.textContent.trim();
+      const actions = el.querySelector(".pv-actions");
+      if (name && actions) {
+        const a = document.createElement("a");
+        a.href = "/compare/" + encodeURIComponent(name) + "/";
+        a.textContent = "Compare";
+        a.className = "profile-compare";
+        actions.append(a);
+      }
+    });
+    r(".cmp-page", (el) => {
+      o(el, ".cmp-duel-mid,.cmp-head-main,.cmp-head-meta,.cmp-verdict-note,.cmp-panel-k");
+      const copy = el.querySelector("#cmp-copy");
+      if (copy) el.querySelector(".cmp-toolbar")?.append(copy);
+      o(el, ".cmp-head");
+    });
+    r("#rx-impact", (el) => o(el, ".rx-impact-lede,.rx-impact-note,.rx-seal,.rx-odds"));
+    r("#rx-field", (el) => o(el, ".rx-kicker,.rx-field-note"));
+    r(".sx-wrap", (el) => {
+      const hub = el.classList.contains("sx-hub");
+      const year = location.pathname.split("/")[2];
+      const cur = window.LB_DATA?.generated?.split("-")[0];
+      if (hub) {
+        const idx = document.createElement("div");
+        idx.className = "season-index";
+        idx.innerHTML = '<h1>Seasons</h1><a href="/records/">Record book</a>';
+        if (/^\d{4}$/.test(cur)) {
+          const a = document.createElement("a");
+          a.href = "/seasons/" + cur + "/honours/";
+          a.textContent = cur + " honours";
+          idx.querySelector("a").before(a);
+        }
+        el.prepend(idx);
+      }
+      o(el, ".sx-back,.sx-kicker,.sx-deck,.sx-block-head .sx-sub,.sx-next-note");
+      if (!el.querySelector(".sx-tabs") && !hub) {
+        const a = document.createElement("a");
+        a.href = "/seasons/";
+        a.textContent = "← All seasons";
+        a.className = "return-link";
+        el.prepend(a);
+      }
+      if (year && el.querySelector(".sx-mast")) o(el, ".sx-mast");
+      const row = el.querySelector(".sx-board-podium .sx-board-row");
+      if (row && el.querySelector(".sx-champ-card")) row.remove();
+      const h3 = el.querySelector(".sx-board-podium h3");
+      if (h3 && row) h3.textContent = "Other podium finishes";
+      o(el, ".sx-board-sub");
+    });
+    r(".sx-sh-head", (el) => {
+      o(el, ".sx-sub");
+      const list = el.parentElement.querySelector(".sx-sh-list");
+      if (!list) return;
+      const box = document.createElement("details");
+      box.innerHTML = "<summary>Seasons and achievements</summary>";
+      el.before(box);
+      const link = el.querySelector("a");
+      box.append(list);
+      if (link) box.append(link);
+      el.remove();
+    });
+    r(".trn-gate", (el) => {
+      if (document.querySelector("#av-verify-strip:not([hidden])")) el.remove();
+    });
+  }
+  let queued = false;
+  function l() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      c();
+    });
+  }
+  new MutationObserver(l).observe(main, { childList: true, subtree: true });
+  for (const ev of ["popstate", "hashchange", "pageshow"]) window.addEventListener(ev, l);
+  c();
+  if (location.pathname === "/analytics/" && location.hash === "#method-lab") location.replace("/method/#method-lab");
+  if (location.hash === "#method-lab") requestAnimationFrame(() => document.getElementById("method-lab")?.scrollIntoView());
+})();
