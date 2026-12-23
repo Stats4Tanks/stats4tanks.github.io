@@ -127,3 +127,15 @@ body .sx-board-cols .sx-board-rows+.sx-board-rows{align-self:start}
 body .sx-board-podium{display:flex!important;flex-direction:column}
 body .sx-board-podium .sx-board-rows{flex:1}
 body .sx-board-podium .sx-board-row{flex:1}
+
+/* bigger page titles */
+body .fd-head h2,body .sx-title,body :is(.section-line,.season-line,.season-index,.page-head,.fd-head,.sx-hero,.rules-head) h1{font-size:34px!important;letter-spacing:-1px!important}
+@media (max-width:760px){
+body .sx-title,body :is(.section-line,.season-line,.season-index,.page-head,.fd-head,.sx-hero) h1{font-size:26px!important}
+}
+
+/* seasons hub header links */
+body .season-index{gap:10px!important;flex-wrap:wrap}
+body .season-index h1{margin-right:auto!important}
+body .season-index>a{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid var(--edge);border-radius:4px;background:var(--panel);color:var(--soft);font:600 13px Inter,Arial,sans-serif;text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+body .season-index>a:hover{border-color:var(--amber);color:var(--amber);background:#1a2433}
