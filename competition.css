@@ -139,3 +139,12 @@ body .season-index{gap:10px!important;flex-wrap:wrap}
 body .season-index h1{margin-right:auto!important}
 body .season-index>a{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid var(--edge);border-radius:4px;background:var(--panel);color:var(--soft);font:600 13px Inter,Arial,sans-serif;text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
 body .season-index>a:hover{border-color:var(--amber);color:var(--amber);background:#1a2433}
+
+/* home header: season panel joins the right-side controls */
+body .season-line{align-items:center}
+body .season-line h1{margin-top:0}
+body .season-line .st-season-panel{order:2;margin-left:auto}
+body .season-line .lb-meta{order:3;margin-left:0}
+@media (max-width:760px){
+body .season-line .st-season-panel{margin-left:0}
+}
