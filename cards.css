@@ -2134,7 +2134,7 @@ html:not(.is-scrolling) .pcard-v2 .pcard:hover .pc-flip-cue {
   opacity: 0.8;
 }
 .pcb-head .pcb-meta > * + :before {
-  content: "·";
+  content: "|";
   margin-right: 5px;
   color: var(--dimmer);
 }

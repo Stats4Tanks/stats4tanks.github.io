@@ -179,7 +179,193 @@
     r(".trn-gate", (el) => {
       if (document.querySelector("#av-verify-strip:not([hidden])")) el.remove();
     });
+    arrangeArchive();
+    enhanceSelects();
   }
+  const closeMenus = () => {
+    document.querySelectorAll(".ts-select.open").forEach((w) => {
+      w.classList.remove("open");
+      w.querySelector(".ts-select-btn")?.setAttribute("aria-expanded", "false");
+      const m = w.querySelector(".ts-select-menu");
+      if (m) m.hidden = true;
+    });
+    document.querySelectorAll("details.archive-options[open]").forEach((d) => {
+      d.open = false;
+    });
+  };
+  document.addEventListener("click", (ev) => {
+    document.querySelectorAll(".ts-select.open").forEach((w) => {
+      if (!w.contains(ev.target)) {
+        w.classList.remove("open");
+        w.querySelector(".ts-select-btn")?.setAttribute("aria-expanded", "false");
+        const m = w.querySelector(".ts-select-menu");
+        if (m) m.hidden = true;
+      }
+    });
+    document.querySelectorAll("details.archive-options[open]").forEach((d) => {
+      if (!d.contains(ev.target)) d.open = false;
+    });
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape") return;
+    document.querySelectorAll(".ts-select.open").forEach((w) => {
+      w.classList.remove("open");
+      const b = w.querySelector(".ts-select-btn");
+      b?.setAttribute("aria-expanded", "false");
+      const m = w.querySelector(".ts-select-menu");
+      if (m) m.hidden = true;
+      b?.focus();
+    });
+    document.querySelectorAll("details.archive-options[open]").forEach((d) => {
+      d.open = false;
+      d.querySelector("summary")?.focus();
+    });
+  });
+  const arrangeArchive = () => {
+    document.querySelectorAll("details.archive-options").forEach((d) => {
+      if (d.dataset.arranged) return;
+      d.dataset.arranged = "1";
+      const panel = document.createElement("div");
+      panel.className = "archive-panel";
+      [...d.children].forEach((ch) => {
+        if (ch.tagName !== "SUMMARY") panel.append(ch);
+      });
+      d.append(panel);
+      d.addEventListener("click", (ev) => {
+        if (ev.target.closest(".gm-index-item")) d.open = false;
+      });
+    });
+  };
+  const enhanceSelect = (sel) => {
+    if (!sel || sel.dataset.tsSelect) return;
+    sel.dataset.tsSelect = "1";
+    sel.classList.add("ts-select-native");
+    sel.setAttribute("tabindex", "-1");
+    sel.setAttribute("aria-hidden", "true");
+    const wrap = document.createElement("div");
+    wrap.className = "ts-select" + (sel.classList.contains("sort-compact") ? " ts-select-sort" : "");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ts-select-btn";
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    const aria = sel.getAttribute("aria-label");
+    if (aria) btn.setAttribute("aria-label", aria);
+    const label = document.createElement("span");
+    label.className = "ts-select-label";
+    const chev = document.createElement("span");
+    chev.className = "ts-select-chev";
+    chev.setAttribute("aria-hidden", "true");
+    chev.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>';
+    btn.append(label, chev);
+    const menu = document.createElement("div");
+    menu.className = "ts-select-menu";
+    menu.setAttribute("role", "listbox");
+    menu.hidden = true;
+    if (aria) menu.setAttribute("aria-label", aria);
+    const opts = [...sel.options].map((o) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ts-select-opt";
+      b.setAttribute("role", "option");
+      b.dataset.value = o.value;
+      b.textContent = o.textContent;
+      b.addEventListener("click", () => choose(o.value));
+      menu.append(b);
+      return b;
+    });
+    wrap.append(btn, menu);
+    sel.after(wrap);
+    let active = -1;
+    const sync = () => {
+      const cur = sel.options[sel.selectedIndex];
+      label.textContent = cur ? cur.textContent : "";
+      opts.forEach((b) => {
+        const on = b.dataset.value === sel.value;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+    };
+    const highlight = () => {
+      opts.forEach((b, i) => b.classList.toggle("hover", i === active));
+      if (active >= 0) opts[active].scrollIntoView({ block: "nearest" });
+    };
+    const close = () => {
+      wrap.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+      menu.hidden = true;
+      active = -1;
+      opts.forEach((b) => b.classList.remove("hover"));
+    };
+    const open = () => {
+      closeMenus();
+      wrap.classList.add("open");
+      btn.setAttribute("aria-expanded", "true");
+      menu.hidden = false;
+      sync();
+      active = Math.max(0, opts.findIndex((b) => b.classList.contains("on")));
+      highlight();
+    };
+    const choose = (v) => {
+      if (sel.value !== v) {
+        sel.value = v;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      sync();
+      close();
+      btn.focus();
+    };
+    btn.addEventListener("click", () => (wrap.classList.contains("open") ? close() : open()));
+    btn.addEventListener("keydown", (ev) => {
+      if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+        ev.preventDefault();
+        if (!wrap.classList.contains("open")) open();
+        else {
+          active = (active + (ev.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
+          highlight();
+        }
+      }
+    });
+    menu.addEventListener("keydown", (ev) => {
+      if (ev.key === "ArrowDown") {
+        ev.preventDefault();
+        active = (active + 1) % opts.length;
+        highlight();
+      } else if (ev.key === "ArrowUp") {
+        ev.preventDefault();
+        active = (active - 1 + opts.length) % opts.length;
+        highlight();
+      } else if (ev.key === "Home") {
+        ev.preventDefault();
+        active = 0;
+        highlight();
+      } else if (ev.key === "End") {
+        ev.preventDefault();
+        active = opts.length - 1;
+        highlight();
+      } else if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        if (active >= 0) choose(opts[active].dataset.value);
+      } else if (ev.key === "Tab") {
+        close();
+      }
+    });
+    const proto = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+    Object.defineProperty(sel, "value", {
+      configurable: true,
+      get() {
+        return proto.get.call(this);
+      },
+      set(v) {
+        proto.set.call(this, v);
+        sync();
+      },
+    });
+    sync();
+  };
+  const enhanceSelects = () => {
+    document.querySelectorAll("select:not([hidden]):not(.ts-select-native)").forEach(enhanceSelect);
+  };
   let queued = false;
   function l() {
     if (queued) return;
