@@ -320,10 +320,6 @@
       "name": "RareMiniGoat",
       "alts": []
     },
-    "18108574": {
-      "name": "ffgr",
-      "alts": []
-    },
     "18416713": {
       "name": "Devote",
       "alts": [
@@ -606,6 +602,10 @@
     "22757188": {
       "name": "Master_T-54",
       "alts": []
+    },
+    "23041909": {
+      "name": "ffgr",
+      "alts": []
     }
   },
   "names": {
@@ -689,7 +689,7 @@
     "Fakiri": "9632404",
     "Feed": "4501113",
     "Fennec": "14769379",
-    "ffgr": "18108574",
+    "ffgr": "23041909",
     "Fishy": "20549294",
     "FlappyBetaPhoenix": "10008978",
     "Flick": "21443824",
