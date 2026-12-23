@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "note": "Every name TierStats knows, resolved to the TankTrouble player id of the account the player is tracked under. Names not listed here are already the tracked name. Lookups are case-insensitive.",
   "players": {
     "412585": {
@@ -308,7 +308,8 @@
       "name": "Atomic",
       "alts": [
         "Assassine",
-        "Jr_SILENT"
+        "Jr_SILENT",
+        "Kaiser"
       ]
     },
     "17953682": {
@@ -729,6 +730,7 @@
     "k": "17120874",
     "Kaag": "5134622",
     "Kage": "2727322",
+    "Kaiser": "17629928",
     "KaneKalon": "21673346",
     "Killermax": "21528366",
     "KingJJ15": "18717887",
