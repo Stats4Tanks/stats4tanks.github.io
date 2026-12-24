@@ -11,7 +11,7 @@ import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { join } from "node:path";
 
 const SITE = "https://stats4tanks.github.io";
-const OG_DEFAULT = SITE + "/share/tierstats-og-v3.png";
+const OG_DEFAULT = SITE + "/share/tierstats-og-v4.png";
 const OG_DIR = join("/", "share", "players");
 
 function esc(v) {
