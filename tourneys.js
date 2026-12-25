@@ -6,11 +6,11 @@
         <span class="trn-duel-sn">${s(e.a)}</span>${m(d||p)}<span class="trn-duel-sn">${s(e.b)}</span>
       </div>`:"",y="",b="";return e.winner?(y="done",b=`${u("tour.won")}, ${e.winner}`):c&&"declined"===c.status&&i<2?(y="bad",b=u("tour.reviewDeclined")):f&&!v?(y="bad",b=u("tour.scoreDisagree")):c&&"pending"===c.status?(y="pending",b=u("tour.reviewPending")):2===i?(y="pending",b=u("tour.reviewPending")):1===i?(y="pending",b=r?u(a?"tour.scoreWaiting":"tour.scoreOppReported",{name:o}):u("tour.scoreOne")):(y="",b=""),`<div class="trn-duel${e.winner?" is-done":""}${r?" is-mine":""}${c&&"pending"===c.status?" is-review":""}${c&&"declined"===c.status?" is-declined":""}" data-tr-card="duel:${s(e.id)}">
       <div class="trn-duel-top">
-        <span class="trn-ch-type">${s(t||u("tour.notifDuel"))}</span>
         <div class="trn-duel-main">
           <span class="trn-duel-p${e.winner===e.a?" win":""}">${s(e.a)}</span>
           <span class="trn-duel-vs">vs</span>
           <span class="trn-duel-p${e.winner===e.b?" win":""}">${s(e.b)}</span>
+          <span class="trn-ch-type">${s(t||u("tour.notifDuel"))}</span>
         </div>
         <span class="trn-status server">${s(e.servers.join(" / "))}</span>
       </div>
