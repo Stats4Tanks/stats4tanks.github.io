@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-27",
   "note": "Every name TierStats knows, resolved to the TankTrouble player id of the account the player is tracked under. Names not listed here are already the tracked name. Lookups are case-insensitive.",
   "players": {
     "412585": {
@@ -179,8 +179,7 @@
       "alts": [
         "Cocanc_exe",
         "dustyrubbercheese",
-        "UnrecognisedNA",
-        "Synapse"
+        "UnrecognisedNA"
       ]
     },
     "10796324": {
@@ -417,7 +416,8 @@
     "20666777": {
       "name": "Invincible",
       "alts": [
-        "NotInvincible"
+        "NotInvincible",
+        "Kill_me_fast"
       ]
     },
     "20693159": {
@@ -732,6 +732,7 @@
     "Kage": "2727322",
     "Kaiser": "17629928",
     "KaneKalon": "21673346",
+    "Kill_me_fast": "20666777",
     "Killermax": "21528366",
     "KingJJ15": "18717887",
     "KitKat14": "17089744",
@@ -829,7 +830,6 @@
     "striker": "11176911",
     "Striker": "11176911",
     "Striker1": "11176911",
-    "Synapse": "10794529",
     "TankDestroyah52": "8502796",
     "testslayer1": "3923647",
     "The_Mayank": "9066291",
