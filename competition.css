@@ -36,3 +36,10 @@ html body .trn-duel-rep{display:inline-flex!important;align-items:center!importa
 html body .trn-duel-rep em{font-style:normal!important;font-family:var(--font-mono)!important;font-size:9px!important;font-weight:700!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--dim)!important}
 html body .trn-duel-meta{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;flex-wrap:wrap!important;margin-left:auto!important}
 @media (max-width:640px){html body .trn-duel-top{flex-wrap:wrap!important}html body .trn-duel-main{flex:1 1 100%!important;order:3!important}html body .trn-duel-p{max-width:42%!important;font-size:17px!important}html body .trn-duel-bot{padding:10px 12px!important}html body .trn-duel-meta{margin-left:0!important;justify-content:flex-start!important}}
+body .tt-live{margin:10px 12px 4px!important;padding:7px 10px!important;gap:9px!important;border:2px solid var(--outline)!important;border-radius:3px!important;background-color:#234a8a!important;background-image:var(--tex-dg)!important;box-shadow:2px 2px 0 var(--outline)!important;color:#fff!important;font:600 12px/1.3 Inter,Arial,sans-serif!important;transition:transform .08s,box-shadow .08s,background-color .15s,border-color .15s!important}
+body .tt-live:hover{border-color:var(--gold)!important;background-color:#2a579f!important}
+body .tt-live:active{transform:translate(1px,1px)!important;box-shadow:1px 1px 0 var(--outline)!important}
+body .tt-live-ico{display:grid!important;place-items:center!important;width:24px!important;height:24px!important;border:2px solid var(--outline)!important;border-radius:3px!important;background:linear-gradient(135deg,#ffe08a,#ffc23d 48%,#f59e0b)!important;box-shadow:1px 1px 0 var(--outline),inset 0 1px 0 rgba(255,255,255,.45)!important;color:#050b18!important}
+body .tt-live-ico svg{width:14px!important;height:14px!important;display:block!important}
+body .tt-live b{color:var(--gold)!important;font-weight:800!important}
+body .tt-live-arrow{color:var(--gold)!important;font-weight:800!important;font-size:14px!important;line-height:1!important}
