@@ -416,7 +416,8 @@
     "20666777": {
       "name": "Invincible",
       "alts": [
-        "NotInvincible"
+        "NotInvincible",
+        "Kill_me_fast"
       ]
     },
     "20693159": {
@@ -731,6 +732,7 @@
     "Kage": "2727322",
     "Kaiser": "17629928",
     "KaneKalon": "21673346",
+    "Kill_me_fast": "20666777",
     "Killermax": "21528366",
     "KingJJ15": "18717887",
     "KitKat14": "17089744",
