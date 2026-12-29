@@ -44,3 +44,8 @@ body .tt-live-ico{display:grid!important;place-items:center!important;width:24px
 body .tt-live-ico svg{width:14px!important;height:14px!important;display:block!important}
 body .tt-live b{color:var(--gold)!important;font-weight:800!important}
 body .tt-live-arrow{color:var(--gold)!important;font-weight:800!important;font-size:14px!important;line-height:1!important}
+
+/* ── Leaderboard rows: player name hover + even rank digits ─────────────── */
+html body #full-rankings .lb-row .pname{transition:color .12s ease,text-shadow .12s ease!important}
+html body #full-rankings .lb-row .pname:hover,html body #full-rankings .lb-row .pname:focus-visible{color:var(--gold)!important;text-shadow:0 2px 0 var(--outline),0 0 14px rgba(255,185,46,.65)!important}
+html body #full-rankings .lb-row .rank .rank-badge.dbl .num{font-size:20px!important;-webkit-text-stroke-width:3px!important}
