@@ -133,23 +133,36 @@
     root.querySelectorAll("canvas[data-tank-name]").forEach(function (c) {
       var name = c.dataset.tankName;
       if (!name) return;
+      var card = c.closest ? c.closest(".mf-online-card") : null;
+      var mainName = card ? card.getAttribute("data-online-name") : "";
       function draw(t) {
         if (!t || !c.isConnected) return;
         try { Promise.resolve(window.TankRender.render(c, t, "small")).catch(function () {}); } catch (e) { /* ignore */ }
       }
-      function currentTank() {
-        return typeof window.lbTankFor === "function" ? window.lbTankFor(name) : (window.LB_TANKS || {})[name];
+      function lookup(n) {
+        if (!n) return null;
+        if (typeof window.lbTankFor === "function") {
+          try { var live = window.lbTankFor(n); if (live) return live; } catch (e) { /* fall through to snapshot */ }
+        }
+        return (window.LB_TANKS || {})[n] || (window.LB_TANKS_SNAPSHOT || {})[n] || null;
       }
+      function currentTank() {
+        var t = lookup(name);
+        if (!t && mainName && mainName.toLowerCase() !== String(name).toLowerCase()) t = lookup(mainName);
+        return t;
+      }
+      var initial = currentTank();
+      if (initial) draw(initial);
       if (typeof window.lbTankFreshFetch === "function") {
-        window.lbTankFreshFetch(name).then(function (t) { draw(t || currentTank()); });
+        window.lbTankFreshFetch(name).then(function (t) {
+          var fresh = t || currentTank();
+          if (fresh) draw(fresh);
+        });
         if (typeof window.lbTankWant === "function") window.lbTankWant(name);
       } else {
         if (typeof window.lbTankWant === "function") window.lbTankWant(name);
         if (typeof window.lbTankWhenFresh === "function") {
           window.lbTankWhenFresh(name, function () { var fresh = currentTank(); if (fresh) draw(fresh); }, 2200);
-        } else {
-          var tank = currentTank();
-          if (tank) draw(tank);
         }
       }
     });
