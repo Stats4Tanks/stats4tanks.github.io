@@ -130,6 +130,7 @@
   }
   function mountTanks(root) {
     if (!root || !window.TankRender) return;
+    if (root.classList && root.classList.contains("mf-online-card")) fitCardText(root);
     root.querySelectorAll("canvas[data-tank-name]").forEach(function (c) {
       var name = c.dataset.tankName;
       if (!name) return;
@@ -137,7 +138,13 @@
       var mainName = card ? card.getAttribute("data-online-name") : "";
       function draw(t) {
         if (!t || !c.isConnected) return;
-        try { Promise.resolve(window.TankRender.render(c, t, "small")).catch(function () {}); } catch (e) { /* ignore */ }
+        try {
+          Promise.resolve(window.TankRender.render(c, t, "small")).then(function (ok) {
+            if (ok === false || !c.isConnected || !c.parentElement) return;
+            c.parentElement.classList.remove("tank-wait");
+            c.parentElement.classList.add("art-live");
+          }).catch(function () {});
+        } catch (e) { /* ignore */ }
       }
       function lookup(n) {
         if (!n) return null;
@@ -151,18 +158,35 @@
         if (!t && mainName && mainName.toLowerCase() !== String(name).toLowerCase()) t = lookup(mainName);
         return t;
       }
+      var tries = 0;
+      function retry(ms) {
+        if (!c.isConnected || tries >= 4) return;
+        tries++;
+        setTimeout(function () {
+          if (!c.isConnected) return;
+          var fresh = currentTank();
+          if (fresh) { draw(fresh); return; }
+          if (typeof window.lbTankFreshFetch === "function") {
+            window.lbTankFreshFetch(name).then(function (t) {
+              var got = t || currentTank();
+              if (got) draw(got); else retry(1500);
+            });
+          } else retry(1500);
+        }, ms);
+      }
       var initial = currentTank();
       if (initial) draw(initial);
+      else if (c.parentElement) c.parentElement.classList.add("tank-wait");
       if (typeof window.lbTankFreshFetch === "function") {
         window.lbTankFreshFetch(name).then(function (t) {
           var fresh = t || currentTank();
-          if (fresh) draw(fresh);
+          if (fresh) draw(fresh); else retry(1200);
         });
         if (typeof window.lbTankWant === "function") window.lbTankWant(name);
       } else {
         if (typeof window.lbTankWant === "function") window.lbTankWant(name);
         if (typeof window.lbTankWhenFresh === "function") {
-          window.lbTankWhenFresh(name, function () { var fresh = currentTank(); if (fresh) draw(fresh); }, 2200);
+          window.lbTankWhenFresh(name, function () { var fresh = currentTank(); if (fresh) draw(fresh); else retry(1200); }, 2200);
         }
       }
     });
@@ -176,6 +200,29 @@
     if (!el) return;
     var v = String(value == null ? "" : value);
     if (el.getAttribute(name) !== v) el.setAttribute(name, v);
+  }
+  function fitCardText(card) {
+    if (!card) return;
+    function fit(el, minPx) {
+      if (!el || el.hidden || !el.clientWidth) return;
+      el.style.removeProperty("font-size");
+      el.style.whiteSpace = "nowrap";
+      el.style.overflowWrap = "normal";
+      var size = parseFloat(getComputedStyle(el).fontSize) || minPx;
+      var guard = 0;
+      while (el.scrollWidth > el.clientWidth + 1 && size > minPx && guard < 24) {
+        size = Math.max(minPx, size - 0.5);
+        el.style.setProperty("font-size", size + "px", "important");
+        guard++;
+      }
+      if (el.scrollWidth > el.clientWidth + 1) {
+        el.style.whiteSpace = "normal";
+        el.style.overflowWrap = "anywhere";
+      }
+    }
+    fit(card.querySelector(".mf-online-copy a"), 8.5);
+    fit(card.querySelector(".mf-online-main"), 7);
+    fit(card.querySelector(".mf-online-srv"), 7.5);
   }
   function ensureFindShell(sec) {
     if (sec.querySelector(".mf-online-head") && sec.querySelector(".mf-online-body")) return;
@@ -239,6 +286,7 @@
         if (!wantChal) { var href = playerHref(o.name); if (action.getAttribute("href") !== href) action.setAttribute("href", href); }
       }
     }
+    fitCardText(card);
   }
   function renderFind() {
     var page = document.getElementById("page-find");
@@ -424,6 +472,8 @@
   window.addEventListener("popstate", function () { render(); });
   document.addEventListener("lb-lang", render);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) load(true); });
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 120); });
   var mo = new MutationObserver(function () { if (timer) return; timer = setTimeout(function () { timer = 0; render(); }, 60); });
   function start() {
     if (document.body) mo.observe(document.body, { childList: true, subtree: true });

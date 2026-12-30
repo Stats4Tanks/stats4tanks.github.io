@@ -37,8 +37,12 @@
         var t = window.LB_TANKS[c.dataset.tankName] || window.LB_TANKS[key] || tank;
         if (c.dataset.tankClean === "1") t = Object.assign({}, t, { barrelAccessory: "0" });
         try {
-          Promise.resolve(window.TankRender.render(c, t, c.dataset.tankSize || c.dataset.sxSize || "small")).catch(function () {});
-          if (c.parentElement) c.parentElement.classList.add("art-live");
+          Promise.resolve(window.TankRender.render(c, t, c.dataset.tankSize || c.dataset.sxSize || "small")).then(function (ok) {
+            if (ok !== false && c.parentElement) {
+              c.parentElement.classList.remove("tank-wait");
+              c.parentElement.classList.add("art-live");
+            }
+          }).catch(function () {});
         } catch (e) {}
       });
     } catch (e) {}
@@ -57,6 +61,7 @@
             var tank = j && j.ok && j.tank ? j.tank : null;
             job.rec.tank = tank;
             if (tank) apply(job.name, tank);
+            else if (cache.get(job.rec.key) === job.rec) cache.delete(job.rec.key);
             job.resolve(tank);
           })
           .catch(function () { job.resolve(null); })
@@ -75,7 +80,7 @@
     if (rec && Date.now() - rec.ts < TTL) return rec.p;
     var resolveFn;
     var p = new Promise(function (res) { resolveFn = res; });
-    rec = { ts: Date.now(), p: p, tank: null };
+    rec = { ts: Date.now(), p: p, tank: null, key: key };
     cache.set(key, rec);
     queue.push({ name: realName(name), rec: rec, resolve: resolveFn });
     pump();
