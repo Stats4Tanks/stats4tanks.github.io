@@ -21,10 +21,10 @@
     return /^(zh|ja|ru)$/.test(l) ? l : "en";
   }
   var T = {
-    en: { title: "Online Now", live: "Live on TankTrouble", none: "No TierStats players are online right now.", hint: "Seen in the last 15 minutes.", challenge: "Challenge", view: "View", updated: "Updated just now", refresh: "Refresh", online: "online", players: "players", open: "Open Find a 1v1", onlineNow: "Online now", alt: "alt", alts: "alts", main: "main", server: "Server" },
-    zh: { title: "在线玩家", live: "TankTrouble 实时在线", none: "目前没有 TierStats 玩家在线。", hint: "最近 15 分钟内在游戏中出现。", challenge: "挑战", view: "查看", updated: "刚刚更新", refresh: "刷新", online: "在线", players: "位玩家", open: "打开 Find a 1v1", onlineNow: "在线", alt: "小号", alts: "小号", main: "主号", server: "服务器" },
-    ja: { title: "オンライン", live: "TankTrouble でプレイ中", none: "現在オンラインの TierStats プレイヤーはいません。", hint: "過去15分以内にゲーム内で確認。", challenge: "挑戦", view: "見る", updated: "たった今更新", refresh: "更新", online: "オンライン", players: "人", open: "Find a 1v1 を開く", onlineNow: "オンライン", alt: "サブ", alts: "サブ", main: "メイン", server: "サーバー" },
-    ru: { title: "Сейчас онлайн", live: "В игре TankTrouble", none: "Сейчас нет игроков TierStats в сети.", hint: "Замечены в игре за последние 15 минут.", challenge: "Вызвать", view: "Профиль", updated: "Только что обновлено", refresh: "Обновить", online: "онлайн", players: "игроков", open: "Открыть Find a 1v1", onlineNow: "В сети", alt: "альт", alts: "альты", main: "осн.", server: "Сервер" }
+    en: { title: "Online Now", live: "Live on TankTrouble", none: "No TierStats players are online right now.", hint: "Seen in the last 15 minutes in game or on the forum.", challenge: "Challenge", view: "View", updated: "Updated just now", refresh: "Refresh", online: "online", players: "players", open: "Open Find a 1v1", onlineNow: "Online now", alt: "alt", alts: "alts", main: "main", server: "Server", forumActivity: "Forum activity" },
+    zh: { title: "在线玩家", live: "TankTrouble 实时在线", none: "目前没有 TierStats 玩家在线。", hint: "最近 15 分钟内在游戏或论坛中出现。", challenge: "挑战", view: "查看", updated: "刚刚更新", refresh: "刷新", online: "在线", players: "位玩家", open: "打开 Find a 1v1", onlineNow: "在线", alt: "小号", alts: "小号", main: "主号", server: "服务器", forumActivity: "论坛活动" },
+    ja: { title: "オンライン", live: "TankTrouble でプレイ中", none: "現在オンラインの TierStats プレイヤーはいません。", hint: "過去15分以内にゲームまたはフォーラムで確認。", challenge: "挑戦", view: "見る", updated: "たった今更新", refresh: "更新", online: "オンライン", players: "人", open: "Find a 1v1 を開く", onlineNow: "オンライン", alt: "サブ", alts: "サブ", main: "メイン", server: "サーバー", forumActivity: "フォーラム活動" },
+    ru: { title: "Сейчас онлайн", live: "В игре TankTrouble", none: "Сейчас нет игроков TierStats в сети.", hint: "Замечены в игре или на форуме за последние 15 минут.", challenge: "Вызвать", view: "Профиль", updated: "Только что обновлено", refresh: "Обновить", online: "онлайн", players: "игроков", open: "Открыть Find a 1v1", onlineNow: "В сети", alt: "альт", alts: "альты", main: "осн.", server: "Сервер", forumActivity: "Активность на форуме" }
   };
   function tr(k) { var l = lang(); return (T[l] && T[l][k]) || T.en[k] || k; }
   function cards() { try { return window.lbCards || {}; } catch (e) { return {}; } }
@@ -268,7 +268,7 @@
     else if (!rating.hidden) rating.hidden = true;
     setText(card.querySelector(".mf-online-seen"), rel(o.lastSeen));
     var srv = card.querySelector(".mf-online-srv");
-    if (o.server) { setText(srv, tr("server") + ": " + o.server); if (srv.hidden) srv.hidden = false; }
+    if (o.server) { setText(srv, String(o.server).toLowerCase() === "forum" ? tr("forumActivity") : tr("server") + ": " + o.server); if (srv.hidden) srv.hidden = false; }
     else if (!srv.hidden) srv.hidden = true;
     var wantChal = !!(name && String(o.name).toLowerCase() !== String(name).toLowerCase() && canChal);
     var action = card.querySelector(".mf-online-btn");
