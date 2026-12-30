@@ -187,7 +187,7 @@
   function findActionHtml(o, name, canChal) {
     var low = String(o.name).toLowerCase();
     var isMe = name && low === String(name).toLowerCase();
-    if (!isMe && canChal) return '<button type="button" class="mf-online-btn" data-mf-challenge="' + esc(o.name) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.4h6.2L11 22l8.5-11.4h-6.2L13 2Z"/></svg><span>' + esc(tr("challenge")) + '</span></button>';
+    if (!isMe && canChal) return '<button type="button" class="mf-online-btn" data-mf-challenge="' + esc(o.name) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.4h6.2L11 22l8.5-11.4h-6.2L13 2Z"></path></svg><span>' + esc(tr("challenge")) + '</span></button>';
     return '<a class="mf-online-btn ghost" href="' + playerHref(o.name) + '">' + esc(tr("view")) + '</a>';
   }
   function createFindCard(o) {
@@ -223,10 +223,22 @@
     var srv = card.querySelector(".mf-online-srv");
     if (o.server) { setText(srv, tr("server") + ": " + o.server); if (srv.hidden) srv.hidden = false; }
     else if (!srv.hidden) srv.hidden = true;
-    var wantAction = findActionHtml(o, name, canChal);
+    var wantChal = !!(name && String(o.name).toLowerCase() !== String(name).toLowerCase() && canChal);
     var action = card.querySelector(".mf-online-btn");
-    if (!action) card.insertAdjacentHTML("beforeend", wantAction);
-    else if (action.outerHTML !== wantAction) action.outerHTML = wantAction;
+    if (!action) {
+      card.insertAdjacentHTML("beforeend", findActionHtml(o, name, canChal));
+    } else {
+      var hasChal = action.hasAttribute("data-mf-challenge");
+      if (hasChal !== wantChal || (wantChal && action.getAttribute("data-mf-challenge") !== String(o.name))) {
+        action.outerHTML = findActionHtml(o, name, canChal);
+      } else {
+        var label = action.querySelector("span");
+        var wantLabel = tr(wantChal ? "challenge" : "view");
+        if (label) { if (label.textContent !== wantLabel) label.textContent = wantLabel; }
+        else if (action.textContent !== wantLabel) action.textContent = wantLabel;
+        if (!wantChal) { var href = playerHref(o.name); if (action.getAttribute("href") !== href) action.setAttribute("href", href); }
+      }
+    }
   }
   function renderFind() {
     var page = document.getElementById("page-find");
