@@ -21,10 +21,10 @@
     return /^(zh|ja|ru)$/.test(l) ? l : "en";
   }
   var T = {
-    en: { title: "Online Now", live: "Live on TankTrouble", none: "No TierStats players are online right now.", hint: "Seen in the last 15 minutes.", challenge: "Challenge", view: "View", updated: "Updated just now", refresh: "Refresh", online: "online", players: "players", open: "Open Find a 1v1", onlineNow: "Online now", alt: "alt", alts: "alts", main: "main" },
-    zh: { title: "在线玩家", live: "TankTrouble 实时在线", none: "目前没有 TierStats 玩家在线。", hint: "最近 15 分钟内在游戏中出现。", challenge: "挑战", view: "查看", updated: "刚刚更新", refresh: "刷新", online: "在线", players: "位玩家", open: "打开 Find a 1v1", onlineNow: "在线", alt: "小号", alts: "小号", main: "主号" },
-    ja: { title: "オンライン", live: "TankTrouble でプレイ中", none: "現在オンラインの TierStats プレイヤーはいません。", hint: "過去15分以内にゲーム内で確認。", challenge: "挑戦", view: "見る", updated: "たった今更新", refresh: "更新", online: "オンライン", players: "人", open: "Find a 1v1 を開く", onlineNow: "オンライン", alt: "サブ", alts: "サブ", main: "メイン" },
-    ru: { title: "Сейчас онлайн", live: "В игре TankTrouble", none: "Сейчас нет игроков TierStats в сети.", hint: "Замечены в игре за последние 15 минут.", challenge: "Вызвать", view: "Профиль", updated: "Только что обновлено", refresh: "Обновить", online: "онлайн", players: "игроков", open: "Открыть Find a 1v1", onlineNow: "В сети", alt: "альт", alts: "альты", main: "осн." }
+    en: { title: "Online Now", live: "Live on TankTrouble", none: "No TierStats players are online right now.", hint: "Seen in the last 15 minutes.", challenge: "Challenge", view: "View", updated: "Updated just now", refresh: "Refresh", online: "online", players: "players", open: "Open Find a 1v1", onlineNow: "Online now", alt: "alt", alts: "alts", main: "main", server: "Server" },
+    zh: { title: "在线玩家", live: "TankTrouble 实时在线", none: "目前没有 TierStats 玩家在线。", hint: "最近 15 分钟内在游戏中出现。", challenge: "挑战", view: "查看", updated: "刚刚更新", refresh: "刷新", online: "在线", players: "位玩家", open: "打开 Find a 1v1", onlineNow: "在线", alt: "小号", alts: "小号", main: "主号", server: "服务器" },
+    ja: { title: "オンライン", live: "TankTrouble でプレイ中", none: "現在オンラインの TierStats プレイヤーはいません。", hint: "過去15分以内にゲーム内で確認。", challenge: "挑戦", view: "見る", updated: "たった今更新", refresh: "更新", online: "オンライン", players: "人", open: "Find a 1v1 を開く", onlineNow: "オンライン", alt: "サブ", alts: "サブ", main: "メイン", server: "サーバー" },
+    ru: { title: "Сейчас онлайн", live: "В игре TankTrouble", none: "Сейчас нет игроков TierStats в сети.", hint: "Замечены в игре за последние 15 минут.", challenge: "Вызвать", view: "Профиль", updated: "Только что обновлено", refresh: "Обновить", online: "онлайн", players: "игроков", open: "Открыть Find a 1v1", onlineNow: "В сети", alt: "альт", alts: "альты", main: "осн.", server: "Сервер" }
   };
   function tr(k) { var l = lang(); return (T[l] && T[l][k]) || T.en[k] || k; }
   function cards() { try { return window.lbCards || {}; } catch (e) { return {}; } }
@@ -105,6 +105,7 @@
         mainText: mainLabelOf(o),
         lastSeen: Math.min(Number(o.lastSeen || 0), now),
         account: String(o.account || ""),
+        server: String(o.server || (Array.isArray(o.accounts) && o.accounts[0] && o.accounts[0].server) || ""),
         accounts: Array.isArray(o.accounts) ? o.accounts : [],
         viaAlt: !!o.viaAlt,
         rank: p.rank || 0,
@@ -187,10 +188,11 @@
         if (o.rating) meta.push('<span>' + Number(o.rating).toFixed(1) + '</span>');
         meta.push('<span class="mf-online-seen">' + esc(rel(o.lastSeen)) + '</span>');
         var sub = o.mainText ? '<span class="mf-online-main">' + esc(o.mainText) + '</span>' : '';
+        var srv = o.server ? '<span class="mf-online-srv">' + esc(tr("server")) + ': ' + esc(o.server) + '</span>' : '';
         return '<div class="mf-online-card">' +
           '<span class="mf-online-av"><canvas data-tank-name="' + esc(o.displayName) + '" data-tank-size="small" width="80" height="48" aria-hidden="true"></canvas><i class="mf-live-dot"></i></span>' +
           '<div class="mf-online-copy"><a href="' + playerHref(o.name) + '">' + esc(o.displayName) + '</a>' + sub +
-          '<span class="mf-online-meta">' + meta.join("") + '</span></div>' +
+          '<span class="mf-online-meta">' + meta.join("") + '</span>' + srv + '</div>' +
           action + '</div>';
       }).join("") + '</div>';
     }
