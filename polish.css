@@ -1,0 +1,44 @@
+/*! TierStats UI polish (c) 2026 Stats4Tanks. */
+:root{--dimmer:#8d99af;--dim:#a8b4c7}
+.sx-kicker,.sx-cab-kicker,.fd-sec-hint,.fd-count span,.cmp-num-k,.sx-rb-table th,.sx-table th,.sx-sh-cell small,.trn-k,.trn-hint,.av-dd-label,.av-updated,.st-season-k,.st-season-metrics,.st-season-dates,.home-1v1 .h1v1-count,.pcard-stat span,.card-stat span,.sx-hub-award-copy small,.sx-board-sub,.sx-ar-num,.sx-ar-window,.tadm-kpi span,.tadm-kick,.tadm-tab,.tadm-links a span,.tadm-hint,.tadm-check .tadm-count,.fd-sec-head h2,.lb-meta,.lb-updated{font-size:11px}
+.sx-sh-cell small,.sx-rb-table th,.sx-table th{letter-spacing:.05em}
+.sx-sh-mark,.sx-rb-table th,.sx-table th{color:var(--dim)}
+.btn,.chip,.trn-primary,.trn-note-btn,.trn-mini,.mf-btn,.tadm-btn,.fd-verify-btn,.av-post-btn,.h1v1-cta,.sx-btn,.sx-inline-link,.st-btn,.av-updated,.av-dd-btn,.lb-tier-btn,.deck-tier,.trn-board-challenge,.pc-share,.sx-back,.sx-cab-card,.ttca-visit{border-radius:7px}
+.av-post-btn,.btn-primary,.st-btn-primary,.trn-primary{border-radius:6px}
+/* Season deadline urgency */
+.st-season-panel.is-urgent{border-color:rgba(255,176,32,.45);box-shadow:0 0 0 1px rgba(255,176,32,.12),0 12px 30px -16px rgba(255,176,32,.35)}
+.st-season-panel .st-deadline{font-family:var(--font-mono);font-size:10px;font-weight:800;letter-spacing:.06em;color:#ffd27a;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.38);border-radius:5px;padding:2px 6px;white-space:nowrap}
+.st-season-panel.is-urgent .st-deadline{color:#ffd0d5;background:rgba(255,93,108,.14);border-color:rgba(255,93,108,.45)}
+ .st-urgency{display:flex;align-items:center;gap:7px;margin-top:7px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.03);width:max-content;max-width:100%}
+.st-urgency b{font-family:var(--font-mono);font-size:11px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.st-urgency span{font-family:var(--font-mono);font-size:10px;font-weight:600;color:var(--dim);white-space:nowrap}
+.st-urgency.warm{border-color:rgba(255,176,32,.5);background:rgba(255,176,32,.12)}
+.st-urgency.warm b{color:#ffcf66}
+.st-urgency.hot{border-color:rgba(255,93,108,.65);background:rgba(255,93,108,.16);box-shadow:0 0 0 1px rgba(255,93,108,.1) inset}
+.st-urgency.hot b{color:#ff9aa3}
+.st-urgency.hot span{color:#ffc4c9}
+.st-urgency.done b{color:var(--green)}
+/* Record Book mobile: stop mid-word breaking */
+@media (max-width:640px){
+  .sx-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .sx-rb-table{width:100%;table-layout:auto}
+  .sx-rb-table th,.sx-rb-table td{padding:9px 6px;vertical-align:middle;line-height:1.35}
+  .sx-rb-table th{font-size:9.5px;white-space:nowrap}
+  .sx-rb-table td{font-size:11.5px;overflow-wrap:normal;word-break:normal}
+  .sx-rb-table td:nth-child(1),.sx-rb-table td:nth-child(2),.sx-rb-table td:nth-child(3),.sx-rb-table td:nth-child(4){white-space:nowrap;overflow-wrap:normal;word-break:normal}
+  .sx-rb-table td:nth-child(2){font-size:12px;font-weight:800}
+  .sx-rb-table td:nth-child(1){font-size:10.5px;color:var(--dim);white-space:normal;max-width:92px}
+  .sx-rb-table td:nth-child(4){color:var(--dim);font-size:10.5px}
+  .sx-rb-table td small{font-size:9px}
+}
+/* Cards page: let tier chips wrap instead of clipping */
+@media (max-width:700px){
+  .deck-tiers{flex-wrap:wrap;overflow:visible;mask-image:none;-webkit-mask-image:none;padding-bottom:0;gap:5px}
+  .deck-tier{flex:none;min-height:30px;padding:5px 8px}
+}
+/* Slightly sharper controls and clearer small labels */
+@media (max-width:640px){
+  .fd-counts{gap:8px}
+  .fd-count span{font-size:10px}
+  .mf-online-copy span,.ttca-home-copy span{font-size:9.5px}
+}
