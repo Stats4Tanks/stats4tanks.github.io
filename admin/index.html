@@ -5,6 +5,7 @@
 <base href="/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="/fonts/TankTrouble.woff2" as="font" type="font/woff2" crossorigin>
 <title>Admin - TierStats</title>
 <meta name="robots" content="noindex,nofollow,noarchive,noai,noimageai">
 <meta name="ai-notice" content="Proprietary work. No AI scraping, reproduction, or derivative use without a written license. Contact tierstats@gmail.com.">
@@ -12,10 +13,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="challenges.css?v=20261219135004">
-<link rel="stylesheet" href="styles.css?v=20261222192000">
-<link rel="stylesheet" href="admin/admin.css?v=20261219135004">
-<link rel="icon" type="image/svg+xml" href="/art/favicon.svg?v=20261219135004">
+<link rel="stylesheet" href="challenges.css?v=20261230fix19">
+<link rel="stylesheet" href="styles.css?v=20261230fix19">
+<link rel="stylesheet" href="admin/admin.css?v=20261230fix19">
+<link rel="icon" type="image/svg+xml" href="/art/favicon.svg?v=20261230fix19">
 </head>
 <body class="tadm-page">
 
@@ -41,6 +42,7 @@
 
   <nav class="tadm-tabs" aria-label="Console sections">
     <button type="button" class="tadm-tab on" data-tadm-tab="overview" aria-selected="true">Overview</button>
+    <button type="button" class="tadm-tab" data-tadm-tab="matches" aria-selected="false">Match review <span class="tadm-tab-n" id="tadm-mr-badge" hidden>0</span></button>
     <button type="button" class="tadm-tab" data-tadm-tab="feedback" aria-selected="false">Feedback <span class="tadm-tab-n" id="tadm-fb-badge" hidden>0</span></button>
   </nav>
 
@@ -74,6 +76,43 @@
     </section>
 
     <p class="tadm-note"><b>Access is a local lock.</b> The console keeps no session after eight hours and cannot publish. The staff password unlocks this console. The feedback key opens the inbox through a short-lived server token; neither secret is stored.</p>
+  </div>
+
+  <div data-tadm-pane="matches" hidden>
+    <section class="tadm-panel tadm-mr" aria-labelledby="tadm-h-mr">
+      <div class="tadm-ph">
+        <h2 id="tadm-h-mr">Match review</h2>
+        <span class="tadm-pill" id="tadm-mr-count">-</span>
+        <button type="button" class="tadm-btn ghost tadm-fb-refresh" id="tadm-mr-refresh">Refresh</button>
+      </div>
+      <p class="tadm-lede tadm-mr-lede">Review evidence and resolve score disagreements.</p>
+      <div class="tadm-fb-gate" id="tadm-mr-gate" hidden>
+        <b id="tadm-mr-gatetitle">Connecting match review</b>
+        <p id="tadm-mr-gatemsg" role="status" aria-live="polite"></p>
+        <div class="tadm-fb-notice-actions">
+          <button type="button" class="tadm-btn" id="tadm-mr-retry">Try again</button>
+        </div>
+        <div class="tadm-fb-key" id="tadm-mr-keyrow" hidden>
+          <label for="tadm-mr-key">Staff key</label>
+          <div class="tadm-fb-key-row">
+            <input id="tadm-mr-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Private staff key">
+            <button type="button" class="tadm-btn" id="tadm-mr-keyconnect">Connect</button>
+          </div>
+          <p class="tadm-hint">The same key that opens the feedback inbox unlocks match review. It is kept only for this tab.</p>
+          <p class="tadm-hint" id="tadm-mr-keymsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div id="tadm-mr-shell" hidden>
+        <div class="tadm-mr-tabs" role="group" aria-label="Match review filters">
+          <button type="button" class="tadm-fb-filter on" data-mr-filter="all" aria-pressed="true">All <span id="tadm-mr-n-all">0</span></button>
+          <button type="button" class="tadm-fb-filter" data-mr-filter="review" aria-pressed="false">Needs review <span id="tadm-mr-n-review">0</span></button>
+          <button type="button" class="tadm-fb-filter" data-mr-filter="evidence" aria-pressed="false">Evidence <span id="tadm-mr-n-evidence">0</span></button>
+          <button type="button" class="tadm-fb-filter" data-mr-filter="confirmed" aria-pressed="false">Confirmed <span id="tadm-mr-n-confirmed">0</span></button>
+        </div>
+        <div id="tadm-mr-list" class="tadm-mr-list" aria-live="polite"></div>
+      </div>
+      <p class="tadm-hint" id="tadm-mr-status" role="status" aria-live="polite"></p>
+    </section>
   </div>
 
   <div data-tadm-pane="feedback" hidden>
@@ -129,8 +168,9 @@
    requested fresh - same trick as the public pages. */
 document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');
 </script>
-<script src="community.js?v=20261222130000"></script>
-<script src="console-admin.js?v=20261219135004"></script>
-<script src="admin/admin.js?v=20261219135004"></script>
+<script src="community.js?v=20261230fix19"></script>
+<script src="console-admin.js?v=20261230fix19"></script>
+<script src="admin/admin.js?v=20261230fix19"></script>
+<script src="/tankfresh.js?v=20261230fix19" defer></script>
 </body>
 </html>

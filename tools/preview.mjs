@@ -13,8 +13,16 @@ const mime = {
   json: "application/json",
   webmanifest: "application/manifest+json",
   woff2: "font/woff2",
+  woff: "font/woff",
   avif: "image/avif",
-  xml: "application/xml",
+  xml: "application/xml; charset=utf-8",
+  txt: "text/plain; charset=utf-8",
+  ico: "image/x-icon",
+  csv: "text/csv; charset=utf-8",
+  map: "application/json; charset=utf-8",
+  webm: "video/webm",
+  mp4: "video/mp4",
+  pdf: "application/pdf",
 };
 http
   .createServer((req, res) => {
