@@ -321,6 +321,12 @@
       "name": "RareMiniGoat",
       "alts": []
     },
+    "18108574": {
+      "name": "II-Dead_Star-II",
+      "alts": [
+        "MasterZash"
+      ]
+    },
     "18416713": {
       "name": "Devote",
       "alts": [
@@ -444,7 +450,6 @@
     "20984454": {
       "name": "Rlyc4n",
       "alts": [
-        "MasterZash",
         "Preveil"
       ]
     },
@@ -608,10 +613,6 @@
     "22757188": {
       "name": "Master_T-54",
       "alts": []
-    },
-    "23041909": {
-      "name": "ffgr",
-      "alts": []
     }
   },
   "names": {
@@ -696,7 +697,7 @@
     "Fakiri": "9632404",
     "Feed": "4501113",
     "Fennec": "14769379",
-    "ffgr": "23041909",
+    "ffgr": "18108574",
     "Fishy": "20549294",
     "FlappyBetaPhoenix": "10008978",
     "Flick": "21443824",
@@ -710,6 +711,7 @@
     "Hafiz-Muhammid": "13773720",
     "Havamal": "18969891",
     "hohi": "17953682",
+    "II-Dead_Star-II": "18108574",
     "III__E-74__III": "21614515",
     "iiRyzex": "3767302",
     "iiRyzexx": "3767302",
