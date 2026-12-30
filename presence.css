@@ -2,6 +2,7 @@
 .mf-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34d17b;flex:none}
 @keyframes mfLive{0%,100%{opacity:1}50%{opacity:.45}}
 .mf-online-sec{margin-top:14px;margin-bottom:18px}
+.mf-online-sec [hidden],#mf-home-online [hidden]{display:none!important}
 .mf-online-head h2{display:inline-flex;align-items:center;gap:8px}
 .mf-online-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:8px}
 .mf-online-card{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg-2);min-width:0}
@@ -16,7 +17,7 @@
 .mf-online-meta>span{font:inherit;color:inherit;white-space:nowrap}
 
 .mf-online-meta .mf-online-seen{color:var(--dimmer)}
-.mf-online-copy .mf-online-srv{color:#9fb4d0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mf-online-copy .mf-online-srv{color:#5eead4;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mf-online-copy .mf-online-main{font-family:var(--font-mono);font-size:9.5px;font-weight:700;color:#e2c17a;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
 .mf-online-btn{flex:none;padding:6px 8px;border:1px solid var(--gold);border-radius:5px;background:var(--gold);color:#1a1204;font-family:var(--font-mono);font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:none}
 .mf-online-btn:hover{background:#ffc14d;border-color:#ffc14d}

@@ -154,6 +154,67 @@
       }
     });
   }
+  function setText(el, text) {
+    if (!el) return;
+    var v = String(text == null ? "" : text);
+    if (el.textContent !== v) el.textContent = v;
+  }
+  function setAttr(el, name, value) {
+    if (!el) return;
+    var v = String(value == null ? "" : value);
+    if (el.getAttribute(name) !== v) el.setAttribute(name, v);
+  }
+  function ensureFindShell(sec) {
+    if (sec.querySelector(".mf-online-head") && sec.querySelector(".mf-online-body")) return;
+    sec.innerHTML = '<div class="fd-sec-head mf-online-head"><h2><span class="mf-live-dot" aria-hidden="true"></span><span class="mf-online-title"></span></h2>' +
+      '<span class="fd-sec-n" id="mf-online-count"></span><i class="fd-sec-rule" aria-hidden="true"></i>' +
+      '<span class="fd-sec-hint"></span></div>' +
+      '<div class="mf-online-body"><div class="mf-online-empty" hidden><p></p></div><div class="mf-online-list" hidden></div></div>';
+  }
+  function findActionHtml(o, name, canChal) {
+    var low = String(o.name).toLowerCase();
+    var isMe = name && low === String(name).toLowerCase();
+    if (!isMe && canChal) return '<button type="button" class="mf-online-btn" data-mf-challenge="' + esc(o.name) + '">' + esc(tr("challenge")) + '</button>';
+    return '<a class="mf-online-btn ghost" href="' + playerHref(o.name) + '">' + esc(tr("view")) + '</a>';
+  }
+  function createFindCard(o) {
+    var card = document.createElement("div");
+    card.className = "mf-online-card";
+    card.setAttribute("data-online-name", String(o.name).toLowerCase());
+    card.innerHTML = '<span class="mf-online-av"><canvas data-tank-name="' + esc(o.displayName) + '" data-tank-size="small" width="80" height="48" aria-hidden="true"></canvas><i class="mf-live-dot"></i></span>' +
+      '<div class="mf-online-copy"><a href="' + playerHref(o.name) + '"></a>' +
+      '<span class="mf-online-main" hidden></span>' +
+      '<span class="mf-online-meta"><span class="mf-online-rank" hidden></span><span class="mf-online-rating" hidden></span><span class="mf-online-seen"></span></span>' +
+      '<span class="mf-online-srv" hidden></span></div>';
+    return card;
+  }
+  function updateFindCard(card, o, name, canChal) {
+    var link = card.querySelector(".mf-online-copy a");
+    setAttr(link, "href", playerHref(o.name));
+    setText(link, o.displayName);
+    var canvas = card.querySelector("canvas[data-tank-name]");
+    if (canvas && canvas.getAttribute("data-tank-name") !== String(o.displayName)) {
+      canvas.setAttribute("data-tank-name", String(o.displayName));
+      card.__tankDirty = true;
+    }
+    var main = card.querySelector(".mf-online-main");
+    if (o.mainText) { setText(main, o.mainText); if (main.hidden) main.hidden = false; }
+    else if (!main.hidden) main.hidden = true;
+    var rank = card.querySelector(".mf-online-rank");
+    if (o.rank) { setText(rank, "#" + o.rank); if (rank.hidden) rank.hidden = false; }
+    else if (!rank.hidden) rank.hidden = true;
+    var rating = card.querySelector(".mf-online-rating");
+    if (o.rating) { setText(rating, Number(o.rating).toFixed(1)); if (rating.hidden) rating.hidden = false; }
+    else if (!rating.hidden) rating.hidden = true;
+    setText(card.querySelector(".mf-online-seen"), rel(o.lastSeen));
+    var srv = card.querySelector(".mf-online-srv");
+    if (o.server) { setText(srv, tr("server") + ": " + o.server); if (srv.hidden) srv.hidden = false; }
+    else if (!srv.hidden) srv.hidden = true;
+    var wantAction = findActionHtml(o, name, canChal);
+    var action = card.querySelector(".mf-online-btn");
+    if (!action) card.insertAdjacentHTML("beforeend", wantAction);
+    else if (action.outerHTML !== wantAction) action.outerHTML = wantAction;
+  }
   function renderFind() {
     var page = document.getElementById("page-find");
     if (!page || !page.classList.contains("active")) return;
@@ -167,40 +228,56 @@
       var bar = wrap.querySelector(".fd-bar");
       if (bar && bar.parentNode) bar.parentNode.insertBefore(sec, bar.nextSibling);
       else wrap.appendChild(sec);
-      findSig = "";
     }
+    ensureFindShell(sec);
     var list = sortedOnline();
     var name = me();
     var canChal = verified() && onLeaderboard(name);
-    var html = '<div class="fd-sec-head mf-online-head"><h2><span class="mf-live-dot" aria-hidden="true"></span>' + esc(tr("title")) + '</h2>' +
-      '<span class="fd-sec-n" id="mf-online-count">' + list.length + '</span><i class="fd-sec-rule" aria-hidden="true"></i>' +
-      '<span class="fd-sec-hint">' + esc(tr("hint")) + '</span></div>';
+    setText(sec.querySelector(".mf-online-title"), tr("title"));
+    setText(sec.querySelector(".mf-online-head .fd-sec-hint"), tr("hint"));
+    setText(sec.querySelector("#mf-online-count"), String(list.length));
+    var empty = sec.querySelector(".mf-online-empty");
+    var listEl = sec.querySelector(".mf-online-list");
     if (!list.length) {
-      html += '<div class="mf-online-empty"><p>' + esc(tr("none")) + '</p></div>';
-    } else {
-      html += '<div class="mf-online-list">' + list.slice(0, 18).map(function (o) {
-        var low = String(o.name).toLowerCase();
-        var isMe = name && low === String(name).toLowerCase();
-        var view = '<a class="mf-online-btn ghost" href="' + playerHref(o.name) + '">' + esc(tr("view")) + '</a>';
-        var action = !isMe && canChal ? '<button type="button" class="mf-online-btn" data-mf-challenge="' + esc(o.name) + '">' + esc(tr("challenge")) + '</button>' : view;
-        var meta = [];
-        if (o.rank) meta.push('<span>#' + o.rank + '</span>');
-        if (o.rating) meta.push('<span>' + Number(o.rating).toFixed(1) + '</span>');
-        meta.push('<span class="mf-online-seen">' + esc(rel(o.lastSeen)) + '</span>');
-        var sub = o.mainText ? '<span class="mf-online-main">' + esc(o.mainText) + '</span>' : '';
-        var srv = o.server ? '<span class="mf-online-srv">' + esc(tr("server")) + ': ' + esc(o.server) + '</span>' : '';
-        return '<div class="mf-online-card">' +
-          '<span class="mf-online-av"><canvas data-tank-name="' + esc(o.displayName) + '" data-tank-size="small" width="80" height="48" aria-hidden="true"></canvas><i class="mf-live-dot"></i></span>' +
-          '<div class="mf-online-copy"><a href="' + playerHref(o.name) + '">' + esc(o.displayName) + '</a>' + sub +
-          '<span class="mf-online-meta">' + meta.join("") + '</span>' + srv + '</div>' +
-          action + '</div>';
-      }).join("") + '</div>';
+      setText(empty.querySelector("p"), tr("none"));
+      if (empty.hidden) empty.hidden = false;
+      if (!listEl.hidden) listEl.hidden = true;
+      while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
+      return;
     }
-    if (html !== findSig) {
-      findSig = html;
-      sec.innerHTML = html;
-      mountTanks(sec);
-    }
+    if (!empty.hidden) empty.hidden = true;
+    if (listEl.hidden) listEl.hidden = false;
+    var desired = list.slice(0, 18);
+    var byKey = {};
+    Array.prototype.forEach.call(listEl.children, function (c) {
+      if (c.classList && c.classList.contains("mf-online-card")) byKey[c.getAttribute("data-online-name") || ""] = c;
+    });
+    var desiredKeys = {};
+    var newCards = [];
+    desired.forEach(function (o, idx) {
+      var key = String(o.name).toLowerCase();
+      desiredKeys[key] = 1;
+      var card = byKey[key];
+      if (!card) {
+        card = createFindCard(o);
+        byKey[key] = card;
+        newCards.push(card);
+      }
+      updateFindCard(card, o, name, canChal);
+      var current = listEl.children[idx] || null;
+      if (current !== card) listEl.insertBefore(card, current);
+    });
+    Array.prototype.slice.call(listEl.children).forEach(function (c) {
+      if (!c.classList || !c.classList.contains("mf-online-card")) return;
+      var key = c.getAttribute("data-online-name") || "";
+      if (!desiredKeys[key]) c.remove();
+      else if (c.__tankDirty) { delete c.__tankDirty; newCards.push(c); }
+    });
+    newCards.forEach(function (c) { if (c.isConnected) mountTanks(c); });
+  }
+  function ensureHomeShell(bar) {
+    if (bar.querySelector(".mf-home-k") && bar.querySelector(".mf-home-names")) return;
+    bar.innerHTML = '<span class="mf-home-k"><i class="mf-live-dot"></i><span class="mf-home-title"></span><b class="mf-home-count" hidden></b></span><span class="mf-home-none" hidden></span><span class="mf-home-names"></span>';
   }
   function renderHome() {
     var page = document.getElementById("page-home");
@@ -214,7 +291,6 @@
       combo.className = "home-1v1-combo";
       if (promo.parentNode) promo.parentNode.insertBefore(combo, promo);
       combo.appendChild(promo);
-      homeSig = "";
     } else if (promo.parentNode !== combo) {
       combo.appendChild(promo);
     }
@@ -224,22 +300,32 @@
       bar.id = "mf-home-online";
       bar.className = "mf-home-online";
       combo.appendChild(bar);
-      homeSig = "";
     }
+    ensureHomeShell(bar);
     var list = sortedOnline();
-    var html;
+    var titleEl = bar.querySelector(".mf-home-title");
+    var countEl = bar.querySelector(".mf-home-count");
+    var noneEl = bar.querySelector(".mf-home-none");
+    var namesEl = bar.querySelector(".mf-home-names");
+    setText(titleEl, tr("title"));
     if (!list.length) {
-      html = '<span class="mf-home-k"><i class="mf-live-dot"></i>' + esc(tr("title")) + '</span><span class="mf-home-none">' + esc(tr("none")) + '</span>';
-    } else {
-      html = '<span class="mf-home-k"><i class="mf-live-dot"></i>' + esc(tr("title")) + ' <b>' + list.length + '</b></span>' +
-        '<div class="mf-home-names">' + list.slice(0, 6).map(function (o) {
-          return '<a href="' + playerHref(o.name) + '">' + esc(o.displayName) + '</a>';
-        }).join(", ") + (list.length > 6 ? ', <span class="mf-home-more">+' + (list.length - 6) + '</span>' : '') + '</div>';
+      setText(noneEl, tr("none"));
+      if (noneEl.hidden) noneEl.hidden = false;
+      if (countEl.hidden !== true) countEl.hidden = true;
+      if (namesEl.hidden !== true) namesEl.hidden = true;
+      namesEl.removeAttribute("data-sig");
+      return;
     }
-    if (html !== homeSig) {
-      homeSig = html;
-      bar.innerHTML = html;
-    }
+    if (noneEl.hidden !== true) noneEl.hidden = true;
+    if (countEl.hidden !== false) countEl.hidden = false;
+    setText(countEl, String(list.length));
+    if (namesEl.hidden !== false) namesEl.hidden = false;
+    var sig = list.slice(0, 6).map(function (o) { return o.name + "|" + o.displayName; }).join(",") + "|" + list.length;
+    if (namesEl.getAttribute("data-sig") === sig) return;
+    namesEl.setAttribute("data-sig", sig);
+    namesEl.innerHTML = list.slice(0, 6).map(function (o) {
+      return '<a href="' + playerHref(o.name) + '">' + esc(o.displayName) + '</a>';
+    }).join(", ") + (list.length > 6 ? ', <span class="mf-home-more">+' + (list.length - 6) + '</span>' : '');
   }
   function markAltChips(page, hit) {
     var active = {};
