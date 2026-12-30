@@ -187,7 +187,7 @@
   function findActionHtml(o, name, canChal) {
     var low = String(o.name).toLowerCase();
     var isMe = name && low === String(name).toLowerCase();
-    if (!isMe && canChal) return '<button type="button" class="mf-online-btn" data-mf-challenge="' + esc(o.name) + '">' + esc(tr("challenge")) + '</button>';
+    if (!isMe && canChal) return '<button type="button" class="mf-online-btn" data-mf-challenge="' + esc(o.name) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.4h6.2L11 22l8.5-11.4h-6.2L13 2Z"/></svg><span>' + esc(tr("challenge")) + '</span></button>';
     return '<a class="mf-online-btn ghost" href="' + playerHref(o.name) + '">' + esc(tr("view")) + '</a>';
   }
   function createFindCard(o) {
