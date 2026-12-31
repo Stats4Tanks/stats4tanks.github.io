@@ -219,6 +219,10 @@
       "name": "blackgokured",
       "alts": []
     },
+    "12331664": {
+      "name": "Red",
+      "alts": []
+    },
     "12946672": {
       "name": "Agitate",
       "alts": [
@@ -610,10 +614,6 @@
     "22757188": {
       "name": "Master_T-54",
       "alts": []
-    },
-    "23080963": {
-      "name": "Reds",
-      "alts": []
     }
   },
   "names": {
@@ -807,9 +807,8 @@
     "RagingPro": "11176911",
     "Rapid": "20269995",
     "RareMiniGoat": "17993025",
-    "Red": "23080963",
-    "Reds": "23080963",
-    "RedStrawBerry": "23080963",
+    "Red": "12331664",
+    "RedStrawBerry": "12331664",
     "rip": "2727322",
     "Rlyc4n": "20984454",
     "RoyalSteelWrecker": "21752383",
