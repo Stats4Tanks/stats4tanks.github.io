@@ -332,7 +332,8 @@
       "name": "Devote",
       "alts": [
         "Digital",
-        "Compxter"
+        "Compxter",
+        "II-Waheed-II"
       ]
     },
     "18717887": {
@@ -371,6 +372,12 @@
     "19577019": {
       "name": "pazz",
       "alts": []
+    },
+    "19583686": {
+      "name": "Raxlyr",
+      "alts": [
+        "ninja2000"
+      ]
     },
     "19635407": {
       "name": "Mashin",
@@ -511,10 +518,6 @@
     },
     "21465536": {
       "name": "Alternator",
-      "alts": []
-    },
-    "21497819": {
-      "name": "ninja2000",
       "alts": []
     },
     "21528366": {
@@ -730,6 +733,7 @@
     "Havamal": "18969891",
     "hohi": "17953682",
     "II-Dead_Star-II": "18108574",
+    "II-Waheed-II": "18416713",
     "III__E-74__III": "21614515",
     "iiRyzex": "3767302",
     "iiRyzexx": "3767302",
@@ -798,7 +802,7 @@
     "Mud": "1001669",
     "Mutiny": "5134622",
     "Namaste": "8146384",
-    "ninja2000": "21497819",
+    "ninja2000": "19583686",
     "No_Ammo": "10502780",
     "noname": "21601349",
     "NotInvincible": "20666777",
@@ -823,6 +827,7 @@
     "RagingPro": "11176911",
     "Rapid": "20269995",
     "RareMiniGoat": "17993025",
+    "Raxlyr": "19583686",
     "Red": "12331664",
     "RedStrawBerry": "12331664",
     "rip": "2727322",
