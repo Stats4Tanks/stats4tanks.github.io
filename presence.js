@@ -6,7 +6,7 @@
   var localHost = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
   var API = (localHost ? "http://127.0.0.1:8787" : "https://tierstats-publish.tierstats.workers.dev") + "/presence/online?window=900";
   var WINDOW_SECONDS = 900;
-  var POLL_MS = 4000;
+  var POLL_MS = 15000;
   var data = { at: 0, online: [], count: 0, now: 0 };
   var timer = 0;
   var findSig = "";
