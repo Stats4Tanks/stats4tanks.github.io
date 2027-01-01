@@ -18,7 +18,8 @@ html body .season-line .st-season-panel[data-season-state=next] #st-season-state
 html body .season-line .st-season-panel-body{border-top:1px solid rgba(195,211,238,.16)!important;margin-top:7px!important;padding-top:7px!important;gap:10px!important}
 html body .season-line .st-season-panel .st-season-badge{width:36px!important;height:40px!important}
 html body .season-line .st-season-panel-copy{min-height:32px!important;justify-content:center!important}
-html body .season-line .st-season-dates{font-size:12px!important;font-weight:700!important;color:#f3f7ff!important}
+html body .season-line .st-season-dates{font-size:12px!important;font-weight:700!important;line-height:1.25!important;color:#f3f7ff!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html body .season-line .st-season-panel[data-season-state=next] .st-season-dates{font-size:11px!important;letter-spacing:-.01em!important}
 html body .season-line .st-season-metrics{font:600 9px/1.3 var(--font-mono)!important;color:#a8bade!important}
 html body .season-line .st-season-menu{left:58px!important;right:10px!important;top:42px!important;width:auto!important;min-width:0!important;padding:4px!important;border:1px solid rgba(195,211,238,.22)!important;border-radius:4px!important;background:#102a54!important;box-shadow:0 10px 22px rgba(0,0,0,.5)!important;z-index:130!important}
 html body .season-line .st-season-menu:not([hidden]){display:grid!important;gap:2px!important;animation:stSeasonMenuIn .14s ease-out}
