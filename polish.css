@@ -14,3 +14,95 @@ html body #leaders .medallist .rank-badge.sm.rb1,html body #leaders .medallist .
 html body #leaders .medallist .rank-badge.sm.rb1 .num,html body #leaders .medallist .rank-badge.sm.rb2 .num,html body #leaders .medallist .rank-badge.sm.rb3 .num{font-size:26px!important;line-height:1!important}
 html body .medallist .rank-badge.rb1 .num,html body .medallist .rank-badge.rb2 .num,html body .medallist .rank-badge.rb3 .num{font-size:inherit!important}
 html body .pv-ident .rank-badge.rb1 .num,html body .pv-ident .rank-badge.rb2 .num,html body .pv-ident .rank-badge.rb3 .num{font-size:42px!important}
+
+/* Season hub / preseason page refresh: intentional hero, award cards, record band, compact challenge action. */
+html body .sx-preseason-open{margin-top:24px}
+html body .sx-next-panel{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr) 168px;gap:26px;align-items:center;padding:24px 26px 24px 28px;border:2px solid var(--outline);border-radius:6px;background:linear-gradient(180deg,#1b3d74 0%,#153362 100%);box-shadow:4px 4px 0 var(--outline);overflow:hidden}
+html body .sx-next-panel:before{left:0;top:0;bottom:0;right:auto;width:5px;height:auto;background:var(--gold);border-radius:0}
+html body .sx-next-badge{display:flex;align-items:center;justify-content:center;min-width:0}
+html body .sx-next-badge svg{width:96px;height:96px;filter:drop-shadow(0 4px 0 rgba(5,11,24,.35))}
+html body .sx-next-badge b,html body .sx-next-badge span{display:none}
+html body .sx-next-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+html body .sx-next-copy .sx-kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 7px;color:#ffd27a;font:700 9px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase}
+html body .sx-next-copy .sx-kicker:before{content:"";width:18px;height:2px;background:currentColor;opacity:.75}
+html body .sx-next-copy .sx-h2{margin:0;font-family:var(--font-display)!important;font-weight:400!important;font-size:32px!important;line-height:1.05!important;letter-spacing:.01em!important;color:#fff!important;-webkit-text-stroke:4px var(--outline);paint-order:stroke fill;text-shadow:0 3px 0 var(--outline)}
+html body .sx-next-copy .sx-sub{margin:8px 0 0;font:500 13px/1.45 Inter,Arial,sans-serif!important;color:#c3d3ee!important;max-width:58ch}
+html body .sx-next-facts{display:flex;flex-wrap:nowrap;align-items:stretch;gap:0;margin-top:16px;width:100%;max-width:680px;border:1px solid rgba(180,205,245,.18);border-radius:4px;background:rgba(5,11,24,.24);overflow:hidden}
+html body .sx-next-facts span{display:flex;align-items:center;flex:1 1 auto;min-height:0;padding:8px 12px;border:0;border-left:1px solid rgba(180,205,245,.14);border-radius:0;background:transparent;color:#d5e2f5;font:600 9.5px/1.35 var(--font-mono);letter-spacing:.02em;white-space:nowrap}
+html body .sx-next-facts span:first-child{border-left:0}
+html body .sx-next-copy .sx-hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+html body .sx-next-count{display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:stretch;min-width:0;padding:16px 12px;border:1px solid rgba(255,190,72,.28);border-radius:5px;background:rgba(5,11,24,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+html body .sx-next-count:before{content:"";width:26px;height:3px;background:var(--gold);margin-bottom:10px}
+html body .sx-next-count b{font-family:var(--font-mono)!important;font-size:54px!important;line-height:.9!important;font-weight:700!important;letter-spacing:-.05em!important;color:var(--gold)!important}
+html body .sx-next-count span{margin-top:8px;font:700 8.5px/1 var(--font-mono)!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:#d5e2f5!important}
+html body .sx-preseason-awards{margin-top:26px}
+html body .sx-preseason-awards .sx-block-head{margin-bottom:12px;align-items:flex-end}
+html body .sx-preseason-awards .sx-hub-awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+html body .sx-hub-award{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:1fr auto;grid-template-areas:"badge copy" "result result";align-items:start;gap:10px 12px;min-width:0;min-height:112px;padding:14px 16px 12px;border:1px solid rgba(180,205,245,.16);border-radius:6px;background:linear-gradient(180deg,#1a3b70 0%,#153361 100%);color:var(--ink);text-decoration:none;transition:border-color .16s,background .16s,transform .16s}
+html body .sx-hub-award:hover{border-color:rgba(255,190,72,.55);background:linear-gradient(180deg,#204785 0%,#183a6f 100%);transform:translateY(-1px)}
+html body .sx-hub-award-badge{grid-area:badge;display:flex;align-items:center;justify-content:center;width:46px;height:48px;padding:3px;border:1px solid rgba(196,181,253,.22);border-radius:4px;background:rgba(5,11,24,.24);align-self:start;margin-top:0}
+html body .sx-hub-award-badge svg{display:block;width:100%;height:100%}
+html body .sx-hub-award-copy{grid-area:copy;display:flex;flex-direction:column;gap:4px;min-width:0}
+html body .sx-hub-award-copy b{font-family:var(--font-display)!important;font-size:16px!important;font-weight:400!important;line-height:1.1!important;letter-spacing:.01em!important;color:#fff!important;-webkit-text-stroke:2.4px var(--outline)!important;paint-order:stroke fill;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html body .sx-hub-award-copy small{display:block!important;font:500 10px/1.4 Inter,Arial,sans-serif!important;color:#aebfe0!important;letter-spacing:.01em!important;text-transform:none!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;overflow-wrap:anywhere!important}
+html body .sx-hub-award-result{grid-area:result;display:flex!important;align-items:baseline;gap:8px;min-width:0;padding-top:9px;border-top:1px solid rgba(180,205,245,.14);align-self:end}
+html body .sx-hub-award-result b{font:700 12px/1.2 var(--font-mono)!important;color:var(--gold)!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
+html body .sx-hub-award-result small{font:600 8.5px/1.3 var(--font-mono)!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#9db3d8!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
+html body .sx-hub-award-result small:only-child{display:inline-flex!important;align-items:center;gap:6px;color:#8fa4c4!important}
+html body .sx-hub-award-result small:only-child:before{content:"";width:5px;height:5px;border-radius:50%;background:rgba(157,179,216,.65);flex:none}
+html body .sx-block.sx-hub-record{display:block!important;min-width:0!important;margin-top:26px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;gap:0!important}
+html body .sx-hub-record-band{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:center;padding:24px 26px 24px 28px;border:2px solid var(--outline);border-radius:6px;background:linear-gradient(180deg,#1b3d74 0%,#153362 100%);box-shadow:4px 4px 0 var(--outline);overflow:hidden}
+html body .sx-hub-record-band:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold)}
+html body .sx-hub-record-copy{padding-left:4px}
+html body .sx-hub-record-copy .sx-kicker{margin-bottom:7px;color:#ffd27a;font:700 9px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase}
+html body .sx-hub-record-copy .sx-h2{margin:0;font-family:var(--font-display)!important;font-weight:400!important;font-size:28px!important;line-height:1.08!important;letter-spacing:.01em!important;color:#fff!important;-webkit-text-stroke:3.5px var(--outline);paint-order:stroke fill;text-shadow:0 3px 0 var(--outline)}
+html body .sx-hub-record-copy .sx-sub{margin:9px 0 0;font:500 12.5px/1.45 Inter,Arial,sans-serif!important;color:#c3d3ee!important;max-width:33ch}
+html body .sx-hub-record-copy .sx-btn{margin-top:16px}
+html body .sx-hub-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html body .sx-hub-record-grid .sx-hub-record{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k k" "v v" "holder meta";align-items:end;gap:3px 10px;min-width:0;margin:0;padding:12px 14px;border:1px solid rgba(180,205,245,.16);border-radius:5px;background:rgba(5,11,24,.26);color:var(--ink);text-decoration:none;transition:border-color .16s,background .16s,transform .16s}
+html body .sx-hub-record-grid .sx-hub-record:hover{border-color:rgba(255,190,72,.55);background:rgba(5,11,24,.38);transform:translateY(-1px)}
+html body .sx-hub-record-grid .sx-hub-record-k{grid-area:k;font:700 8px/1.2 var(--font-mono)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#9db3d8!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html body .sx-hub-record-grid .sx-hub-record b{grid-area:v;font-family:var(--font-mono)!important;font-size:26px!important;font-weight:700!important;line-height:1!important;letter-spacing:-.02em!important;color:var(--gold)!important;margin:2px 0 4px}
+html body .sx-hub-record-grid .sx-hub-record-holder{grid-area:holder;font-family:var(--font-display)!important;font-size:14px!important;font-weight:400!important;line-height:1.15!important;color:#fff!important;letter-spacing:.01em;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;min-width:0}
+html body .sx-hub-record-grid .sx-hub-record small{grid-area:meta;justify-self:end;font:600 8px/1.3 var(--font-mono)!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:#8fa4c4!important;white-space:nowrap!important}
+html body .mf-online-btn:not(.ghost){height:30px!important;padding:0 10px!important;gap:5px!important;border:1.5px solid var(--outline)!important;border-radius:4px!important;background:linear-gradient(180deg,#ffd166 0%,#ffbe48 100%)!important;color:#071226!important;font:800 9.5px/1 var(--font-body)!important;letter-spacing:.04em!important;text-transform:uppercase!important;box-shadow:2px 2px 0 var(--outline)!important;transition:transform .08s,box-shadow .08s,filter .15s!important}
+html body .mf-online-btn:not(.ghost) svg{width:11px!important;height:11px!important;color:#071226!important;filter:none!important;stroke-width:2.4!important}
+html body .mf-online-btn:not(.ghost):hover{background:linear-gradient(180deg,#ffe08a 0%,#ffc95e 100%)!important;color:#071226!important;border-color:var(--outline)!important;transform:translate(-1px,-1px)!important;box-shadow:3px 3px 0 var(--outline)!important}
+html body .mf-online-btn:not(.ghost):active{transform:translate(1px,1px)!important;box-shadow:1px 1px 0 var(--outline)!important}
+html body .mf-online-btn:not(.ghost):focus-visible{outline:2px solid var(--gold)!important;outline-offset:2px!important}
+@media (max-width:1040px){
+ html body .sx-next-panel{grid-template-columns:96px minmax(0,1fr) 132px;gap:18px;padding:20px 20px 20px 24px}
+ html body .sx-next-badge svg{width:80px;height:80px}
+ html body .sx-next-copy .sx-h2{font-size:28px!important;-webkit-text-stroke:3.5px var(--outline)}
+ html body .sx-next-count b{font-size:44px!important}
+ html body .sx-preseason-awards .sx-hub-awards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body .sx-hub-record-band{grid-template-columns:1fr;gap:18px;padding:20px 20px 20px 24px}
+ html body .sx-hub-record-copy .sx-sub{max-width:none}
+}
+@media (max-width:700px){
+ html body .sx-next-panel{grid-template-columns:72px minmax(0,1fr);grid-template-areas:"badge copy" "count count";gap:14px 14px;padding:18px 16px 16px 20px}
+ html body .sx-next-badge{grid-area:badge;align-self:start}
+ html body .sx-next-badge svg{width:64px;height:64px}
+ html body .sx-next-copy{grid-area:copy}
+ html body .sx-next-copy .sx-h2{font-size:24px!important;-webkit-text-stroke:3px var(--outline)}
+ html body .sx-next-facts{display:grid;grid-template-columns:1fr 1fr;max-width:none;margin-top:14px}
+ html body .sx-next-facts span{padding:7px 9px;font-size:8.5px;border-left:0;border-top:1px solid rgba(180,205,245,.14);white-space:normal}
+ html body .sx-next-facts span:nth-child(1),html body .sx-next-facts span:nth-child(2){border-top:0}
+ html body .sx-next-facts span:nth-child(even){border-left:1px solid rgba(180,205,245,.14)}
+ html body .sx-next-copy .sx-hero-actions{margin-top:14px}
+ html body .sx-next-count{grid-area:count;flex-direction:row;align-items:baseline;justify-content:center;gap:8px;align-self:auto;padding:10px 12px}
+ html body .sx-next-count:before{display:none}
+ html body .sx-next-count b{font-size:34px!important}
+ html body .sx-next-count span{margin-top:0}
+ html body .sx-preseason-awards .sx-block-head{align-items:flex-start}
+ html body .sx-preseason-awards .sx-hub-awards{grid-template-columns:1fr;gap:10px}
+ html body .sx-hub-award{min-height:0;padding:13px 14px 11px}
+ html body .sx-hub-record-grid{grid-template-columns:1fr}
+ html body .sx-hub-record-copy .sx-h2{font-size:24px!important;-webkit-text-stroke:3px var(--outline)}
+}
+@media (max-width:480px){
+ html body .sx-next-panel{grid-template-columns:58px minmax(0,1fr);padding:16px 14px 14px 18px}
+ html body .sx-next-badge svg{width:54px;height:54px}
+ html body .sx-next-copy .sx-h2{font-size:22px!important}
+ html body .sx-next-facts span{font-size:8px;padding:6px 8px}
+}
