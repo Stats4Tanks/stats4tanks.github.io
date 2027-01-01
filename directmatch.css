@@ -111,3 +111,8 @@ html body .trn-challenge .trn-count-pill{padding:0!important;border:0!important;
 html body .trn-challenge .trn-pick-chip{font:600 12px/1.2 Inter,Arial,sans-serif!important;letter-spacing:0!important}
 html body .trn-challenge .trn-pick-av{font:800 10px/1 Inter,Arial,sans-serif!important;letter-spacing:0!important}
 html body .trn-challenge .trn-srv,html body .trn-challenge .trn-srv-cap{font:700 10px/1 Inter,Arial,sans-serif!important;letter-spacing:.02em!important;text-transform:uppercase!important}
+/* fix20: align alert icons with text across confirm-match states */
+html body .dm-modal .dm-alert-ico{width:20px!important;height:20px!important;margin-top:0!important}
+html body .dm-modal .dm-alert-text{line-height:20px!important}
+html body .dm-modal .dm-alert-title{line-height:20px!important}
+html body .dm-modal .dm-inline-err{align-items:center!important}
