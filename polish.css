@@ -123,3 +123,17 @@ html body .pv-ident .rank-badge.rb1 .num,html body .pv-ident .rank-badge.rb2 .nu
  color:#050b18!important;-webkit-text-fill-color:#050b18!important;-webkit-text-stroke:0!important;text-shadow:none!important
 }
 html body .rank-badge.rb1 svg,html body .rank-badge.rb2 svg,html body .rank-badge.rb3 svg{color:#050b18!important;-webkit-text-fill-color:#050b18!important}
+
+/* fix15: server picker layout + hide challenge button in find bar */
+html body .trn-challenge .trn-server-grid{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:6px!important;width:100%!important}
+html body .trn-challenge .trn-srv{flex:0 0 calc((100% - 36px)/7)!important;min-width:0!important;padding:0 4px!important;overflow:hidden!important}
+html body .trn-challenge .trn-srv.on{background:linear-gradient(180deg,#2a5599,#1b3d74)!important;border-color:var(--gold)!important;color:#fff!important}
+html body .trn-challenge .trn-srv.on:hover{background:linear-gradient(180deg,#3262ad,#1f457f)!important}
+html body .trn-challenge .trn-srv-cap{display:none!important}
+html body #page-find .fd-bar-r .trn-board-challenge{display:none!important}
+@media (max-width:680px){
+ html body .trn-challenge .trn-srv{flex-basis:calc((100% - 18px)/4)!important}
+}
+@media (max-width:359px){
+ html body .trn-challenge .trn-srv{flex-basis:calc((100% - 6px)/2)!important}
+}
