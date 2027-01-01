@@ -100,3 +100,8 @@ html body .dm-modal .dm-result-note{color:#c3d3ee!important;font:500 11.5px/1.45
  html body .dm-modal .dm-req-label{font-size:8px!important}
  html body .dm-modal .dm-req-head .dm-req-cur,html body .dm-modal .dm-req-head .dm-req-req{font-size:7.5px!important}
 }
+/* fix18: clearer match status labels */
+html body .dm-modal .dm-status-text{font:800 10.5px/1.2 var(--font-mono)!important;letter-spacing:.08em!important;color:#c3d3ee!important}
+html body .dm-modal .dm-status-text.pending{color:#ffd27a!important}
+html body .dm-modal .dm-status-text.confirmed{color:#7ff0b0!important}
+html body .dm-modal .dm-status-text.declined,html body .dm-modal .dm-status-text.expired{color:#ffb3bb!important}
