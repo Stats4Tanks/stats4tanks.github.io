@@ -22,11 +22,13 @@ export function loadDataJs(code) {
 
 export function dataYear(data) {
   let y = 0;
-  const gen = String(data.generated || "").slice(0, 4);
-  if (/^\d{4}$/.test(gen)) y = Math.max(y, Number(gen));
   for (const m of data.matches || []) {
     const my = String(m.date || "").slice(0, 4);
     if (/^\d{4}$/.test(my)) y = Math.max(y, Number(my));
+  }
+  if (!y) {
+    const gen = String(data.generated || "").slice(0, 4);
+    if (/^\d{4}$/.test(gen)) y = Number(gen);
   }
   return y;
 }
@@ -94,12 +96,130 @@ export function computeStreaks(histories, year, names) {
   return out;
 }
 
+export function computeSeasonStats(matches) {
+  const stats = new Map();
+  for (const m of matches || []) {
+    const sides = [
+      [m.a, m.b, Number(m.sa), Number(m.sb)],
+      [m.b, m.a, Number(m.sb), Number(m.sa)],
+    ];
+    for (const [name, opp, score, against] of sides) {
+      const key = String(name);
+      let r = stats.get(key);
+      if (!r) {
+        r = { name: key, w: 0, l: 0, d: 0, matches: 0, opponents: new Set() };
+        stats.set(key, r);
+      }
+      r.matches += 1;
+      r.opponents.add(String(opp));
+      if (score > against) r.w += 1;
+      else if (against > score) r.l += 1;
+      else r.d += 1;
+    }
+  }
+  return stats;
+}
+
+function avgOpponentRating(names, playersByName) {
+  if (!names.length) return 0;
+  let sum = 0;
+  for (const name of names) {
+    const opp = playersByName.get(name) || {};
+    sum += Number(opp.rating != null ? opp.rating : 1500);
+  }
+  return Math.round((sum / names.length) * 10) / 10;
+}
+
+export function buildSeasonPlayers(data, matches) {
+  const stats = computeSeasonStats(matches);
+  const playersByName = new Map((data.players || []).map((p) => [p.name, p]));
+  const players = [];
+  const seen = new Set();
+  for (const p of data.players || []) {
+    const r = stats.get(p.name);
+    if (!r) continue;
+    seen.add(p.name);
+    const winPct = r.matches ? Math.round((r.w / r.matches) * 1000) / 10 : 0;
+    if (
+      Number(p.matches) === r.matches &&
+      Number(p.w) === r.w &&
+      Number(p.l) === r.l &&
+      Number(p.d || 0) === r.d &&
+      Number(p.opponents) === r.opponents.size
+    ) {
+      players.push({ ...p });
+    } else {
+      players.push({
+        ...p,
+        matches: r.matches,
+        w: r.w,
+        l: r.l,
+        d: r.d,
+        winPct,
+        opponents: r.opponents.size,
+        avgOpp: avgOpponentRating([...r.opponents], playersByName),
+      });
+    }
+  }
+  for (const r of stats.values()) {
+    if (seen.has(r.name)) continue;
+    const p = playersByName.get(r.name) || { name: r.name };
+    players.push({
+      ...p,
+      matches: r.matches,
+      w: r.w,
+      l: r.l,
+      d: r.d,
+      winPct: r.matches ? Math.round((r.w / r.matches) * 1000) / 10 : 0,
+      opponents: r.opponents.size,
+      avgOpp: avgOpponentRating([...r.opponents], playersByName),
+    });
+  }
+  return players;
+}
+
+export function buildSeasonStandings(data, matches) {
+  const stats = computeSeasonStats(matches);
+  const playersByName = new Map((data.players || []).map((p) => [p.name, p]));
+  const qualByName = new Map((data.qualified || []).map((p) => [p.name, p]));
+  const standings = [];
+  for (const r of stats.values()) {
+    if (r.matches < 5 || r.opponents.size < 3) continue;
+    const q = qualByName.get(r.name) || {};
+    const p = playersByName.get(r.name) || {};
+    let avgOpp = avgOpponentRating([...r.opponents], playersByName);
+    if (q.avgOpp != null && Number(q.matches) === r.matches) avgOpp = q.avgOpp;
+    standings.push({
+      rank: 0,
+      name: r.name,
+      rating: q.rating != null ? q.rating : (p.rating != null ? p.rating : 1500),
+      glicko: q.glicko != null ? q.glicko : p.glicko,
+      rd: q.rd != null ? q.rd : p.rd,
+      matches: r.matches,
+      w: r.w,
+      l: r.l,
+      d: r.d,
+      winPct: Math.round((r.w / r.matches) * 1000) / 10,
+      opponents: r.opponents.size,
+      avgOpp,
+    });
+  }
+  standings.sort((a, b) => Number(b.rating) - Number(a.rating) || a.name.localeCompare(b.name));
+  const allQualified =
+    standings.length === (data.qualified || []).length &&
+    standings.every((p, i) => qualByName.get(p.name) && Number(qualByName.get(p.name).rank) === i + 1);
+  standings.forEach((p, i) => {
+    p.rank = allQualified ? Number(qualByName.get(p.name).rank) : i + 1;
+  });
+  return standings;
+}
+
 export function buildSeasonSnapshot(data, year, opts = {}) {
   const y = Number(year);
   const yStr = String(y);
-  const standings = (data.qualified || []).map((p) => ({ ...p }));
-  const players = (data.players || []).map((p) => ({ ...p }));
   const matches = matchesForYear(data.matches, yStr);
+  const standings = buildSeasonStandings(data, matches);
+  const players = buildSeasonPlayers(data, matches);
   const dates = matches.map((m) => String(m.date || "").slice(0, 10)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
   const names = standings.map((p) => p.name);
   const final = opts.final === true;
@@ -158,16 +278,17 @@ export async function syncSeasonArchive({
     sealed.push(Number(key));
   };
 
-  // Any archived season older than the current UTC year is closed, even if
-  // data.js has already moved on to the new season.
-  for (const key of Object.keys(archive.seasons)) {
-    if (/^\d{4}$/.test(key) && Number(key) < currentYear) sealExisting(key);
+  let y = requested != null ? requested : detected;
+  // On rollover, rebuild the most recent archived past season from the final
+  // data.js before sealing it. A snapshot left over from December must not be
+  // sealed as final when the calendar has moved on.
+  if (requested == null) {
+    const rollover = Object.keys(archive.seasons)
+      .filter((key) => /^\d{4}$/.test(key) && Number(key) < currentYear && archive.seasons[key] && archive.seasons[key].final !== true)
+      .map(Number)
+      .sort((a, b) => b - a)[0];
+    if (rollover != null) y = rollover;
   }
-  if (requested != null && requested !== detected && final === true && archive.seasons[String(requested)]) {
-    sealExisting(String(requested));
-  }
-
-  const y = requested || detected;
   if (!y && !sealed.length) return { changed: false, year: 0, reason: "no data year", sealed };
 
   let snapshot = null;
@@ -183,12 +304,24 @@ export async function syncSeasonArchive({
       if (!existing && !force && candidate.matchCount === 0) {
         reason = "no matches yet";
       } else {
+        if (isFinal) candidate.sealedAt = stamp;
         snapshot = candidate;
         archive.seasons[String(y)] = snapshot;
       }
     }
   } else if (y) {
     reason = requested !== detected ? `data.js is ${detected || "unknown"}` : "no data year";
+  }
+
+  // Any remaining archived season older than the current UTC year is closed,
+  // even if data.js has already moved on to the new season.
+  for (const key of Object.keys(archive.seasons)) {
+    if (!/^\d{4}$/.test(key) || Number(key) >= currentYear) continue;
+    if (snapshot && Number(key) === y) continue;
+    sealExisting(key);
+  }
+  if (requested != null && requested !== detected && final === true && archive.seasons[String(requested)] && !(snapshot && requested === y)) {
+    sealExisting(String(requested));
   }
 
   if (!snapshot && !sealed.length) {
