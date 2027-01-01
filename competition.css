@@ -6,11 +6,12 @@ html body .season-line .st-season-panel[data-season-state=next]{background:linea
 html body .season-line .st-season-panel-top{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;height:32px!important}
 html body .season-line .st-season-k{font:700 8px/1 var(--font-mono)!important;letter-spacing:.18em!important;color:#b9c9e4!important;flex:none!important}
 html body .season-line .st-season-select-wrap{position:static!important;display:inline-flex!important;align-items:center!important;flex:none!important}
-html body .season-line .st-season-trigger{display:inline-flex!important;align-items:center!important;gap:4px!important;height:30px!important;padding:0 7px 0 9px!important;border:1px solid rgba(195,211,238,.24)!important;border-radius:4px!important;background:rgba(5,11,24,.24)!important;box-shadow:none!important;color:#fff!important;transition:border-color .15s,background .15s!important}
-html body .season-line .st-season-trigger:hover{border-color:rgba(255,190,72,.72)!important;background:rgba(5,11,24,.36)!important}
-html body .season-line .st-season-trigger[aria-expanded=true]{border-color:var(--gold)!important;background:rgba(5,11,24,.36)!important;box-shadow:none!important}
+html body .season-line .st-season-trigger{display:inline-flex!important;align-items:center!important;gap:5px!important;height:30px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#fff!important;transition:color .15s!important}
+html body .season-line .st-season-trigger:hover{border:0!important;background:transparent!important}
+html body .season-line .st-season-trigger[aria-expanded=true]{border:0!important;background:transparent!important;box-shadow:none!important}
 html body .season-line .st-season-trigger-year{font-family:var(--font-display)!important;font-size:21px!important;font-weight:400!important;line-height:1!important;letter-spacing:.01em!important;color:#fff!important;-webkit-text-stroke:3px var(--outline)!important;paint-order:stroke fill!important;min-width:0!important}
-html body .season-line .st-season-trigger .st-season-chev{width:12px!important;height:12px!important;color:var(--gold)!important;flex:none!important}
+html body .season-line .st-season-trigger .st-season-chev{width:12px!important;height:12px!important;color:var(--gold)!important;flex:none!important;transition:transform .18s ease!important}
+html body .season-line .st-season-trigger[aria-expanded=true] .st-season-chev{transform:rotate(180deg)!important}
 html body .season-line .st-season-panel #st-season-state{display:inline-flex!important;align-items:center!important;gap:6px!important;margin-left:auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#7df0b5!important;font:700 8px/1 var(--font-mono)!important;letter-spacing:.12em!important;text-transform:uppercase!important;white-space:nowrap!important}
 html body .season-line .st-season-panel #st-season-state:before{content:""!important;width:6px!important;height:6px!important;border-radius:50%!important;background:currentColor!important;box-shadow:none!important;flex:none!important}
 html body .season-line .st-season-panel[data-season-state=next] #st-season-state{color:#c4b5fd!important;background:transparent!important;border:0!important}
@@ -19,7 +20,7 @@ html body .season-line .st-season-panel .st-season-badge{width:36px!important;he
 html body .season-line .st-season-panel-copy{min-height:32px!important;justify-content:center!important}
 html body .season-line .st-season-dates{font-size:12px!important;font-weight:700!important;color:#f3f7ff!important}
 html body .season-line .st-season-metrics{font:600 9px/1.3 var(--font-mono)!important;color:#a8bade!important}
-html body .season-line .st-season-menu{left:54px!important;right:10px!important;top:42px!important;width:auto!important;min-width:0!important;padding:4px!important;border:1px solid rgba(195,211,238,.22)!important;border-radius:4px!important;background:#102a54!important;box-shadow:0 10px 22px rgba(0,0,0,.5)!important;z-index:130!important}
+html body .season-line .st-season-menu{left:58px!important;right:10px!important;top:42px!important;width:auto!important;min-width:0!important;padding:4px!important;border:1px solid rgba(195,211,238,.22)!important;border-radius:4px!important;background:#102a54!important;box-shadow:0 10px 22px rgba(0,0,0,.5)!important;z-index:130!important}
 html body .season-line .st-season-menu:not([hidden]){display:grid!important;gap:2px!important;animation:stSeasonMenuIn .14s ease-out}
 @keyframes stSeasonMenuIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 html body .season-line .st-season-option{display:grid!important;grid-template-columns:minmax(0,1fr) auto 16px!important;align-items:center!important;gap:8px!important;width:100%!important;padding:4px 8px!important;border:0!important;border-radius:3px!important;background:transparent!important;box-shadow:none!important;color:#c3d3ee!important;text-align:left!important;transition:background-color .14s!important}
@@ -31,4 +32,4 @@ html body .season-line .st-season-option[aria-selected=true]{background:rgba(255
 html body .season-line .st-season-option[aria-selected=true] b{color:var(--gold)!important}
 html body .season-line .st-season-option[aria-selected=true] small{color:#c3d3ee!important;background:transparent!important;border:0!important;padding:0!important}
 html body .season-line .st-season-option[aria-selected=true] .st-season-check{opacity:1!important}
-@media (max-width:760px){html body .season-line .st-season-panel{width:auto!important;flex:1 1 auto!important}html body .season-line .st-season-menu{left:54px!important;right:10px!important;top:42px!important;width:auto!important}}
+@media (max-width:760px){html body .season-line .st-season-panel{width:auto!important;flex:1 1 auto!important}html body .season-line .st-season-menu{left:58px!important;right:10px!important;top:42px!important;width:auto!important}}
