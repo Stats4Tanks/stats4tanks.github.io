@@ -47,7 +47,7 @@ function rewriteMeta(shell, meta) {
 export async function generateSeasonPages(root, now = new Date()) {
   const shell = await readFile(join(root, "index.html"), "utf8");
   const cy = now.getUTCFullYear();
-  const horizon = cy + 4;
+  const horizon = cy + 7;
   const years = new Set();
   for (let y = 2026; y <= Math.max(cy + 1, horizon); y += 1) years.add(y);
   const archived = new Set();
