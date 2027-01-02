@@ -467,3 +467,34 @@ html body #page-analytics .an-avg-list{flex:1 1 auto!important}
  html body #page-analytics .an-tier-nm{font-size:12px!important}
  html body #page-analytics .an-act-nm{font-size:18px!important}
 }
+
+/* fix24: graph hover motion and tooltips */
+.cmp-chart-hit{fill:transparent;pointer-events:all;cursor:help}
+.cmp-chart-dot{pointer-events:none;transform-box:fill-box;transform-origin:center}
+.rx-bar{cursor:help}
+.lb-spark .spark-pt .pt{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion: no-preference){
+  .cmp-chart-dot{transition:transform .16s var(--ease)}
+  .cmp-chart-hit:hover + .cmp-chart-dot{transform:scale(1.9)}
+  .rx-bar{transition:filter .16s var(--ease)}
+  .rx-bar:hover{filter:brightness(1.22)}
+  .lb-spark .spark-pt .pt{transition:transform .14s var(--ease)}
+  .lb-spark .spark-pt:hover .pt{transform:scale(1.55)}
+  .lb-row .row-arrow svg{transition:transform .16s var(--ease)}
+  .lb-row:hover .row-arrow svg,.lb-row:focus-visible .row-arrow svg{transform:translateX(3px)}
+  .rating-chart .rc-cross-dot{animation:ts-rc-dot-in .16s var(--ease) both}
+  .rating-chart .rc-cross-line{animation:ts-rc-line-in .16s var(--ease) both}
+  .cmp-copy,.cmp-swap{transition:color .2s,border-color .2s,background .2s,transform .12s var(--ease)}
+  .cmp-copy:active,.cmp-swap:active{transform:scale(.97)}
+  html body #page-analytics .an-seg-btn,html body #page-analytics .an-reset{transition:background .15s,color .15s,transform .12s var(--ease)!important}
+  html body #page-analytics .an-seg-btn:active,html body #page-analytics .an-reset:active{transform:scale(.97)}
+  @keyframes ts-rc-dot-in{from{transform:scale(.55);opacity:.4}to{transform:scale(1);opacity:1}}
+  @keyframes ts-rc-line-in{from{opacity:0}to{opacity:1}}
+}
+@media (prefers-reduced-motion: reduce){
+  .cmp-chart-hit:hover + .cmp-chart-dot{transform:scale(1.9)}
+  .rx-bar:hover{filter:brightness(1.22)}
+  .lb-spark .spark-pt:hover .pt{transform:scale(1.55)}
+  .lb-row:hover .row-arrow svg,.lb-row:focus-visible .row-arrow svg{transform:translateX(3px)}
+  .cmp-copy:active,.cmp-swap:active,html body #page-analytics .an-seg-btn:active,html body #page-analytics .an-reset:active{transform:scale(.97)}
+}
